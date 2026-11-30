@@ -1,6 +1,6 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-01T01:03:02.434629+08:00",
+  "updated_at": "2026-12-01T01:33:01.964667+08:00",
   "total": 30,
   "items": [
     {
@@ -10,6 +10,14 @@
       "pub_date": "2026-11-30",
       "author": "noreply@aihot.news (Philipp Schmid)",
       "category": "教程"
+    },
+    {
+      "title": "Ai2 发布全开源混合架构小模型套件 Olmicro，含 275M 至 2.7B 五个尺寸",
+      "link": "https://aihot.news/items/juzhhwdu7zm960v01gtvy9hrd",
+      "summary": "Ai2 发布 Olmicro，一套五个全开源基座语言模型，参数量从 275M 到 2.7B，采用 80% Gated DeltaNet 循环层加 20% 全注意力层的混合架构，支持 64K 上下文，65,536 token 时上下文内存约 1.55 GiB，远低于同等全注意力模型。 🔗 阅读原文 via AIHOT · https://aihot.news/items/juzhhwdu7zm960v01gtvy9hrd",
+      "pub_date": "2026-11-30",
+      "author": "noreply@aihot.news (Ai2 / Allen Institute for AI)",
+      "category": "AI 模型"
     },
     {
       "title": "Dario Amodei 提出五项前沿 AI 立法原则并披露 Anthropic 自愿安全行动",
@@ -234,14 +242,6 @@
       "pub_date": "2026-11-24",
       "author": "noreply@aihot.news (Claude：Blog)",
       "category": "AI 产品"
-    },
-    {
-      "title": "OpenClaw 联合多家机构发布真实任务基准 ShellBench，最强模型完成率约六成",
-      "link": "https://aihot.news/items/frmncgr2jcrvfm3t6jgabqhfh",
-      "summary": "OpenClaw 与 Hugging Face、Red Hat、UC Berkeley 等机构合作推出 ShellBench，基于超过 1000 万条匿名真实智能体交互构建 100 个日常任务，含 90 个 rubric 评分任务（721 项标准，其中 381 项安全标准）和 10 个代码测试任务，共 53,100 次评分运行。 🔗 阅读原文 via AIHOT · https://aihot.news/items/frmncgr2jcrvfm3t6jgabqhfh",
-      "pub_date": "2026-11-24",
-      "author": "noreply@aihot.news (OpenClaw：Blog)",
-      "category": "论文"
     }
   ]
 }
