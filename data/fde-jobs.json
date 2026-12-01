@@ -1,18 +1,18 @@
 {
   "version": "v3.0",
-  "updated_at": "2026-12-01T11:08:14.686667+08:00",
+  "updated_at": "2026-12-01T11:17:10.077245+08:00",
   "source": "智联招聘 + 腾讯招聘 + Greenhouse + Ashby（公开职位板 API）",
   "live": true,
   "stale_domestic": false,
   "summary": {
-    "total_companies": 40,
-    "domestic_companies": 24,
+    "total_companies": 42,
+    "domestic_companies": 26,
     "overseas_companies": 16,
     "ai_companies": 19,
     "total_jobs_estimated": 70,
     "domestic_jobs": 34,
     "overseas_jobs": 36,
-    "avg_salary_domestic": "18K",
+    "avg_salary_domestic": "15K",
     "avg_salary_overseas": "$289K"
   },
   "domestic": {
@@ -39,37 +39,6 @@
           "ai_era": true
         },
         {
-          "company": "优天下(北京)数据科技有限公司",
-          "title": "AI架构师/FDE",
-          "salary": "3-4万",
-          "city": "北京 海淀",
-          "tags": [
-            "Forward Deployed"
-          ],
-          "level": "Senior",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CC867268280J41049020304.htm",
-          "premium": false,
-          "ai_era": true
-        },
-        {
-          "company": "北京神舟航天软件技术股份有限公司",
-          "title": "AI FDE-知识工程方向(J10286)",
-          "salary": "2.5-5万·13薪",
-          "city": "北京 海淀",
-          "tags": [
-            "Forward Deployed",
-            "Agent 智能体"
-          ],
-          "level": "Mid",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CC000432740J40859620916.htm",
-          "premium": false,
-          "ai_era": true
-        },
-        {
           "company": "河北鸠沃科技服务有限公司",
           "title": "全栈工程师",
           "salary": "1.3-1.5万",
@@ -88,45 +57,6 @@
           "url": "https://www.zhaopin.com/jobdetail/CCL1523130350J40903819710.htm",
           "premium": false,
           "ai_era": false
-        },
-        {
-          "company": "河北鸠沃科技服务有限公司",
-          "title": "全栈工程师",
-          "salary": "1.3-1.5万",
-          "city": "杭州 钱塘",
-          "tags": [
-            "全栈 Full-Stack",
-            "前端 Frontend",
-            "Python",
-            "Go",
-            "Rust / Java",
-            "Web 安全"
-          ],
-          "level": "Mid",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CCL1523130350J40903819610.htm",
-          "premium": false,
-          "ai_era": false
-        },
-        {
-          "company": "博彦科技承德有限公司",
-          "title": "agent全栈开发工程师（Java方向/大厂优先）",
-          "salary": "1.6-1.7万",
-          "city": "北京 昌平",
-          "tags": [
-            "全栈 Full-Stack",
-            "前端 Frontend",
-            "React",
-            "Vue / Nuxt",
-            "JavaScript"
-          ],
-          "level": "Mid",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CC637366030J40813701106.htm",
-          "premium": false,
-          "ai_era": true
         },
         {
           "company": "广州仕通人和企业管理咨询有限公司",
@@ -167,25 +97,6 @@
           "ai_era": true
         },
         {
-          "company": "成都迈思信息技术有限公司",
-          "title": "全栈（java+Web）",
-          "salary": "1.3-1.5万",
-          "city": "北京 朝阳",
-          "tags": [
-            "全栈 Full-Stack",
-            "前端 Frontend",
-            "Vue / Nuxt",
-            "Rust / Java",
-            "数据库"
-          ],
-          "level": "Mid",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CC153170410J41053559902.htm",
-          "premium": false,
-          "ai_era": false
-        },
-        {
           "company": "北京华宇元典信息服务有限公司",
           "title": "全栈工程师(J10993)",
           "salary": "2-4万",
@@ -198,24 +109,6 @@
           "remote": false,
           "source": "智联招聘",
           "url": "https://www.zhaopin.com/jobdetail/CC409922380J41047205302.htm",
-          "premium": false,
-          "ai_era": false
-        },
-        {
-          "company": "北京聚引科技有限公司",
-          "title": "java全栈开发工程师",
-          "salary": "1.6-1.8万",
-          "city": "北京 朝阳",
-          "tags": [
-            "全栈 Full-Stack",
-            "前端 Frontend",
-            "Rust / Java",
-            "数据库"
-          ],
-          "level": "Mid",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CCL1234993710J40894239601.htm",
           "premium": false,
           "ai_era": false
         },
@@ -251,26 +144,6 @@
           "remote": false,
           "source": "智联招聘",
           "url": "https://www.zhaopin.com/jobdetail/CC504310920J40813712406.htm",
-          "premium": false,
-          "ai_era": false
-        },
-        {
-          "company": "四川观池实业集团有限公司",
-          "title": "初级全栈开发工程师",
-          "salary": "6000-9000元",
-          "city": "达州 宣汉县",
-          "tags": [
-            "全栈 Full-Stack",
-            "前端 Frontend",
-            "Vue / Nuxt",
-            "Python",
-            "Rust / Java",
-            "数据库"
-          ],
-          "level": "Mid",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CC504310920J40813711006.htm",
           "premium": false,
           "ai_era": false
         },
@@ -329,24 +202,22 @@
           "ai_era": false
         },
         {
-          "company": "天津穆林科技有限公司北京分公司",
-          "title": "全栈（偏前端）开源/博客经验",
-          "salary": "1.5-1.9万",
-          "city": "北京 海淀",
+          "company": "软语科技",
+          "title": "全栈开发工程师+七险一金+线上面试项目稳定",
+          "salary": "1-1.5万",
+          "city": "郑州 管城",
           "tags": [
             "全栈 Full-Stack",
             "前端 Frontend",
-            "React",
             "Vue / Nuxt",
-            "Node.js",
-            "Go"
+            "JavaScript"
           ],
-          "level": "Mid",
+          "level": "Senior",
           "remote": false,
           "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CCL1307987640J40936701803.htm",
+          "url": "https://www.zhaopin.com/jobdetail/CC404924910J40954157312.htm",
           "premium": false,
-          "ai_era": true
+          "ai_era": false
         },
         {
           "company": "基石投联(甘肃)企业管理有限责任公司",
@@ -384,6 +255,60 @@
           "ai_era": false
         },
         {
+          "company": "上海锦爵电子科技有限公司",
+          "title": "web前端工程师",
+          "salary": "1.5-1.6万",
+          "city": "上海 闵行",
+          "tags": [
+            "前端 Frontend",
+            "React",
+            "Vue / Nuxt",
+            "CSS / Tailwind",
+            "性能优化",
+            "JavaScript"
+          ],
+          "level": "Mid",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CC433500510J40954253212.htm",
+          "premium": false,
+          "ai_era": true
+        },
+        {
+          "company": "上海馨绍实业有限公司",
+          "title": "前端开发工程师",
+          "salary": "1.2-1.6万",
+          "city": "青岛 市南",
+          "tags": [
+            "前端 Frontend",
+            "React",
+            "Remix / Angular",
+            "CSS / Tailwind",
+            "JavaScript"
+          ],
+          "level": "Mid",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CCL1331443260J40936879003.htm",
+          "premium": false,
+          "ai_era": true
+        },
+        {
+          "company": "信创空间(北京)科技有限公司",
+          "title": "前端设计初级工程师",
+          "salary": "1-1.5万",
+          "city": "上海 浦东",
+          "tags": [
+            "前端 Frontend"
+          ],
+          "level": "Mid",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CC486983380J40893024707.htm",
+          "premium": false,
+          "ai_era": false
+        },
+        {
           "company": "创视半导体(杭州)有限公司",
           "title": "数字ic设计工程师",
           "salary": "150-200元/天",
@@ -397,45 +322,6 @@
           "url": "https://www.zhaopin.com/jobdetail/CCL1490664960J40977356408.htm",
           "premium": false,
           "ai_era": false
-        },
-        {
-          "company": "华辰信能科技(大连)有限公司",
-          "title": "应用前端开发工程师",
-          "salary": "1.5-2.5万",
-          "city": "北京 石景山",
-          "tags": [
-            "前端 Frontend",
-            "Vue / Nuxt",
-            "构建工具",
-            "CSS / Tailwind",
-            "JavaScript"
-          ],
-          "level": "Senior",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CCL1487309720J40921354613.htm",
-          "premium": false,
-          "ai_era": true
-        },
-        {
-          "company": "广东粤辉人力资源有限公司",
-          "title": "web前端工程师",
-          "salary": "1.4-2.6万·14薪",
-          "city": "长沙 天心",
-          "tags": [
-            "前端 Frontend",
-            "React",
-            "Remix / Angular",
-            "Node.js",
-            "JavaScript",
-            "CSS / Tailwind"
-          ],
-          "level": "Mid",
-          "remote": false,
-          "source": "智联招聘",
-          "url": "https://www.zhaopin.com/jobdetail/CCL1285113950J40909916209.htm",
-          "premium": false,
-          "ai_era": true
         },
         {
           "company": "杭州高盈矿业有限公司",
@@ -452,6 +338,112 @@
           "url": "https://www.zhaopin.com/jobdetail/CCL1472206770J40900143814.htm",
           "premium": false,
           "ai_era": true
+        },
+        {
+          "company": "水发建设集团有限公司",
+          "title": "劳务派遣-水发数科前端工程师",
+          "salary": "4000-6000元",
+          "city": "济南 历下",
+          "tags": [
+            "前端 Frontend",
+            "CSS / Tailwind"
+          ],
+          "level": "Senior",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CCL1465212730J40954232812.htm",
+          "premium": false,
+          "ai_era": true
+        },
+        {
+          "company": "先登宇航(北京)科技有限公司",
+          "title": "AI全栈开发工程师（大模型应用方向）",
+          "salary": "1-2万",
+          "city": "沈阳 皇姑",
+          "tags": [
+            "全栈 Full-Stack",
+            "Python",
+            "LLM 应用",
+            "数据库",
+            "Rust / Java"
+          ],
+          "level": "Mid",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CCL1492287910J40983614315.htm",
+          "premium": false,
+          "ai_era": true
+        },
+        {
+          "company": "海南钦诚软件技术有限公司",
+          "title": "全栈开发工程师",
+          "salary": "1.5-1.7万",
+          "city": "深圳 福田",
+          "tags": [
+            "全栈 Full-Stack",
+            "Vue / Nuxt",
+            "Rust / Java",
+            "CSS / Tailwind",
+            "数据库",
+            "JavaScript"
+          ],
+          "level": "Senior",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CCL1430705790J40894384601.htm",
+          "premium": false,
+          "ai_era": true
+        },
+        {
+          "company": "致真精密仪器(青岛)有限公司",
+          "title": "AI全栈开发工程师",
+          "salary": "1-2万",
+          "city": "杭州 余杭",
+          "tags": [
+            "全栈 Full-Stack"
+          ],
+          "level": "Mid",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CC892065920J40894297101.htm",
+          "premium": false,
+          "ai_era": true
+        },
+        {
+          "company": "上海金亥数智科技有限公司",
+          "title": "前端工程师",
+          "salary": "1.5-3万",
+          "city": "上海 浦东",
+          "tags": [
+            "前端 Frontend",
+            "React",
+            "TypeScript"
+          ],
+          "level": "",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CC318700230J40954146512.htm",
+          "premium": false,
+          "ai_era": false
+        },
+        {
+          "company": "南京市智域星辰网络科技有限公司",
+          "title": "前端web开发工程师",
+          "salary": "150-200元/天",
+          "city": "南京 建邺",
+          "tags": [
+            "前端 Frontend",
+            "React",
+            "Vue / Nuxt",
+            "CSS / Tailwind",
+            "JavaScript"
+          ],
+          "level": "",
+          "remote": false,
+          "source": "智联招聘",
+          "url": "https://www.zhaopin.com/jobdetail/CCL1527767410J40892488107.htm",
+          "premium": false,
+          "ai_era": false
         }
       ]
     },
@@ -603,7 +595,7 @@
   "overseas": {
     "label": "🌏 海外 · 顶级公司 careers",
     "data_source": "Greenhouse / Ashby 公开职位板（实时）",
-    "fetched_at": "2026-12-01T11:08:14.686667+08:00",
+    "fetched_at": "2026-12-01T11:17:10.077245+08:00",
     "jobs": [
       {
         "company": "OpenAI",
@@ -1236,8 +1228,8 @@
       "skills": [
         {
           "name": "全栈 Full-Stack",
-          "count": 30,
-          "percent": 83
+          "count": 28,
+          "percent": 78
         },
         {
           "name": "JavaScript",
@@ -1245,19 +1237,19 @@
           "percent": 25
         },
         {
-          "name": "Vue / Nuxt",
+          "name": "React",
           "count": 9,
           "percent": 25
         },
         {
-          "name": "React",
+          "name": "TypeScript",
           "count": 8,
           "percent": 22
         },
         {
-          "name": "TypeScript",
-          "count": 7,
-          "percent": 19
+          "name": "Vue / Nuxt",
+          "count": 8,
+          "percent": 22
         },
         {
           "name": "Svelte / Solid",
@@ -1273,83 +1265,78 @@
     },
     {
       "name": "⚡ 部署 / 边缘运行时",
-      "total": 10,
+      "total": 9,
       "skills": [
         {
           "name": "Edge 边缘计算",
           "count": 6,
-          "percent": 60
+          "percent": 67
         },
         {
           "name": "CDN / Workers",
           "count": 2,
-          "percent": 20
+          "percent": 22
         },
         {
           "name": "Docker 容器化",
           "count": 1,
-          "percent": 10
+          "percent": 11
         },
         {
           "name": "Linux / Nginx",
           "count": 1,
-          "percent": 10
+          "percent": 11
         },
         {
           "name": "Serverless",
           "count": 1,
-          "percent": 10
-        },
-        {
-          "name": "构建工具",
-          "count": 1,
-          "percent": 10
+          "percent": 11
         }
       ]
     },
     {
       "name": "🛠️ 工程化能力",
-      "total": 30,
+      "total": 27,
       "skills": [
         {
+          "name": "性能优化",
+          "count": 14,
+          "percent": 52
+        },
+        {
           "name": "数据库",
-          "count": 15,
-          "percent": 50
+          "count": 12,
+          "percent": 44
         },
         {
           "name": "Rust / Java",
-          "count": 13,
-          "percent": 43
-        },
-        {
-          "name": "性能优化",
-          "count": 13,
-          "percent": 43
+          "count": 10,
+          "percent": 37
         },
         {
           "name": "Python",
-          "count": 10,
+          "count": 9,
           "percent": 33
         },
         {
           "name": "可观测性",
           "count": 9,
-          "percent": 30
+          "percent": 33
         },
         {
           "name": "Go",
-          "count": 7,
-          "percent": 23
-        },
-        {
-          "name": "Node.js",
-          "count": 4,
-          "percent": 13
+          "count": 5,
+          "percent": 19
         },
         {
           "name": "自动化测试",
           "count": 3,
-          "percent": 10
+          "percent": 11
+        },
+        {
+          "name": "Git",
+          "count": 2,
+          "percent": 7
         }
       ]
     },
@@ -1359,13 +1346,13 @@
       "skills": [
         {
           "name": "Agent 智能体",
-          "count": 12,
-          "percent": 92
+          "count": 11,
+          "percent": 85
         },
         {
           "name": "LLM 应用",
-          "count": 3,
-          "percent": 23
+          "count": 4,
+          "percent": 31
         },
         {
           "name": "RAG / 向量库",
@@ -1376,43 +1363,43 @@
     },
     {
       "name": "🎨 UX / 设计系统",
-      "total": 9,
+      "total": 12,
       "skills": [
         {
           "name": "UI / UX",
           "count": 7,
-          "percent": 78
+          "percent": 58
         },
         {
           "name": "CSS / Tailwind",
-          "count": 2,
-          "percent": 22
+          "count": 5,
+          "percent": 42
         }
       ]
     },
     {
       "name": "📚 知识要求（必须懂）",
-      "total": 35,
+      "total": 32,
       "skills": [
         {
           "name": "DevEx 开发者体验",
           "count": 15,
-          "percent": 43
+          "percent": 47
         },
         {
           "name": "Forward Deployed",
-          "count": 13,
-          "percent": 37
+          "count": 11,
+          "percent": 34
         },
         {
           "name": "HTTP / TLS",
           "count": 10,
-          "percent": 29
+          "percent": 31
         },
         {
           "name": "跨端",
           "count": 4,
-          "percent": 11
+          "percent": 12
         },
         {
           "name": "开放平台 / API",
@@ -1420,14 +1407,14 @@
           "percent": 9
         },
         {
-          "name": "Web 安全",
+          "name": "浏览器渲染",
           "count": 2,
           "percent": 6
         },
         {
-          "name": "浏览器渲染",
-          "count": 2,
-          "percent": 6
+          "name": "Web 安全",
+          "count": 1,
+          "percent": 3
         }
       ]
     }
@@ -1437,25 +1424,25 @@
       {
         "level": "Junior（应届 / 1-3 年）",
         "range": "10K 以下",
-        "percent": 12,
+        "percent": 15,
         "color": "#10B981"
       },
       {
         "level": "Mid（3-5 年）",
         "range": "10-20K",
-        "percent": 35,
+        "percent": 41,
         "color": "#3B82F6"
       },
       {
         "level": "Senior（5-8 年）",
         "range": "20-30K",
-        "percent": 12,
+        "percent": 9,
         "color": "#8B5CF6"
       },
       {
         "level": "Staff（8 年+）",
         "range": "30-50K",
-        "percent": 12,
+        "percent": 6,
         "color": "#F59E0B"
       },
       {
@@ -1522,14 +1509,24 @@
   "city_distribution": {
     "domestic_top10": [
       {
-        "city": "北京",
-        "jobs": 10,
-        "percent": 29.4
+        "city": "深圳",
+        "jobs": 7,
+        "percent": 20.6
       },
       {
-        "city": "深圳",
+        "city": "上海",
         "jobs": 6,
         "percent": 17.6
+      },
+      {
+        "city": "郑州",
+        "jobs": 3,
+        "percent": 8.8
+      },
+      {
+        "city": "南京",
+        "jobs": 3,
+        "percent": 8.8
       },
       {
         "city": "杭州",
@@ -1537,19 +1534,9 @@
         "percent": 8.8
       },
       {
-        "city": "上海",
+        "city": "北京",
         "jobs": 3,
         "percent": 8.8
-      },
-      {
-        "city": "郑州",
-        "jobs": 2,
-        "percent": 5.9
-      },
-      {
-        "city": "南京",
-        "jobs": 2,
-        "percent": 5.9
       },
       {
         "city": "武汉",
@@ -1557,12 +1544,12 @@
         "percent": 5.9
       },
       {
-        "city": "达州",
-        "jobs": 2,
-        "percent": 5.9
+        "city": "合肥",
+        "jobs": 1,
+        "percent": 2.9
       },
       {
-        "city": "合肥",
+        "city": "达州",
         "jobs": 1,
         "percent": 2.9
       },
@@ -1601,7 +1588,7 @@
     ]
   },
   "data_sources_meta": {
-    "fetched_at": "2026-12-01T11:08:14.686667+08:00",
+    "fetched_at": "2026-12-01T11:17:10.077245+08:00",
     "sources": [
       {
         "name": "智联招聘",
@@ -1609,15 +1596,15 @@
         "detail": "公开搜索结果 · 免登录实时抓取",
         "key": "zhaopin",
         "ok": true,
-        "count": 75,
+        "count": 71,
         "boards": {
-          "智联·前端工程师": 8,
-          "智联·FDE": 19,
           "智联·Serverless": 9,
-          "智联·前端部署": 8,
           "智联·远程前端": 6,
-          "智联·全栈工程师": 16,
-          "智联·大模型应用工程师": 9
+          "智联·FDE": 18,
+          "智联·全栈工程师": 15,
+          "智联·前端工程师": 8,
+          "智联·大模型应用工程师": 9,
+          "智联·前端部署": 6
         }
       },
       {
@@ -1639,17 +1626,17 @@
         "ok": true,
         "count": 401,
         "boards": {
+          "Figma Careers": 24,
           "Netlify Careers": 0,
           "Anthropic Careers": 112,
           "Squarespace Careers": 5,
           "Twilio Careers": 10,
-          "Figma Careers": 24,
-          "Stripe Careers": 88,
           "Instacart Careers": 14,
           "Cloudflare Careers": 73,
           "Reddit Careers": 36,
-          "Flexport Careers": 12,
           "Datadog Careers": 8,
+          "Stripe Careers": 88,
+          "Flexport Careers": 12,
           "Airbnb Careers": 19
         }
       },
@@ -1661,18 +1648,18 @@
         "ok": true,
         "count": 321,
         "boards": {
-          "Railway Careers": 4,
-          "Replit Careers": 12,
-          "Linear Careers": 7,
-          "Supabase Careers": 16,
-          "Sentry Careers": 20,
-          "PostHog Careers": 2,
-          "Ashby Careers": 18,
-          "Render Careers": 13,
-          "Modal Labs Careers": 2,
           "Ramp Careers": 24,
+          "Railway Careers": 4,
           "Notion Careers": 16,
-          "OpenAI Careers": 187
+          "PostHog Careers": 2,
+          "Render Careers": 13,
+          "Supabase Careers": 16,
+          "Linear Careers": 7,
+          "Sentry Careers": 20,
+          "OpenAI Careers": 187,
+          "Modal Labs Careers": 2,
+          "Replit Careers": 12,
+          "Ashby Careers": 18
         }
       }
     ],
