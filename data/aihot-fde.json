@@ -1,6 +1,6 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-02T05:03:02.346294+08:00",
+  "updated_at": "2026-12-02T05:33:01.767620+08:00",
   "total": 28,
   "items": [
     {
@@ -42,6 +42,14 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (OpenRouter：Announcements)",
       "category": "教程"
+    },
+    {
+      "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持",
+      "link": "https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f",
+      "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (vLLM 官方博客)",
+      "category": "AI 产品"
     },
     {
       "title": "实测数据称 Claude 5 分钟缓存 TTL 吃掉编码账单的 23%",
@@ -217,14 +225,6 @@
       "summary": "OpenClaw 发布 2026.11.10 版本，新增聊天内 Deep Research、新的 OpenClaw 记忆系统 Knowledge，以及 Browser handoff 功能。本次版本包含 7,671 个 PR、349 位贡献者，完整说明见 https://docs.openclaw.ai/releases/2026.11.10。 🔗 阅读原文 via AIHOT · https://aihot.news/items/vz3bvc1o7zuki3x2zw8lnnv78",
       "pub_date": "2026-11-25",
       "author": "noreply@aihot.news (OpenClaw)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Pydantic AI 发布终端编码 agent Pax，并宣布 Harness 将在约一个月后进入 1.0",
-      "link": "https://aihot.news/items/i5qr52169dlque8rb2sl4i5jo",
-      "summary": "Pydantic AI 发布基于 Harness SDK 的终端编码 agent Pax（pydantic-ai-pax），一切皆插件，支持 --agent 接入自定义 Pydantic AI Agent、/sandbox 切换十余种云端或本地沙箱、ComputerUse 计算机使用和默认开启的 code mode。 🔗 阅读原文 via AIHOT · https://aihot.news/items/i5qr52169dlque8rb2sl4i5jo",
-      "pub_date": "2026-11-25",
-      "author": "noreply@aihot.news (Pydantic AI 官方文章)",
       "category": "AI 产品"
     }
   ]
