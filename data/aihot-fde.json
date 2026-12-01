@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-01T23:33:01.666838+08:00",
+  "updated_at": "2026-12-02T00:03:01.638676+08:00",
   "total": 27,
   "items": [
+    {
+      "title": "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything",
+      "link": "https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
+      "summary": "Ai2 发布 DR Tulu 2 开源深度研究智能体及自动构建模拟搜索环境的 DR-Anything 框架。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (Ai2 / Allen Institute for AI)",
+      "category": "AI 模型"
+    },
     {
       "title": "阶跃星辰发布 Step 5 旗舰模型，600B 参数 Sparse MoE 架构",
       "link": "https://aihot.news/items/v3h3v8b98rs158cldei2dgxf4",
@@ -210,14 +218,6 @@
       "pub_date": "2026-11-24",
       "author": "noreply@aihot.news (Anthropic)",
       "category": "论文"
-    },
-    {
-      "title": "Anthropic 复盘 Messages API 从 Python 迁移到 Rust 的校验方法",
-      "link": "https://aihot.news/items/h1ja45355xx1xf9rqf89cv1if",
-      "summary": "Anthropic 介绍如何将 Messages API 从 Python 迁移到 Rust，并把生产系统本身当作校验器。该 API 流量从 2024 年初到 2026 年秋增长约 1800 倍，迁移后每请求 CPU 降低约 70%，首 token 中位时间缩短约 20%，且未停服或冻结功能开发。 🔗 阅读原文 via AIHOT · https://aihot.news/items/h1ja45355xx1xf9rqf89cv1if",
-      "pub_date": "2026-11-24",
-      "author": "noreply@aihot.news (Anthropic：Research)",
-      "category": "教程"
     }
   ]
 }
