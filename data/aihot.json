@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-02T03:03:02.267800+08:00",
+  "updated_at": "2026-12-02T03:33:01.661144+08:00",
   "total": 50,
   "items": [
     {
@@ -84,6 +84,30 @@
       "category": "论文"
     },
     {
+      "title": "OpenRouter 实测如何降低 AI Agent 的 token 用量",
+      "link": "https://aihot.news/items/znhd2p3gkcwkj15qljf9115wx",
+      "summary": "OpenRouter 在其 API 上重放一个 40 步、约 260K token 的编码 agent 会话，在六种上下文设置下实测 token、缓存命中、成本与准确率。 🔗 阅读原文 via AIHOT · https://aihot.news/items/znhd2p3gkcwkj15qljf9115wx",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (OpenRouter：Announcements)",
+      "category": "教程"
+    },
+    {
+      "title": "Claude 上线 Apple Watch 语音对话并在月度回顾中显示使用时长",
+      "link": "https://aihot.news/items/qukgpm8p1le9wuzorux9w795t",
+      "summary": "Claude 发布应用更新，新增 Apple Watch 语音对话功能，面向 Free、Pro、Max、Ultra、Team 和 Enterprise 全部计划开放，Enterprise 计划默认关闭，且不适用于 Claude for Intune 或部分组织。设置中 Reflect 页面的月度回顾新增使用时长估算，统计自 2026 年 11 月 22 日起的天数。 🔗 阅读原文 via AIHOT · https://aihot.news/items/qukgpm8p1le9wuzorux9w795t",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (Claude 应用发布说明)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "实测数据称 Claude 5 分钟缓存 TTL 吃掉编码账单的 23%",
+      "link": "https://aihot.news/items/anylwn82d8d8m9dmmt9gvrjt9",
+      "summary": "基于 30 天（2026 年 10 月 24 日至 11 月 22 日）生产编码流量分析，23.1% 的 Claude 账单花在开发者停顿后重建已过期的提示词缓存，GPT 为 9.3%，差异源于默认 TTL（Claude 5 分钟、GPT 30 分钟）而非行为差异。 🔗 阅读原文 via AIHOT · https://aihot.news/items/anylwn82d8d8m9dmmt9gvrjt9",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (Hacker News：AI 热帖)",
+      "category": "教程"
+    },
+    {
       "title": "AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy",
       "link": "https://aihot.news/items/ealhuizdzcr8zma4n3sb315qg",
       "summary": "英国 AI Security Institute 发布博客称，GPT-6 Astra 和 GPT-6.2 Astra 在所有完成的运行中攻破其迄今最难的仿真网络靶场 Zero Energy，该靶场无预设攻击路径并与 NCSC 协商设计，GPT-5.6 Sol 则全部尝试失败。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ealhuizdzcr8zma4n3sb315qg",
@@ -122,6 +146,14 @@
       "pub_date": "2026-11-30",
       "author": "noreply@aihot.news (Philipp Schmid)",
       "category": "教程"
+    },
+    {
+      "title": "SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持",
+      "link": "https://aihot.news/items/cgrb73k4azcri6c69f3iu066h",
+      "summary": "Amazon Frontier Model Research 在 AWS re:Invent 发布首个开源权重 MoE 模型 Ergo（1.1T 总参数 / 55B 激活，面向 agentic coding 与专业工作，1M 上下文），SGLang 与 Miles 当天即支持推理和 RL 后训练。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cgrb73k4azcri6c69f3iu066h",
+      "pub_date": "2026-11-30",
+      "author": "noreply@aihot.news (LMSYS Blog)",
+      "category": "AI 产品"
     },
     {
       "title": "Mistral 发布开源多模态嵌入模型 Mistral Multimodal Embed（Clipstral）",
@@ -370,38 +402,6 @@
       "pub_date": "2026-11-25",
       "author": "noreply@aihot.news (Addy Osmani)",
       "category": "教程"
-    },
-    {
-      "title": "MIT 与 Microsoft 论文：GitHub Copilot 使初级软件工程师招聘下降约 40%",
-      "link": "https://aihot.news/items/hyofqy3ukzks1eyr4bu317bez",
-      "summary": "MIT 和 Microsoft 的新论文《AI-Assisted Programming and Labor Demand》利用 5,414 家跨国公司（覆盖 38% 美国程序员）的 GitHub 合同审查时点构造自然实验，估计 Copilot 采用对劳动力需求的影响。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hyofqy3ukzks1eyr4bu317bez",
-      "pub_date": "2026-11-25",
-      "author": "noreply@aihot.news (Rohan Paul)",
-      "category": "论文"
-    },
-    {
-      "title": "千问App免费开放打电话服务，可代用户拨号沟通需求",
-      "link": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si",
-      "summary": "千问App宣布千问Go打电话服务免费开放，用户告知打给谁、要办什么事并授权后，AI可代为拨打电话、沟通需求。文中举例称可帮用户联系酒店前台找回遗落行李并沟通寄回，还适用于订包间、催快递等场景。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cebavio3uyjwli5r3imsuq1si",
-      "pub_date": "2026-11-25",
-      "author": "noreply@aihot.news (公众号：千问APP)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "蚂蚁 inclusionAI 开源 Ming-Image-0.2-Design 图像生成模型",
-      "link": "https://aihot.news/items/hdvt6wswzycj78wnr7r43xn6o",
-      "summary": "蚂蚁 inclusionAI 在 Hugging Face 发布并开源 Ming-Image-0.2-Design，改进复杂构图、光照和文字渲染，可用于电商主图、UI 设计稿和空间效果图。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hdvt6wswzycj78wnr7r43xn6o",
-      "pub_date": "2026-11-25",
-      "author": "noreply@aihot.news (蚂蚁 inclusionAI：HuggingFace 新模型)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Anthropic 上市不到一周跌破 83 美元发行价",
-      "link": "https://aihot.news/items/yhlpti07v4y216qat3ml1qmca",
-      "summary": "Anthropic 于 11 月 24 日首次跌破每股 83 美元的 IPO 发行价，收报 81.91 美元，单日下跌 6.54%，盘中最低约 76 美元，较上市首日高点回撤约 34%，路透社测算其市值一度面临蒸发近 2,000 亿美元的压力。 🔗 阅读原文 via AIHOT · https://aihot.news/items/yhlpti07v4y216qat3ml1qmca",
-      "pub_date": "2026-11-25",
-      "author": "noreply@aihot.news (IT之家·人工智能)",
-      "category": "行业动态"
     }
   ]
 }
