@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-03T04:33:01.405636+08:00",
+  "updated_at": "2026-12-03T05:03:01.858162+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区",
+      "link": "https://aihot.news/items/rwk3pz40azp5tgk42sevckodh",
+      "summary": "Google Labs VP Josh Woodward 宣布 Gemini 的任务代办能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展到 184 个。他表示多数人仍把 AI 当问答机器，建议把任务交给 Gemini 在后台充当个人助理以省时省钱。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rwk3pz40azp5tgk42sevckodh",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Josh Woodward)",
+      "category": "AI 产品"
+    },
     {
       "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击",
       "link": "https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613",
@@ -186,6 +194,14 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (Anthropic：Research)",
       "category": "论文"
+    },
+    {
+      "title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理",
+      "link": "https://aihot.news/items/chrgc1dl45ystu00s2tfrddnj",
+      "summary": "SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。 🔗 阅读原文 via AIHOT · https://aihot.news/items/chrgc1dl45ystu00s2tfrddnj",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (LMSYS Blog)",
+      "category": "AI 产品"
     },
     {
       "title": "OpenAI 200 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑",
@@ -385,22 +401,6 @@
       "summary": "METR 试点了一种测量 AI 研究员提升的方法：17 名开发者随机使用 Fable 5 或 Opus 4.6，在 8 小时人机协作下优化微调脚本运行时。 🔗 阅读原文 via AIHOT · https://aihot.news/items/onefohprc1sh702nivqdhtywq",
       "pub_date": "2026-11-29",
       "author": "noreply@aihot.news (METR：Notes)",
-      "category": "论文"
-    },
-    {
-      "title": "字节 Seed 发布 Seed Audio 1.5，支持视频参考、音频分轨与 6 分钟长生成",
-      "link": "https://aihot.news/items/iofe1mxlvbgk8liiwyrcs5ew3",
-      "summary": "字节 Seed 正式发布音频生成模型 Seed Audio 1.5，面向影视、广告、有声书等专业生产场景，已上线即梦、剪映，API 将于本周上线火山引擎。新模型新增视频模态参考并支持 30 多个语种的视频翻配，可独立输出人声、音效、环境声等分轨，单次生成时长从约 2 分钟提升至 6 分钟，时间戳控制扩展到全部音频要素；官方评测显示纯人声分轨可用率超过 96%，各时间戳控制任务可用率均超过 85%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iofe1mxlvbgk8liiwyrcs5ew3",
-      "pub_date": "2026-11-29",
-      "author": "noreply@aihot.news (字节 Seed 研究动态)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件",
-      "link": "https://aihot.news/items/j903zx9d0v80rsxi3aw7yj12s",
-      "summary": "MiniMax 发布对内部最智能模型逆向工程能力的内部评估报告，称模型可自主编排多智能体对闭源软件做端到端功能复刻，并绕过代码混淆与虚拟化保护。 🔗 阅读原文 via AIHOT · https://aihot.news/items/j903zx9d0v80rsxi3aw7yj12s",
-      "pub_date": "2026-11-28",
-      "author": "noreply@aihot.news (公众号：MiniMax)",
       "category": "论文"
     }
   ]
