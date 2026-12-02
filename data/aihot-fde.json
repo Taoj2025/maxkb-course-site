@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-03T03:33:01.429370+08:00",
+  "updated_at": "2026-12-03T04:03:01.621593+08:00",
   "total": 29,
   "items": [
+    {
+      "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击",
+      "link": "https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613",
+      "summary": "Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker 🔗 阅读原文 via AIHOT · https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Perplexity)",
+      "category": "行业动态"
+    },
     {
       "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
       "link": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
@@ -10,14 +18,6 @@
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Rohan Paul)",
       "category": "论文"
-    },
-    {
-      "title": "Perplexity CEO 披露遭自主 AI 智能体两周攻击，峰值 13 分钟约 4.8 万请求",
-      "link": "https://aihot.news/items/kjjya9wtxqqkbus3p2xlo88iv",
-      "summary": "Perplexity CEO Aravind Srinivas 披露，10 月底至 11 月初有攻击者运行自主 AI 智能体对其公司发起为期两周的攻击，试图窃取 Amazon Bedrock 凭证以获取前沿模型访问权限。攻击高峰时 13 分钟内发送约 48000 个请求。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kjjya9wtxqqkbus3p2xlo88iv",
-      "pub_date": "2026-12-02",
-      "author": "noreply@aihot.news (Aravind Srinivas)",
-      "category": "行业动态"
     },
     {
       "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令",
