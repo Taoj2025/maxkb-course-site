@@ -1,7 +1,7 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-03T02:03:01.607299+08:00",
-  "total": 30,
+  "updated_at": "2026-12-03T02:33:01.755236+08:00",
+  "total": 29,
   "items": [
     {
       "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
@@ -10,6 +10,14 @@
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Rohan Paul)",
       "category": "论文"
+    },
+    {
+      "title": "Perplexity CEO 披露遭自主 AI 智能体两周攻击，峰值 13 分钟约 4.8 万请求",
+      "link": "https://aihot.news/items/kjjya9wtxqqkbus3p2xlo88iv",
+      "summary": "Perplexity CEO Aravind Srinivas 披露，10 月底至 11 月初有攻击者运行自主 AI 智能体对其公司发起为期两周的攻击，试图窃取 Amazon Bedrock 凭证以获取前沿模型访问权限。攻击高峰时 13 分钟内发送约 48000 个请求。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kjjya9wtxqqkbus3p2xlo88iv",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Aravind Srinivas)",
+      "category": "行业动态"
     },
     {
       "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令",
@@ -42,6 +50,14 @@
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Addy Osmani)",
       "category": "观点"
+    },
+    {
+      "title": "GLM-5.4 零时差上线 Mistral Cloud，支持 1M token 上下文与图像输入",
+      "link": "https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
+      "summary": "Mistral 宣布 Z.ai 旗舰编码与智能体模型 GLM-5.4 于发布当天（day zero）接入 Mistral Cloud，基于 Z.ai 的 Loop Transformer 架构，复用 GLM-5 基座的 28 层跨两次迭代，在不增加参数的情况下加深推理，750B 激活参数。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Mistral AI：News)",
+      "category": "AI 产品"
     },
     {
       "title": "Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文",
@@ -218,30 +234,6 @@
       "pub_date": "2026-11-28",
       "author": "noreply@aihot.news (公众号：MiniMax)",
       "category": "论文"
-    },
-    {
-      "title": "Antigravity 实用技巧：在 GEMINI.md 加一句话让模型边干活边汇报",
-      "link": "https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc",
-      "summary": "卡兹克分享一个 Antigravity 使用技巧，针对模型长时间闷头干活不输出信息的问题，只需在 GEMINI.md 中加一句话，要求动手前说要做什么、有发现、换方向、卡住或连干四五步时再说一句，即可获得类似 Claude 或 Codex 那种实时汇报进度的交互体验。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc",
-      "pub_date": "2026-11-27",
-      "author": "noreply@aihot.news (卡兹克)",
-      "category": "教程"
-    },
-    {
-      "title": "Dragos 调查称 MiniMax 在用户请求不存储的情况下仍打开提示词中的私有链接",
-      "link": "https://aihot.news/items/v5fxjqr2vapkk9vn1j9a8ke96",
-      "summary": "据美国安全公司 Dragos，MiniMax 收集并打开了用户提示词中的私有链接，即便用户要求不存储数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/v5fxjqr2vapkk9vn1j9a8ke96",
-      "pub_date": "2026-11-27",
-      "author": "noreply@aihot.news (Rohan Paul)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Browser Use 团队用约 30 个智能体写了上月 81% 的合并代码",
-      "link": "https://aihot.news/items/ckfffpriitxvqxsrq2xnyy7nz",
-      "summary": "Browser Use 的 Sarath Suresh 介绍其“软件工厂”工作方式，他只与一个聊天线程交互，背后约 30 个智能体自动查找并修复生产问题并上线，最近 30 天 1,250 个合并变更中有 1,014 个（81%）由智能体完成。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ckfffpriitxvqxsrq2xnyy7nz",
-      "pub_date": "2026-11-27",
-      "author": "noreply@aihot.news (Browser Use)",
-      "category": "教程"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-03T02:03:01.606073+08:00",
+  "updated_at": "2026-12-03T02:33:01.754384+08:00",
   "total": 50,
   "items": [
     {
@@ -10,6 +10,14 @@
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Rohan Paul)",
       "category": "论文"
+    },
+    {
+      "title": "Perplexity CEO 披露遭自主 AI 智能体两周攻击，峰值 13 分钟约 4.8 万请求",
+      "link": "https://aihot.news/items/kjjya9wtxqqkbus3p2xlo88iv",
+      "summary": "Perplexity CEO Aravind Srinivas 披露，10 月底至 11 月初有攻击者运行自主 AI 智能体对其公司发起为期两周的攻击，试图窃取 Amazon Bedrock 凭证以获取前沿模型访问权限。攻击高峰时 13 分钟内发送约 48000 个请求。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kjjya9wtxqqkbus3p2xlo88iv",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Aravind Srinivas)",
+      "category": "行业动态"
     },
     {
       "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端",
@@ -58,6 +66,14 @@
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Addy Osmani)",
       "category": "观点"
+    },
+    {
+      "title": "GLM-5.4 零时差上线 Mistral Cloud，支持 1M token 上下文与图像输入",
+      "link": "https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
+      "summary": "Mistral 宣布 Z.ai 旗舰编码与智能体模型 GLM-5.4 于发布当天（day zero）接入 Mistral Cloud，基于 Z.ai 的 Loop Transformer 架构，复用 GLM-5 基座的 28 层跨两次迭代，在不增加参数的情况下加深推理，750B 激活参数。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Mistral AI：News)",
+      "category": "AI 产品"
     },
     {
       "title": "Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文",
@@ -154,6 +170,14 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (Ado Kukic)",
       "category": "教程"
+    },
+    {
+      "title": "Anthropic 发布2000名 Claude 用户幸福感与 AI 使用观察研究",
+      "link": "https://aihot.news/items/uiz35dw3p5guvqfxg3ns5cppj",
+      "summary": "Anthropic 对约2192名 Claude.ai 用户开展付费观察研究，并随访624人六个月，考察幸福感与 AI 使用的关系。研究发现使用意图性（intentionality）与四项幸福感指标均正相关（自知识最强 r=0.36），而使用时长几乎无关联；参与者的能力感在六个月内平均下降0.09分（18-24岁下降0.27），80%对 AI 总体持正面态度。 🔗 阅读原文 via AIHOT · https://aihot.news/items/uiz35dw3p5guvqfxg3ns5cppj",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (Anthropic：Research)",
+      "category": "论文"
     },
     {
       "title": "OpenAI 200 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑",
@@ -378,30 +402,6 @@
       "pub_date": "2026-11-27",
       "author": "noreply@aihot.news (面壁智能 OpenBMB)",
       "category": "行业动态"
-    },
-    {
-      "title": "Antigravity 实用技巧：在 GEMINI.md 加一句话让模型边干活边汇报",
-      "link": "https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc",
-      "summary": "卡兹克分享一个 Antigravity 使用技巧，针对模型长时间闷头干活不输出信息的问题，只需在 GEMINI.md 中加一句话，要求动手前说要做什么、有发现、换方向、卡住或连干四五步时再说一句，即可获得类似 Claude 或 Codex 那种实时汇报进度的交互体验。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc",
-      "pub_date": "2026-11-27",
-      "author": "noreply@aihot.news (卡兹克)",
-      "category": "教程"
-    },
-    {
-      "title": "Dragos 调查称 MiniMax 在用户请求不存储的情况下仍打开提示词中的私有链接",
-      "link": "https://aihot.news/items/v5fxjqr2vapkk9vn1j9a8ke96",
-      "summary": "据美国安全公司 Dragos，MiniMax 收集并打开了用户提示词中的私有链接，即便用户要求不存储数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/v5fxjqr2vapkk9vn1j9a8ke96",
-      "pub_date": "2026-11-27",
-      "author": "noreply@aihot.news (Rohan Paul)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Browser Use 团队用约 30 个智能体写了上月 81% 的合并代码",
-      "link": "https://aihot.news/items/ckfffpriitxvqxsrq2xnyy7nz",
-      "summary": "Browser Use 的 Sarath Suresh 介绍其“软件工厂”工作方式，他只与一个聊天线程交互，背后约 30 个智能体自动查找并修复生产问题并上线，最近 30 天 1,250 个合并变更中有 1,014 个（81%）由智能体完成。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ckfffpriitxvqxsrq2xnyy7nz",
-      "pub_date": "2026-11-27",
-      "author": "noreply@aihot.news (Browser Use)",
-      "category": "教程"
     }
   ]
 }
