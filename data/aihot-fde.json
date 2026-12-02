@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-03T01:33:01.716115+08:00",
-  "total": 31,
+  "updated_at": "2026-12-03T02:03:01.607299+08:00",
+  "total": 30,
   "items": [
+    {
+      "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
+      "link": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
+      "summary": "Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。 🔗 阅读原文 via AIHOT · https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Rohan Paul)",
+      "category": "论文"
+    },
     {
       "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令",
       "link": "https://aihot.news/items/qd7mnkuakqnuyvjawt4rmk183",
@@ -233,22 +241,6 @@
       "summary": "Browser Use 的 Sarath Suresh 介绍其“软件工厂”工作方式，他只与一个聊天线程交互，背后约 30 个智能体自动查找并修复生产问题并上线，最近 30 天 1,250 个合并变更中有 1,014 个（81%）由智能体完成。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ckfffpriitxvqxsrq2xnyy7nz",
       "pub_date": "2026-11-27",
       "author": "noreply@aihot.news (Browser Use)",
-      "category": "教程"
-    },
-    {
-      "title": "实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱",
-      "link": "https://aihot.news/items/cdkswjz368inpelrz3f52rekx",
-      "summary": "作者完整实测支付宝 SkillPay 平台的 Skill 变现流程，该平台7月上线，支持买断和订阅两种售卖模式。买断制将 Skill 完整内容交付本地，订阅制把 Skill 保留在云端沙盒中、Agent 看不到明文；买断定价 0.01-50 元，订阅按周月季度收费上限 50 元，免费试用最低 5 次。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cdkswjz368inpelrz3f52rekx",
-      "pub_date": "2026-11-26",
-      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
-      "category": "教程"
-    },
-    {
-      "title": "Karpathy 用 Claude Code 和 Opus 5.5 把美国真实数据做成文明风格游戏地图",
-      "link": "https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj",
-      "summary": "Karpathy 分享用 Claude Code 桌面版加 Opus 5.5（开启 ultracode）构建的美国文明风格游戏地图，7 小时生成 45K 行代码，整合 Census、BEA、BLS、EIA、NOAA 等 31 个真实数据源，统一到 25 km 六边形网格。GDP 映射为金产量、城市按真实产业分化，含 19 个视图、524 个都市的 City View 和覆盖 3,100+ 县的 Explorer，已部署在 https://karpathy.ai/usaciv/。作者 Ado 转发并感叹。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj",
-      "pub_date": "2026-11-26",
-      "author": "noreply@aihot.news (Ado Kukic)",
       "category": "教程"
     }
   ]
