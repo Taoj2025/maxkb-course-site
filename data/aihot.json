@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-04T02:33:02.032550+08:00",
+  "updated_at": "2026-12-04T03:03:02.210528+08:00",
   "total": 50,
   "items": [
     {
@@ -116,6 +116,14 @@
       "category": "教程"
     },
     {
+      "title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元",
+      "link": "https://aihot.news/items/xvlhbknjgzhvl3zpfxr3qsa0t",
+      "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 和 Avenir 领投。 🔗 阅读原文 via AIHOT · https://aihot.news/items/xvlhbknjgzhvl3zpfxr3qsa0t",
+      "pub_date": "2026-12-02",
+      "author": "noreply@aihot.news (Cognition 模型 / Devin 博客)",
+      "category": "行业动态"
+    },
+    {
       "title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现",
       "link": "https://aihot.news/items/se5rte1whdam0v3yy699kskjz",
       "summary": "Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、ServiceNow、HubSpot、You.com 等 45 家伙伴新增 68 个基准，使 Index 达到 87 家伙伴、20 个领域、134 项评测。 🔗 阅读原文 via AIHOT · https://aihot.news/items/se5rte1whdam0v3yy699kskjz",
@@ -124,9 +132,9 @@
       "category": "论文"
     },
     {
-      "title": "Mistral 发布生成内容标记与检测工具",
+      "title": "Mistral 发布 AI 生成内容标记与检测工具，支持水印和 C2PA 元数据",
       "link": "https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr",
-      "summary": "Mistral 宣布在其产品与推理层上线生成内容标记和检测能力，采用水印和符合 C2PA 规范的元数据（含数字签名和时间戳）两层独立技术，并同步提供检测 API 和公开检测页面 mistral.ai/verify。Vibe 用户默认开启标记（OCR 和语音转录模型除外），Studio 和 API 用户默认关闭、可按调用选择启用；SaaS 客户无需配置即可使用，自托管客户需自行管理水印密钥和证书。 🔗 阅读原文 via AIHOT · https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr",
+      "summary": "Mistral 宣布在其产品与推理层提供生成内容标记和检测能力，采用水印与元数据两种相互独立的技术：水印是在模型生成 token 中嵌入不可感知的统计信号，元数据则遵循 C2PA 标准并包含数字签名和时间戳。 🔗 阅读原文 via AIHOT · https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr",
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Mistral AI：News)",
       "category": "AI 产品"
@@ -156,9 +164,9 @@
       "category": "观点"
     },
     {
-      "title": "GLM-5.4 零时差上线 Mistral Cloud，支持 1M token 上下文与图像输入",
+      "title": "GLM-5.4 上线 Mistral Cloud，首日开放",
       "link": "https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
-      "summary": "Mistral 宣布 Z.ai 旗舰编码与智能体模型 GLM-5.4 于发布当天（day zero）接入 Mistral Cloud，基于 Z.ai 的 Loop Transformer 架构，复用 GLM-5 基座的 28 层跨两次迭代，在不增加参数的情况下加深推理，750B 激活参数。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
+      "summary": "Mistral 宣布 Z.ai 新旗舰编码与智能体模型 GLM-5.4 首日上线 Mistral Cloud，沿用 GLM-5.3 的同一 API 和定价，输入 $1.4/M tokens、输出 $4.4/M tokens。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tld1hlnwle6eandegfrjdz0t3",
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Mistral AI：News)",
       "category": "AI 产品"
@@ -284,6 +292,14 @@
       "category": "AI 产品"
     },
     {
+      "title": "Mistral AI 深入解析 Voxtral Transcribe 3 语音识别模型的架构与训练方法",
+      "link": "https://aihot.news/items/k22wq90k547e3854mampps7cd",
+      "summary": "Mistral AI 发布技术博客，详解 Voxtral Transcribe 3 与 Voxtral Transcribe Realtime 3 的架构和四阶段训练，语言支持扩展到 53 种，Small 版基于 Mistral Small 4，Mini 版基于 Ministral 3B，价格 $0.003/min。 🔗 阅读原文 via AIHOT · https://aihot.news/items/k22wq90k547e3854mampps7cd",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (Mistral AI：News)",
+      "category": "论文"
+    },
+    {
       "title": "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything",
       "link": "https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
       "summary": "Ai2 发布 DR Tulu 2 开源深度研究智能体及自动构建模拟搜索环境的 DR-Anything 框架。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
@@ -386,22 +402,6 @@
       "pub_date": "2026-11-30",
       "author": "noreply@aihot.news (Philipp Schmid)",
       "category": "教程"
-    },
-    {
-      "title": "SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持",
-      "link": "https://aihot.news/items/cgrb73k4azcri6c69f3iu066h",
-      "summary": "Amazon Frontier Model Research 在 AWS re:Invent 发布首个开源权重 MoE 模型 Ergo（1.1T 总参数 / 55B 激活，面向 agentic coding 与专业工作，1M 上下文），SGLang 与 Miles 当天即支持推理和 RL 后训练。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cgrb73k4azcri6c69f3iu066h",
-      "pub_date": "2026-11-30",
-      "author": "noreply@aihot.news (LMSYS Blog)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Mistral 发布开源多模态嵌入模型 Mistral Multimodal Embed（Clipstral）",
-      "link": "https://aihot.news/items/t3z2660xynyi9i8muqb28juns",
-      "summary": "Mistral 发布开源权重多模态嵌入模型 Mistral Multimodal Embed（Clipstral），参数量 1.24B，将图像、视频和多语言文本统一嵌入共享向量空间，在 4B 参数以内的开放模型中取得最强的图像与视频检索表现。 🔗 阅读原文 via AIHOT · https://aihot.news/items/t3z2660xynyi9i8muqb28juns",
-      "pub_date": "2026-11-30",
-      "author": "noreply@aihot.news (Mistral AI：News)",
-      "category": "AI 模型"
     }
   ]
 }
