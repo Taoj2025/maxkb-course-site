@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-04T04:03:02.406998+08:00",
+  "updated_at": "2026-12-04T04:33:02.314256+08:00",
   "total": 50,
   "items": [
     {
@@ -10,6 +10,14 @@
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Microsoft AI：官方博客)",
       "category": "AI 模型"
+    },
+    {
+      "title": "Linear 推出 Documents 文档功能",
+      "link": "https://aihot.news/items/umsqqc2wuh2pgsuzsb9xurilm",
+      "summary": "Linear 推出 Documents 文档功能，为私有草稿、团队资源和公司知识提供独立于项目的存放处，已有约 8000 份文档从 Google Docs 和 Notion 迁入，包括公司手册。文档基于 Markdown，通过 MCP 智能体可查找、读取、创建和更新文档，支持版本历史与定时或事件触发的自动更新；文档打开速度在桌面端和网页端均低于一秒。 🔗 阅读原文 via AIHOT · https://aihot.news/items/umsqqc2wuh2pgsuzsb9xurilm",
+      "pub_date": "2026-12-03",
+      "author": "noreply@aihot.news (Linear：Now)",
+      "category": "AI 产品"
     },
     {
       "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型",
@@ -66,6 +74,14 @@
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Google Research：Blog)",
       "category": "AI 模型"
+    },
+    {
+      "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟",
+      "link": "https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
+      "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
+      "pub_date": "2026-12-03",
+      "author": "noreply@aihot.news (Apple Machine Learning Research)",
+      "category": "论文"
     },
     {
       "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区",
@@ -386,22 +402,6 @@
       "pub_date": "2026-11-30",
       "author": "noreply@aihot.news (英国 AI Security Institute：Blog)",
       "category": "论文"
-    },
-    {
-      "title": "继 Anthropic 之后，OpenAI 奥尔特曼与布罗克曼呼吁为超级智能设动态上限",
-      "link": "https://aihot.news/items/e8bxffb0wu0rlxllo1g0army2",
-      "summary": "在 Dario Amodei 提出前沿 AI 发展节奏立法方案数小时后，OpenAI 的 Sam Altman 与 Greg Brockman 发布基调相近的博客，提议针对超级智能设置动态智能上限，并要求企业按能力阈值证明安全保障。 🔗 阅读原文 via AIHOT · https://aihot.news/items/e8bxffb0wu0rlxllo1g0army2",
-      "pub_date": "2026-11-30",
-      "author": "noreply@aihot.news (IT之家·人工智能)",
-      "category": "观点"
-    },
-    {
-      "title": "GitHub Copilot code review 重建 Lite 与 Balanced 档位并推出新 Max 档",
-      "link": "https://aihot.news/items/a2cu897elot1wbp3w267u0hgz",
-      "summary": "GitHub Copilot code review 用多个独立互补的审查智能体重建了 Lite 和 Balanced 档位，并推出面向高风险 pull request 的 Max 档。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a2cu897elot1wbp3w267u0hgz",
-      "pub_date": "2026-11-30",
-      "author": "noreply@aihot.news (GitHub Blog)",
-      "category": "AI 产品"
     }
   ]
 }
