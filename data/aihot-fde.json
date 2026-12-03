@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-04T05:03:01.901625+08:00",
+  "updated_at": "2026-12-04T05:33:01.387562+08:00",
   "total": 28,
   "items": [
+    {
+      "title": "Grok Bot 工程负责人分享仓库智能体文本审计提示词",
+      "link": "https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5",
+      "summary": "Lauren Tan 分享一个可复用提示词，用于审计仓库中面向智能体的非结构化文本（AGENTS.md、skills、cursor rules 等），将其尽可能替换为可执行代码、类型、lint 和测试。 🔗 阅读原文 via AIHOT · https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5",
+      "pub_date": "2026-12-03",
+      "author": "noreply@aihot.news (Lauren Tan)",
+      "category": "教程"
+    },
     {
       "title": "MiniMax M4 上线 OpenRouter 并支持视频输入",
       "link": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru",
@@ -218,14 +226,6 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (vLLM 官方博客)",
       "category": "AI 产品"
-    },
-    {
-      "title": "实测数据称 Claude 5 分钟缓存 TTL 吃掉编码账单的 23%",
-      "link": "https://aihot.news/items/anylwn82d8d8m9dmmt9gvrjt9",
-      "summary": "基于 30 天（2026 年 10 月 24 日至 11 月 22 日）生产编码流量分析，23.1% 的 Claude 账单花在开发者停顿后重建已过期的提示词缓存，GPT 为 9.3%，差异源于默认 TTL（Claude 5 分钟、GPT 30 分钟）而非行为差异。 🔗 阅读原文 via AIHOT · https://aihot.news/items/anylwn82d8d8m9dmmt9gvrjt9",
-      "pub_date": "2026-12-01",
-      "author": "noreply@aihot.news (Hacker News：AI 热帖)",
-      "category": "教程"
     }
   ]
 }
