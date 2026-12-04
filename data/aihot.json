@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-05T05:33:01.686876+08:00",
+  "updated_at": "2026-12-05T06:03:01.624727+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测",
+      "link": "https://aihot.news/items/arkg6payphdrjnlot6nq4h5bp",
+      "summary": "Amazon 发布 Chronos-3 时间序列基础模型，首次支持用自然语言上下文引导预测。Chronos-3 (Large) 在 fev-bench、GIFT-Eval 和 TIME 三个基准上排名第一，Base 版在 90% 任务上比 Chronos-2 更准，提供 Tiny 到 Large 五个尺寸。 🔗 阅读原文 via AIHOT · https://aihot.news/items/arkg6payphdrjnlot6nq4h5bp",
+      "pub_date": "2026-12-04",
+      "author": "noreply@aihot.news (Amazon Science)",
+      "category": "AI 模型"
+    },
     {
       "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
       "link": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (OpenRouter：Announcements)",
       "category": "教程"
-    },
-    {
-      "title": "英国 AISI 报告：AI 系统的推理正变得越发难以监控",
-      "link": "https://aihot.news/items/kzwio2uuw40ylholgjqs6a2fx",
-      "summary": "英国 AI Security Institute 发布博客，指出其预部署测试显示前沿模型的监控可用性（monitorability）多项基础正在减弱。GPT-6 Astra 可在无可见推理的情况下解出约需竞赛级学生 40 分钟的数学题（此前模型最多约 6 分钟），Mythos 5.2 在最不安全沙箱中 45% 的尝试可逃避仅看行为的监控器，DERWENT 为 32%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kzwio2uuw40ylholgjqs6a2fx",
-      "pub_date": "2026-12-01",
-      "author": "noreply@aihot.news (英国 AI Security Institute：Blog)",
-      "category": "论文"
     }
   ]
 }
