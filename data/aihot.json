@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-05T03:03:01.841570+08:00",
+  "updated_at": "2026-12-05T03:33:01.700773+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法",
+      "link": "https://aihot.news/items/lthd6hlvvmt4m5lwj248kgdrk",
+      "summary": "Anthropic 开发者关系的 Ado 分享 Claude Code 的 prompt hook 用法：当规则不是机械判断时，hook 输入加一句描述会发给一个小型 Claude 后台模型，返回 { ok, reason }。 🔗 阅读原文 via AIHOT · https://aihot.news/items/lthd6hlvvmt4m5lwj248kgdrk",
+      "pub_date": "2026-12-04",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
     {
       "title": "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数",
       "link": "https://aihot.news/items/irucqeu1dgjaxbuaz8s7hfq9c",
@@ -154,6 +162,14 @@
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Linear：Now)",
       "category": "AI 产品"
+    },
+    {
+      "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷",
+      "link": "https://aihot.news/items/gy26m1p5q53urk3m8f1sef2oy",
+      "summary": "Anthropic 联合创始人 Jared Kaplan 回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的提案，并公开 Anthropic 自家的预训练损失曲线与内部 AECI 数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gy26m1p5q53urk3m8f1sef2oy",
+      "pub_date": "2026-12-03",
+      "author": "noreply@aihot.news (Anthropic：Research)",
+      "category": "观点"
     },
     {
       "title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (TechCrunch：AI)",
       "category": "行业动态"
-    },
-    {
-      "title": "The Information：OpenAI 预计今年现金消耗达 450 亿美元，比 2 月预测高出 80%",
-      "link": "https://aihot.news/items/x2ksebjgu4ea86lagfzjt2rjq",
-      "summary": "据 The Information 报道，OpenAI 现预计今年现金消耗 450 亿美元，比 2 月预测的 250 亿美元高出 80%。主要驱动是到 2030 年约 7500 亿美元的计算支出计划，以及 Jalapeno 定制芯片和一款消费设备；营收也在增长，2026 年预测 350 亿美元，2027 年约 1050 亿美元。 🔗 阅读原文 via AIHOT · https://aihot.news/items/x2ksebjgu4ea86lagfzjt2rjq",
-      "pub_date": "2026-12-01",
-      "author": "noreply@aihot.news (Rohan Paul)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Google DeepMind 开源 CellGemma 细胞响应预测模型",
-      "link": "https://aihot.news/items/dty6g0cbqyqw94lwnyc6r6qg2",
-      "summary": "Google DeepMind 发布开源基础模型 CellGemma，用于预测人类细胞对候选治疗的响应，采用 Apache 2.0 许可。模型基于 Gemma 4 E4B 架构，训练超过 5.64 亿个细胞状态，可在单张工作站 GPU 上本地运行，覆盖小分子药物、细胞因子、CRISPR 基因扰动和真实治疗四类干预。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dty6g0cbqyqw94lwnyc6r6qg2",
-      "pub_date": "2026-12-01",
-      "author": "noreply@aihot.news (Google DeepMind：Blog)",
-      "category": "AI 模型"
     }
   ]
 }
