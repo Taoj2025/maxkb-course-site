@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-04T08:03:02.439946+08:00",
+  "updated_at": "2026-12-04T08:33:01.648820+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
+      "link": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
+      "summary": "作者实测 MiniMax 新发布的旗舰大模型 M4，总参数 2.74T、激活参数 66B、上下文 100 万 Token，并将开源。其技术报告《MiniMax M4: 算力约束下的智能前沿》披露用华为昇腾 950DT 跑 2.74T 模型实现单芯片每秒 1589 Token 吞吐，依赖 MSA2 稀疏注意力和 MFlashKV 把部分显存需求转化为 SSD 存储。 🔗 阅读原文 via AIHOT · https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
+      "pub_date": "2026-12-03",
+      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
+      "category": "AI 模型"
+    },
     {
       "title": "Grok Bot 工程负责人分享仓库智能体文本审计提示词",
       "link": "https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (OpenRouter：Announcements)",
       "category": "教程"
-    },
-    {
-      "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持",
-      "link": "https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f",
-      "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f",
-      "pub_date": "2026-12-01",
-      "author": "noreply@aihot.news (vLLM 官方博客)",
-      "category": "AI 产品"
     }
   ]
 }
