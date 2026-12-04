@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-05T00:33:02.233607+08:00",
+  "updated_at": "2026-12-05T01:03:02.119022+08:00",
   "total": 50,
   "items": [
     {
@@ -228,14 +228,6 @@
       "category": "行业动态"
     },
     {
-      "title": "CMU 发布 Safety Nudges 浏览器扩展，实时提示 ChatGPT 与 Claude 对话中的安全风险",
-      "link": "https://aihot.news/items/qic7e801g4tes4ut069vhgixi",
-      "summary": "CMU 团队推出 Safety Nudges Chrome 扩展，用不同供应商的外部 LLM 审查用户与 ChatGPT、Claude 的最新对话，按 14 类问题（如过度自信、潜在幻觉、谄媚、拟人化语言、隐私风险）给出带证据片段和风险等级的提示。 🔗 阅读原文 via AIHOT · https://aihot.news/items/qic7e801g4tes4ut069vhgixi",
-      "pub_date": "2026-12-02",
-      "author": "noreply@aihot.news (CMU：Machine Learning Blog)",
-      "category": "论文"
-    },
-    {
       "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析",
       "link": "https://aihot.news/items/k484dos1zae0nszd44tmmxtjy",
       "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。 🔗 阅读原文 via AIHOT · https://aihot.news/items/k484dos1zae0nszd44tmmxtjy",
@@ -402,6 +394,14 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (Google DeepMind：Blog)",
       "category": "AI 产品"
+    },
+    {
+      "title": "OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案",
+      "link": "https://aihot.news/items/dgbsz4t9tt6668g8lrvwonamh",
+      "summary": "OpenAI 宣布扩大与 AWS 的合作，将 Cyber 模型接入 Amazon Bedrock，面向企业网络安全防御与 AI 落地。符合条件的 AWS 客户可通过 Daybreak Red 使用 GPT‑6 Cyber，通过 Daybreak Blue 使用 GPT‑6 Sol 和 GPT‑6 Luna 测试防御，GPT‑6.2 Cyber 即将上线 Bedrock。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dgbsz4t9tt6668g8lrvwonamh",
+      "pub_date": "2026-12-01",
+      "author": "noreply@aihot.news (OpenAI 官网动态)",
+      "category": "行业动态"
     }
   ]
 }
