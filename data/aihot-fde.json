@@ -1,8 +1,24 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-04T10:03:02.365090+08:00",
-  "total": 29,
+  "updated_at": "2026-12-04T10:33:01.443316+08:00",
+  "total": 31,
   "items": [
+    {
+      "title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行",
+      "link": "https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
+      "summary": "Unsloth 宣布 Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在 18GB 内存上本地运行，并上传了 MLX 量化，支持经 Unsloth Desktop 自动 offload。引用的 Qwen 官方内容称该模型为 35B 总参数、3B 激活的原生多模态 MoE，1M token 原生上下文，Apache 2.0 开源。图中列出 UD-IQ1_S 9.3GB 到 UD-Q8_K_XL 38.8GB 的硬件需求档位，并给出 DeepSWE v1.3 得分 61.8、Terminal Bench 4.1 得分 21.2 的对比。GGUF 与指南链接见原文。 🔗 阅读原文 via AIHOT · https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
+      "pub_date": "2026-12-04",
+      "author": "noreply@aihot.news (Unsloth)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+      "link": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
+      "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。 🔗 阅读原文 via AIHOT · https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
+      "pub_date": "2026-12-04",
+      "author": "noreply@aihot.news (Hugging Face 官方团队博客)",
+      "category": "AI 模型"
+    },
     {
       "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
       "link": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc",
@@ -18,6 +34,14 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (OpenRouter：Announcements)",
       "category": "教程"
+    },
+    {
+      "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持",
+      "link": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap",
+      "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap",
+      "pub_date": "2026-12-04",
+      "author": "noreply@aihot.news (vLLM 官方博客)",
+      "category": "AI 产品"
     },
     {
       "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
@@ -226,14 +250,6 @@
       "pub_date": "2026-12-01",
       "author": "noreply@aihot.news (Ado Kukic)",
       "category": "教程"
-    },
-    {
-      "title": "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything",
-      "link": "https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
-      "summary": "Ai2 发布 DR Tulu 2 开源深度研究智能体及自动构建模拟搜索环境的 DR-Anything 框架。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
-      "pub_date": "2026-12-01",
-      "author": "noreply@aihot.news (Ai2 / Allen Institute for AI)",
-      "category": "AI 模型"
     }
   ]
 }
