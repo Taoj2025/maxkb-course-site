@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-05T06:33:01.475273+08:00",
-  "total": 34,
+  "updated_at": "2026-12-05T07:03:02.317209+08:00",
+  "total": 35,
   "items": [
+    {
+      "title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上",
+      "link": "https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu",
+      "summary": "Ado Kukic 介绍 Claude 上下文管理的两行改动：添加 tool_search_tool_bm25_20251119（自然语言查询）或其 regex 变体，并对很少用的工具设置 defer_loading: true。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu",
+      "pub_date": "2026-12-04",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
     {
       "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
       "link": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78",
@@ -188,6 +196,14 @@
       "category": "AI 模型"
     },
     {
+      "title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力",
+      "link": "https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj",
+      "summary": "Berkeley RDI 团队发布 FantasticML 基准，包含 48 个专家验证的 ML 研究任务，覆盖预训练、机器人、AI for Science 等 7 个方向，每个任务中位复现 10 个参考方法，并用独立验证器隔离评分规则以防作弊。 🔗 阅读原文 via AIHOT · https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj",
+      "pub_date": "2026-12-03",
+      "author": "noreply@aihot.news (Berkeley RDI：Blog)",
+      "category": "论文"
+    },
+    {
       "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击",
       "link": "https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613",
       "summary": "Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker 🔗 阅读原文 via AIHOT · https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613",
@@ -263,14 +279,6 @@
       "title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本",
       "link": "https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju",
       "summary": "OpenRouter 在 9K、66K、330K tokens 三档目录上用 40 个问题实测 RAG 与 CAG。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju",
-      "pub_date": "2026-12-02",
-      "author": "noreply@aihot.news (OpenRouter：Announcements)",
-      "category": "教程"
-    },
-    {
-      "title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%",
-      "link": "https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk",
-      "summary": "OpenRouter 测算其目录中 354 个付费文本模型的价格，截至 2026 年 11 月 16 日，中位价格为每百万输入 token $0.41、输出 $1.93；按真实流量加权后降至 $0.09/$0.50。 🔗 阅读原文 via AIHOT · https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk",
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (OpenRouter：Announcements)",
       "category": "教程"

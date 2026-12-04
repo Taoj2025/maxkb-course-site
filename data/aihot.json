@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-05T06:33:01.474393+08:00",
+  "updated_at": "2026-12-05T07:03:02.316000+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上",
+      "link": "https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu",
+      "summary": "Ado Kukic 介绍 Claude 上下文管理的两行改动：添加 tool_search_tool_bm25_20251119（自然语言查询）或其 regex 变体，并对很少用的工具设置 defer_loading: true。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu",
+      "pub_date": "2026-12-04",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
     {
       "title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测",
       "link": "https://aihot.news/items/arkg6payphdrjnlot6nq4h5bp",
@@ -268,6 +276,14 @@
       "category": "论文"
     },
     {
+      "title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力",
+      "link": "https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj",
+      "summary": "Berkeley RDI 团队发布 FantasticML 基准，包含 48 个专家验证的 ML 研究任务，覆盖预训练、机器人、AI for Science 等 7 个方向，每个任务中位复现 10 个参考方法，并用独立验证器隔离评分规则以防作弊。 🔗 阅读原文 via AIHOT · https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj",
+      "pub_date": "2026-12-03",
+      "author": "noreply@aihot.news (Berkeley RDI：Blog)",
+      "category": "论文"
+    },
+    {
       "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区",
       "link": "https://aihot.news/items/rwk3pz40azp5tgk42sevckodh",
       "summary": "Google Labs VP Josh Woodward 宣布 Gemini 的任务代办能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展到 184 个。他表示多数人仍把 AI 当问答机器，建议把任务交给 Gemini 在后台充当个人助理以省时省钱。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rwk3pz40azp5tgk42sevckodh",
@@ -383,22 +399,6 @@
       "title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本",
       "link": "https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju",
       "summary": "OpenRouter 在 9K、66K、330K tokens 三档目录上用 40 个问题实测 RAG 与 CAG。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju",
-      "pub_date": "2026-12-02",
-      "author": "noreply@aihot.news (OpenRouter：Announcements)",
-      "category": "教程"
-    },
-    {
-      "title": "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力",
-      "link": "https://aihot.news/items/lk1pi512d2ghitztfsmmmzd4g",
-      "summary": "OpenAI 宣布将主动式个人助理 Dots 扩展到全球 ChatGPT Plus、Pro、Business Standard 和 Business Premium 计划，并在 Enterprise 默认开启，同时覆盖 EEA、英国和瑞士。 🔗 阅读原文 via AIHOT · https://aihot.news/items/lk1pi512d2ghitztfsmmmzd4g",
-      "pub_date": "2026-12-02",
-      "author": "noreply@aihot.news (OpenAI 官网动态)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%",
-      "link": "https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk",
-      "summary": "OpenRouter 测算其目录中 354 个付费文本模型的价格，截至 2026 年 11 月 16 日，中位价格为每百万输入 token $0.41、输出 $1.93；按真实流量加权后降至 $0.09/$0.50。 🔗 阅读原文 via AIHOT · https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk",
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (OpenRouter：Announcements)",
       "category": "教程"
