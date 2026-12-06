@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-07T05:03:02.220218+08:00",
+  "updated_at": "2026-12-07T05:33:01.415492+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Anthropic 员工讲解 Claude 聊天内交互式可视化的用法",
+      "link": "https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx",
+      "summary": "Anthropic 开发者关系的 Ado Kukic 讲解 Claude 在聊天中生成的交互式 HTML 可视化：由 Claude 根据问题从零生成、非模板套用，可点击图内元素触发下一步提示，也可直接要求“画成图”“加个滑块”或上传 CSV 让 Claude 出图。 🔗 阅读原文 via AIHOT · https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx",
+      "pub_date": "2026-12-06",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
     {
       "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成",
       "link": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp",
@@ -393,14 +401,6 @@
       "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。 🔗 阅读原文 via AIHOT · https://aihot.news/items/k484dos1zae0nszd44tmmxtjy",
       "pub_date": "2026-12-02",
       "author": "noreply@aihot.news (Meta Engineering Blog)",
-      "category": "论文"
-    },
-    {
-      "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
-      "link": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
-      "summary": "Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。 🔗 阅读原文 via AIHOT · https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
-      "pub_date": "2026-12-02",
-      "author": "noreply@aihot.news (Rohan Paul)",
       "category": "论文"
     }
   ]
