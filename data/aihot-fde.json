@@ -1,8 +1,24 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-08T01:33:02.145545+08:00",
-  "total": 27,
+  "updated_at": "2026-12-08T02:03:01.552499+08:00",
+  "total": 28,
   "items": [
+    {
+      "title": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议",
+      "link": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+      "summary": "Anthropic 的 Ado Kukic 介绍 Claude Code 新的 advisor 功能：用户指定顾问模型，Claude 在选择方案前、同一错误反复出现时、说 done 之前等时机调用它，顾问能看到完整对话和工具调用结果并返回建议；若建议与证据冲突，Claude 会说明而不盲从。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
+    {
+      "title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型",
+      "link": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+      "summary": "蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。 🔗 阅读原文 via AIHOT · https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (蚂蚁百灵)",
+      "category": "AI 模型"
+    },
     {
       "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
       "link": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
@@ -210,14 +226,6 @@
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Ai2 / Allen Institute for AI)",
       "category": "AI 模型"
-    },
-    {
-      "title": "NSA 要求国家安全系统立即迁移后量子密码，前沿实验室密码学传闻获证实",
-      "link": "https://aihot.news/items/ad61oe340jk6j3nh81x1591d0",
-      "summary": "Latent Space 日报报道 NSA 要求美国国家安全系统的所有者和供应商立即加速迁移到后量子（PQ）密码，理由是前沿 AI 实验室私下披露的当今密码学发现；Cloudflare CEO Matthew Prince 称该警告与 Anthropic CIRG 格密码论文无关。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ad61oe340jk6j3nh81x1591d0",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (Latent Space)",
-      "category": "行业动态"
     }
   ]
 }
