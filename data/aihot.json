@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-08T00:03:02.115612+08:00",
+  "updated_at": "2026-12-08T00:33:02.210905+08:00",
   "total": 50,
   "items": [
     {
@@ -26,6 +26,14 @@
       "pub_date": "2026-12-06",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
       "category": "行业动态"
+    },
+    {
+      "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现",
+      "link": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
+      "summary": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。 🔗 阅读原文 via AIHOT · https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
+      "pub_date": "2026-12-06",
+      "author": "noreply@aihot.news (英国 AI Security Institute：Blog)",
+      "category": "论文"
     },
     {
       "title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Google Research：Blog)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟",
-      "link": "https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
-      "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (Apple Machine Learning Research)",
-      "category": "论文"
     }
   ]
 }
