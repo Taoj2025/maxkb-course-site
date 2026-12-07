@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-08T01:03:01.650638+08:00",
+  "updated_at": "2026-12-08T01:33:02.144676+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+      "link": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+      "summary": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (GitHub Blog)",
+      "category": "AI 产品"
+    },
     {
       "title": "法官拒绝封存 ChatGPT 对话记录后，OpenAI 申请驳回校园枪击相关诉讼",
       "link": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13",
@@ -10,6 +18,14 @@
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (TechCrunch：AI)",
       "category": "行业动态"
+    },
+    {
+      "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率",
+      "link": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+      "summary": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。 🔗 阅读原文 via AIHOT · https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (Ai2 / Allen Institute for AI)",
+      "category": "AI 模型"
     },
     {
       "title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Black Forest Labs：Blog)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码",
-      "link": "https://aihot.news/items/rqewu49razhy8anz26keaq4s8",
-      "summary": "Factory 发布开源技能 migrate-post-quantum，指导 AI Agent 盘点系统中使用 RSA、椭圆曲线密码和 Diffie-Hellman 的位置，按紧迫度排序并提交修复 pull request，兼容 Factory Droid 及任何支持 Agent Skills 格式的智能体。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rqewu49razhy8anz26keaq4s8",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (Factory 研究 / 产品)",
-      "category": "教程"
-    },
-    {
-      "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查",
-      "link": "https://aihot.news/items/o9epz1qd7r5pnyofxefkmab9f",
-      "summary": "Anthropic 可解释性团队的 Jack Lindsey 发布优先级更新，宣布研究方向从全面机制理解转向更直接影响 AI 安全的工作。动机包括黑盒监控可能随模型能力下降而失效，如 Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。 🔗 阅读原文 via AIHOT · https://aihot.news/items/o9epz1qd7r5pnyofxefkmab9f",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (Anthropic：Transformer Circuits)",
-      "category": "观点"
     }
   ]
 }
