@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-07T23:03:01.585601+08:00",
+  "updated_at": "2026-12-07T23:33:02.413653+08:00",
   "total": 50,
   "items": [
     {
@@ -9,6 +9,14 @@
       "summary": "OpenRouter 基于 Claude Code 真实会话和一项账本编码任务对比 DeepSeek 与 Claude。10 到 49 轮会话的中位成本为 DeepSeek V4.1 Flash 1017 $0.027、Claude Haiku 5.5 $0.043、Sonnet 5.5 $0.53、Opus 5.5 $1.33；五个模型均通过全部 10 个隐藏测试。 🔗 阅读原文 via AIHOT · https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp",
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (OpenRouter：Announcements)",
+      "category": "教程"
+    },
+    {
+      "title": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法",
+      "link": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
+      "summary": "Anthropic 的前向部署工程师团队分享企业级智能体从想法到生产的完整方法论，分为五个阶段共 13 步，覆盖用例优先级、发现与设计、构建与评估、上线和持续维护。 🔗 阅读原文 via AIHOT · https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (Claude：Blog)",
       "category": "教程"
     },
     {
@@ -393,14 +401,6 @@
       "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Apple Machine Learning Research)",
-      "category": "论文"
-    },
-    {
-      "title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力",
-      "link": "https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj",
-      "summary": "Berkeley RDI 团队发布 FantasticML 基准，包含 48 个专家验证的 ML 研究任务，覆盖预训练、机器人、AI for Science 等 7 个方向，每个任务中位复现 10 个参考方法，并用独立验证器隔离评分规则以防作弊。 🔗 阅读原文 via AIHOT · https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (Berkeley RDI：Blog)",
       "category": "论文"
     }
   ]
