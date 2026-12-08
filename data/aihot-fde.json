@@ -1,7 +1,7 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-09T00:03:02.209962+08:00",
-  "total": 23,
+  "updated_at": "2026-12-09T00:33:02.301557+08:00",
+  "total": 24,
   "items": [
     {
       "title": "Addy Osmani 谈有或没有智能体的好写作",
@@ -10,6 +10,14 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Addy Osmani)",
       "category": "教程"
+    },
+    {
+      "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+      "link": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+      "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。 🔗 阅读原文 via AIHOT · https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Meta AI：Research Blog)",
+      "category": "AI 模型"
     },
     {
       "title": "Factory 发布企业智能体基准 FEII v1.0 并公布首个模型排行榜",
@@ -26,6 +34,14 @@
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
       "category": "教程"
+    },
+    {
+      "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5",
+      "link": "https://aihot.news/items/cnke140kohg990jnaiicqriyo",
+      "summary": "英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cnke140kohg990jnaiicqriyo",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (英国 AI Security Institute：Blog)",
+      "category": "论文"
     },
     {
       "title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单",
@@ -178,14 +194,6 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (通义千问 / Qwen)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行",
-      "link": "https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
-      "summary": "Unsloth 宣布 Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在 18GB 内存上本地运行，并上传了 MLX 量化，支持经 Unsloth Desktop 自动 offload。引用的 Qwen 官方内容称该模型为 35B 总参数、3B 激活的原生多模态 MoE，1M token 原生上下文，Apache 2.0 开源。图中列出 UD-IQ1_S 9.3GB 到 UD-Q8_K_XL 38.8GB 的硬件需求档位，并给出 DeepSWE v1.3 得分 61.8、Terminal Bench 4.1 得分 21.2 的对比。GGUF 与指南链接见原文。 🔗 阅读原文 via AIHOT · https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (Unsloth)",
-      "category": "AI 产品"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-09T00:03:02.209055+08:00",
+  "updated_at": "2026-12-09T00:33:02.300665+08:00",
   "total": 50,
   "items": [
     {
-      "title": "Microsoft AI 提出政府应以法律划定 AI 发展的安全边界",
+      "title": "Mustafa Suleyman 称政府需在 2027 年以法律划定 AI 发展安全前沿",
       "link": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
-      "summary": "Microsoft AI 发布治理报告，由 Mustafa Suleyman 撰文呼吁各国政府在 2027 年前以法律定义 AI 发展的安全边界。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+      "summary": "Microsoft AI 的 Mustafa Suleyman 撰文称，2027 年各国政府需以法律为 AI 发展划定安全前沿，并发布包含具体治理提案的报告。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Microsoft AI：官方博客)",
       "category": "观点"
@@ -44,6 +44,14 @@
       "category": "教程"
     },
     {
+      "title": "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半",
+      "link": "https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+      "summary": "Meta 发布 Muse Ember 1.1，在智能体、编码和多模态任务上较 Muse Ember 1.0 更强，每任务成本约为一半，Artificial Analysis Intelligence Index v5.0.2 得分 40.8、每任务成本 $0.077。 🔗 阅读原文 via AIHOT · https://aihot.news/items/t4ph7ttikklrnxeku0mdrsh6q",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Meta AI：Research Blog)",
+      "category": "AI 模型"
+    },
+    {
       "title": "Factory 发布企业智能体基准 FEII v1.0 并公布首个模型排行榜",
       "link": "https://aihot.news/items/um0w20znu53rsuvwpwr7c75mb",
       "summary": "Factory 发布 Factory Enterprise Intelligence Index（FEII）v1.0，包含 61 个经审核的企业级软件工程任务，涵盖五个套件，并在 Factory harness 上评测通过率与每任务 credits 的平衡。 🔗 阅读原文 via AIHOT · https://aihot.news/items/um0w20znu53rsuvwpwr7c75mb",
@@ -66,6 +74,14 @@
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
       "category": "教程"
+    },
+    {
+      "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5",
+      "link": "https://aihot.news/items/cnke140kohg990jnaiicqriyo",
+      "summary": "英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cnke140kohg990jnaiicqriyo",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (英国 AI Security Institute：Blog)",
+      "category": "论文"
     },
     {
       "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (通义千问 / Qwen)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s",
-      "link": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u",
-      "summary": "千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构，可本地运行。SGLang 在 cc=1 下实测解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s；另通过 Paged Experts 让 16 GB NVIDIA GPU 也能运行，16 GB Blackwell 上达 102 tok/s，建议搭配 64 GB 主机内存。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kpfau9nz82dhl4016wab9t01u",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (通义千问 / Qwen)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行",
-      "link": "https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
-      "summary": "Unsloth 宣布 Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在 18GB 内存上本地运行，并上传了 MLX 量化，支持经 Unsloth Desktop 自动 offload。引用的 Qwen 官方内容称该模型为 35B 总参数、3B 激活的原生多模态 MoE，1M token 原生上下文，Apache 2.0 开源。图中列出 UD-IQ1_S 9.3GB 到 UD-Q8_K_XL 38.8GB 的硬件需求档位，并给出 DeepSWE v1.3 得分 61.8、Terminal Bench 4.1 得分 21.2 的对比。GGUF 与指南链接见原文。 🔗 阅读原文 via AIHOT · https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (Unsloth)",
-      "category": "AI 产品"
     }
   ]
 }
