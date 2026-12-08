@@ -1,7 +1,7 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-09T03:33:01.459143+08:00",
-  "total": 21,
+  "updated_at": "2026-12-09T04:03:01.526328+08:00",
+  "total": 23,
   "items": [
     {
       "title": "Claude Code 实用技巧：用 worktree 让会话和 subagent 各自隔离文件夹与分支",
@@ -23,6 +23,14 @@
       "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令",
       "link": "https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
       "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
+      "category": "教程"
+    },
+    {
+      "title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上",
+      "link": "https://aihot.news/items/mubutyih473hx06juaj7ii87n",
+      "summary": "Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从 3,099 升至 38,876）、Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。 🔗 阅读原文 via AIHOT · https://aihot.news/items/mubutyih473hx06juaj7ii87n",
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
       "category": "教程"
@@ -114,6 +122,14 @@
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (Stanford HAI News)",
       "category": "论文"
+    },
+    {
+      "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体",
+      "link": "https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i",
+      "summary": "NVIDIA 工程师与 RadixArk、SGLang 团队合作为 Amazon Ergo（1.1T 总参数、55B 激活、1M 上下文的开放权重编码模型）优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用。 🔗 阅读原文 via AIHOT · https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (NVIDIA Technical Blog：Agentic AI / Generative AI)",
+      "category": "AI 产品"
     },
     {
       "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体",

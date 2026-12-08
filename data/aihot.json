@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-09T03:33:01.457932+08:00",
+  "updated_at": "2026-12-09T04:03:01.525440+08:00",
   "total": 50,
   "items": [
     {
@@ -95,6 +95,14 @@
       "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令",
       "link": "https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
       "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
+      "category": "教程"
+    },
+    {
+      "title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上",
+      "link": "https://aihot.news/items/mubutyih473hx06juaj7ii87n",
+      "summary": "Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从 3,099 升至 38,876）、Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。 🔗 阅读原文 via AIHOT · https://aihot.news/items/mubutyih473hx06juaj7ii87n",
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
       "category": "教程"
@@ -252,6 +260,14 @@
       "category": "论文"
     },
     {
+      "title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体",
+      "link": "https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i",
+      "summary": "NVIDIA 工程师与 RadixArk、SGLang 团队合作为 Amazon Ergo（1.1T 总参数、55B 激活、1M 上下文的开放权重编码模型）优化推理软件，覆盖投机解码、MegaMoE 跨 GPU 专家通信和分层 KV 缓存复用。 🔗 阅读原文 via AIHOT · https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (NVIDIA Technical Blog：Agentic AI / Generative AI)",
+      "category": "AI 产品"
+    },
+    {
       "title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体",
       "link": "https://aihot.news/items/lnyv9zrzkr45ruc04y4c8043i",
       "summary": "作者向 Claude Fable 5.2 提出寻找 Planet 9 的提示词，不到五小时，Claude 自行编写 shift and stack 软件并在 TESS 公开档案中发现一个明亮的新矮行星候选体，估计直径 700–900 公里，约为冥王星的三分之一，排名已知矮行星及候选体第 20 位左右。 🔗 阅读原文 via AIHOT · https://aihot.news/items/lnyv9zrzkr45ruc04y4c8043i",
@@ -385,22 +401,6 @@
       "summary": "Clay 数学研究所称 Anthropic 数学家 Levent Alpöge 经形式化验证的黎曼猜想证明是具有巨大历史意义的时刻，但仅靠形式化验证不足以获得 100 万美元千禧年大奖，还须数学家真正理解证明并获得广泛接受。 🔗 阅读原文 via AIHOT · https://aihot.news/items/is5kvohl0trevkcn7y0exjn48",
       "pub_date": "2026-12-06",
       "author": "noreply@aihot.news (The Decoder：AI News)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Anthropic 演示 Advent of Claude 第5天：让 Artifacts 直接调用 Claude",
-      "link": "https://aihot.news/items/ld81vvm5nmclj5b1cr9tebahi",
-      "summary": "Anthropic 开发者关系员工 Ado Kukic 在 Advent of Claude 2026 第5天的视频中演示，一个 Artifact 可以直接调用 Claude 本身。用户只要要求一个游戏、导师或教练，生成的页面就能回应用户输入并动态调整，全程无需接触 API key，也不需要任何托管。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ld81vvm5nmclj5b1cr9tebahi",
-      "pub_date": "2026-12-06",
-      "author": "noreply@aihot.news (Ado Kukic)",
-      "category": "教程"
-    },
-    {
-      "title": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全",
-      "link": "https://aihot.news/items/ky4elc2n99ufxed6nny04x6q0",
-      "summary": "François Chollet 转引 Anthropic 与 OpenAI 关于密码学近期进展的联合声明，称 ECC 已被破解或削弱。他表示 256 bit 及以下强度应视为不安全，用相当有限的算力即可破解，攻击不仅理论可行而且具备现实操作性。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ky4elc2n99ufxed6nny04x6q0",
-      "pub_date": "2026-12-05",
-      "author": "noreply@aihot.news (Francois Chollet)",
       "category": "行业动态"
     }
   ]
