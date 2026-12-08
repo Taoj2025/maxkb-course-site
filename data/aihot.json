@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-08T18:03:01.506864+08:00",
+  "updated_at": "2026-12-08T18:33:02.141316+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "HappyWan 宣布加入 Runware 创意产品体系",
+      "link": "https://aihot.news/items/ftt31yg8l6rbd9i4gljkie8j0",
+      "summary": "HappyWan 官方宣布其视频模型 HappyWan（Wan4.0）已接入 Runware 创意产品体系，并感谢相关支持者。引用 Runware 的介绍称，该模型上线首日即开放，为阿里一体化视频模型，单次生成最长 45 秒并带原生音频（此前 Wan3.0 为 30 秒），支持最高 1080p 输出、每请求最多 50 张参考图、10 段参考视频和 10 段参考音频、首帧/尾帧控制、单次多处定点编辑与视频扩展，模型 ID 为 alibaba:happywan@0，价格自 $0.05 per second 起。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ftt31yg8l6rbd9i4gljkie8j0",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (HappyWan)",
+      "category": "AI 产品"
+    },
     {
       "title": "Addy Osmani 谈有或没有智能体的好写作",
       "link": "https://aihot.news/items/o47fy1f979e5r1er7htud17m1",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (vLLM 官方博客)",
       "category": "AI 产品"
-    },
-    {
-      "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
-      "link": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
-      "summary": "作者实测 MiniMax 新发布的旗舰大模型 M4，总参数 2.74T、激活参数 66B、上下文 100 万 Token，并将开源。其技术报告《MiniMax M4: 算力约束下的智能前沿》披露用华为昇腾 950DT 跑 2.74T 模型实现单芯片每秒 1589 Token 吞吐，依赖 MSA2 稀疏注意力和 MFlashKV 把部分显存需求转化为 SSD 存储。 🔗 阅读原文 via AIHOT · https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
-      "category": "AI 模型"
     }
   ]
 }
