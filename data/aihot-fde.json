@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-09T00:33:02.301557+08:00",
+  "updated_at": "2026-12-09T01:03:02.015156+08:00",
   "total": 24,
   "items": [
+    {
+      "title": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
+      "link": "https://aihot.news/items/ird94foverpioc7i9ypcc8lop",
+      "summary": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑：可通过点击或提示词隔离单个物体编辑，把平面图拆成背景、物体、文字等图层，并支持透明背景、hex 精确取色、SVG 可编辑文本和场景自适应效果。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ird94foverpioc7i9ypcc8lop",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Google DeepMind：Blog)",
+      "category": "AI 产品"
+    },
     {
       "title": "Addy Osmani 谈有或没有智能体的好写作",
       "link": "https://aihot.news/items/o47fy1f979e5r1er7htud17m1",
@@ -186,14 +194,6 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (公众号：腾讯混元)",
       "category": "论文"
-    },
-    {
-      "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型",
-      "link": "https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
-      "summary": "Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B 参数以下最智能的模型。该模型是 Qwen4 家族首个小尺寸开放权重 MoE 模型，Apache 2.0 协议，35B 总参数、3B 激活，含 20B n-gram embedding 和 2B MTP，总计 57B。Intelligence Index 得分 25，领先同尺寸的 Inkling 2 Mini（20）5 分；每任务成本 $0.55，约为 Qwen3.8 27B（$3.53）的 1/6；上下文窗口 1M tokens，定价 $0.06/$0.36 per 1M input/output tokens，缓存命中 $0.003。 🔗 阅读原文 via AIHOT · https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (通义千问 / Qwen)",
-      "category": "AI 模型"
     }
   ]
 }

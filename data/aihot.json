@@ -1,15 +1,23 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-09T00:33:02.300665+08:00",
+  "updated_at": "2026-12-09T01:03:02.013804+08:00",
   "total": 50,
   "items": [
     {
-      "title": "Mustafa Suleyman 称政府需在 2027 年以法律划定 AI 发展安全前沿",
+      "title": "Mustafa Suleyman 撰文呼吁政府在法律中定义 AI 开发的安全前沿",
       "link": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
-      "summary": "Microsoft AI 的 Mustafa Suleyman 撰文称，2027 年各国政府需以法律为 AI 发展划定安全前沿，并发布包含具体治理提案的报告。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
+      "summary": "Microsoft 的 Mustafa Suleyman 发文提出，2027 年各国政府需要在法律中定义 AI 开发的安全前沿，认为仅靠行业标准不足以跟上 AI 发展速度。文章建议用 perplexity cap 或 FLOPs 度量约束前沿模型进展，对高风险自主开发（如自主递归自我改进）暂停推进，并配套基于风险的 KYC、高影响系统的安全刹车、关键事件上报阈值和国际协调机制。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Microsoft AI：官方博客)",
       "category": "观点"
+    },
+    {
+      "title": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
+      "link": "https://aihot.news/items/ird94foverpioc7i9ypcc8lop",
+      "summary": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑：可通过点击或提示词隔离单个物体编辑，把平面图拆成背景、物体、文字等图层，并支持透明背景、hex 精确取色、SVG 可编辑文本和场景自适应效果。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ird94foverpioc7i9ypcc8lop",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Google DeepMind：Blog)",
+      "category": "AI 产品"
     },
     {
       "title": "Microsoft 发布 AI 安全白皮书，呼吁国会在 2027 年上半年通过 AI 安全立法",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (公众号：腾讯混元)",
       "category": "论文"
-    },
-    {
-      "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型",
-      "link": "https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
-      "summary": "Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B 参数以下最智能的模型。该模型是 Qwen4 家族首个小尺寸开放权重 MoE 模型，Apache 2.0 协议，35B 总参数、3B 激活，含 20B n-gram embedding 和 2B MTP，总计 57B。Intelligence Index 得分 25，领先同尺寸的 Inkling 2 Mini（20）5 分；每任务成本 $0.55，约为 Qwen3.8 27B（$3.53）的 1/6；上下文窗口 1M tokens，定价 $0.06/$0.36 per 1M input/output tokens，缓存命中 $0.003。 🔗 阅读原文 via AIHOT · https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (通义千问 / Qwen)",
-      "category": "AI 模型"
     }
   ]
 }
