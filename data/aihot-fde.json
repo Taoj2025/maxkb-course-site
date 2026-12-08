@@ -1,7 +1,7 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-09T01:33:02.055373+08:00",
-  "total": 23,
+  "updated_at": "2026-12-09T02:03:01.827209+08:00",
+  "total": 21,
   "items": [
     {
       "title": "Claude Code 实用技巧：用 worktree 让会话和 subagent 各自隔离文件夹与分支",
@@ -18,6 +18,14 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Google DeepMind：Blog)",
       "category": "AI 产品"
+    },
+    {
+      "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令",
+      "link": "https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
+      "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
+      "category": "教程"
     },
     {
       "title": "Addy Osmani 谈有或没有智能体的好写作",
@@ -42,6 +50,14 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Factory 研究 / 产品)",
       "category": "论文"
+    },
+    {
+      "title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统",
+      "link": "https://aihot.news/items/a1kcx3a3tk5qpwhhggqxzm6tq",
+      "summary": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持，该标准基于 OAuth，让每个 Agent 拥有可追溯的短期凭证和按权限限定的访问，无需共享 API key。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a1kcx3a3tk5qpwhhggqxzm6tq",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Claude：Blog)",
+      "category": "AI 产品"
     },
     {
       "title": "卡兹克分享100倍优化Prompt及Gemini探索加Claude验证的工作流",
@@ -154,38 +170,6 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (Ado Kukic)",
       "category": "教程"
-    },
-    {
-      "title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半",
-      "link": "https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78",
-      "summary": "Artificial Analysis 评测显示 MiniMax M4 在 Intelligence Index 得 47 分，较 M3 的 19 分提升 28 分，追平 Kimi K3.1 Pro (max)，为两家中国实验室模型中的最高分。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l4dyurt3s2ni3h3vszs01mw78",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (Artificial Analysis)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法",
-      "link": "https://aihot.news/items/lthd6hlvvmt4m5lwj248kgdrk",
-      "summary": "Anthropic 开发者关系的 Ado 分享 Claude Code 的 prompt hook 用法：当规则不是机械判断时，hook 输入加一句描述会发给一个小型 Claude 后台模型，返回 { ok, reason }。 🔗 阅读原文 via AIHOT · https://aihot.news/items/lthd6hlvvmt4m5lwj248kgdrk",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (Ado Kukic)",
-      "category": "教程"
-    },
-    {
-      "title": "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数",
-      "link": "https://aihot.news/items/irucqeu1dgjaxbuaz8s7hfq9c",
-      "summary": "Satya Nadella 宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数，在受测编码智能体中质量最高，单任务成本最多低 67%。引用的评测显示其在 Claude Code CLI 中得分 60、每任务成本 $4.13，Token 用量 7.7M 约为 Claude Opus 5.5（max）15.9M 的一半，并通过多模型家族编排请求。 🔗 阅读原文 via AIHOT · https://aihot.news/items/irucqeu1dgjaxbuaz8s7hfq9c",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (Satya Nadella)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Comfy Agent 现已在本地 ComfyUI Desktop 可用",
-      "link": "https://aihot.news/items/xt73x4j0koi73h7h0za1i4rah",
-      "summary": "Comfy 官方宣布 Comfy Agent 正式登陆本地 ComfyUI Desktop，与 Comfy Cloud 版一致，可用自己的 GPU、模型和自定义节点，本地运行工作流免费，聊天经 Comfy 在线模型计积分。 🔗 阅读原文 via AIHOT · https://aihot.news/items/xt73x4j0koi73h7h0za1i4rah",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (Comfy Blog)",
-      "category": "AI 产品"
     }
   ]
 }
