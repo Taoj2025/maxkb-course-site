@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-08T08:03:01.660262+08:00",
+  "updated_at": "2026-12-08T08:33:02.207716+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "卡兹克分享100倍优化Prompt及Gemini探索加Claude验证的工作流",
+      "link": "https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
+      "summary": "作者分享近期社区流行的100倍优化Prompt，核心是给出妄想式目标让Agent跳出原有架构思考，并附上可复制的万能模板。作者用Gemini 4 Neon探索、Claude Fable 5.2独立验证、Codex实现的固定工作流优化AIHOT，合并9个PR上线；并提醒Gemini幻觉多，验证时须让模型直接查看原始代码和数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
+      "pub_date": "2026-12-07",
+      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
+      "category": "教程"
+    },
     {
       "title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶",
       "link": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs",
@@ -74,6 +82,14 @@
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (Claude：Blog)",
       "category": "教程"
+    },
+    {
+      "title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点",
+      "link": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5",
+      "summary": "卡兹克用近万字梳理近期AI与密码学危机时间线。 🔗 阅读原文 via AIHOT · https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5",
+      "pub_date": "2026-12-06",
+      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
+      "category": "行业动态"
     },
     {
       "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-03",
       "author": "noreply@aihot.news (Microsoft AI：官方博客)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Linear 推出 Documents 文档功能",
-      "link": "https://aihot.news/items/umsqqc2wuh2pgsuzsb9xurilm",
-      "summary": "Linear 推出 Documents 文档功能，为私有草稿、团队资源和公司知识提供独立于项目的存放处，已有约 8000 份文档从 Google Docs 和 Notion 迁入，包括公司手册。文档基于 Markdown，通过 MCP 智能体可查找、读取、创建和更新文档，支持版本历史与定时或事件触发的自动更新；文档打开速度在桌面端和网页端均低于一秒。 🔗 阅读原文 via AIHOT · https://aihot.news/items/umsqqc2wuh2pgsuzsb9xurilm",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (Linear：Now)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷",
-      "link": "https://aihot.news/items/gy26m1p5q53urk3m8f1sef2oy",
-      "summary": "Anthropic 联合创始人 Jared Kaplan 回应 OpenAI 首席科学家 Jakub Pachocki 以预训练损失作为前沿限速度量的提案，并公开 Anthropic 自家的预训练损失曲线与内部 AECI 数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gy26m1p5q53urk3m8f1sef2oy",
-      "pub_date": "2026-12-03",
-      "author": "noreply@aihot.news (Anthropic：Research)",
-      "category": "观点"
     }
   ]
 }
