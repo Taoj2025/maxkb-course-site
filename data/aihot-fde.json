@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-09T01:03:02.015156+08:00",
-  "total": 24,
+  "updated_at": "2026-12-09T01:33:02.055373+08:00",
+  "total": 23,
   "items": [
+    {
+      "title": "Claude Code 实用技巧：用 worktree 让会话和 subagent 各自隔离文件夹与分支",
+      "link": "https://aihot.news/items/ewswcipwwavjx1t28xetg0tae",
+      "summary": "Anthropic 开发者关系团队成员介绍 Claude Code 的 worktree 隔离用法：claude --worktree {name} 给会话独立的文件夹和分支。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ewswcipwwavjx1t28xetg0tae",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
     {
       "title": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
       "link": "https://aihot.news/items/ird94foverpioc7i9ypcc8lop",
@@ -178,22 +186,6 @@
       "pub_date": "2026-12-04",
       "author": "noreply@aihot.news (Comfy Blog)",
       "category": "AI 产品"
-    },
-    {
-      "title": "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文",
-      "link": "https://aihot.news/items/ggjutsnq1o0mtfu2i441hgt6i",
-      "summary": "MiniMax 发布 MiniMax M4，总参数 2.74 万亿、每 token 激活 660 亿、上下文窗口 100 万 token，官方称其在编码、领域知识、RSI、芯片设计等多个任务上处于中国和开源模型的智能前沿。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ggjutsnq1o0mtfu2i441hgt6i",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (MiniMax：Blog)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver",
-      "link": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12",
-      "summary": "腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始思维链轨迹，同时开源多智能体证明系统 HyProver。评测中 GPT-6.1 Sol 以 59.3% 的单次通过率和每题 1.55 美元成本领先，Hy4 通过率 26.4%、幻觉率 9.5%，并解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。 🔗 阅读原文 via AIHOT · https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12",
-      "pub_date": "2026-12-04",
-      "author": "noreply@aihot.news (公众号：腾讯混元)",
-      "category": "论文"
     }
   ]
 }
