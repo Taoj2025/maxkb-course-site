@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-09T08:03:02.205452+08:00",
+  "updated_at": "2026-12-09T08:33:02.284280+08:00",
   "total": 23,
   "items": [
+    {
+      "title": "实测Nano Banana 3：长板极长的偏科生图模型",
+      "link": "https://aihot.news/items/ynpl04b0gleuga71kwpn9m7ws",
+      "summary": "作者实测Google发布的Nano Banana 3生图模型，认为其长板极长，新增图层拆分、透明通道PNG直出、精准编辑、HEX色号、SVG直出和8K超分（API一次0.34美金）等能力，但生图质量几乎没有提升。作者指出该模型基模仍是Gemini 3.6 Flash而非Gemini 4，并给出图层拆分通用提示词模板和编辑时明确不改内容的技巧。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ynpl04b0gleuga71kwpn9m7ws",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
+      "category": "AI 模型"
+    },
     {
       "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源",
       "link": "https://aihot.news/items/cwf72hyplnzxg3b1dkxjnt95m",
@@ -92,9 +100,9 @@
       "category": "AI 产品"
     },
     {
-      "title": "卡兹克分享100倍优化Prompt及Gemini探索加Claude验证的工作流",
+      "title": "让 AI 优化100倍的妄想 Prompt 与作者的多模型工作流分享",
       "link": "https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
-      "summary": "作者分享近期社区流行的100倍优化Prompt，核心是给出妄想式目标让Agent跳出原有架构思考，并附上可复制的万能模板。作者用Gemini 4 Neon探索、Claude Fable 5.2独立验证、Codex实现的固定工作流优化AIHOT，合并9个PR上线；并提醒Gemini幻觉多，验证时须让模型直接查看原始代码和数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
+      "summary": "作者分享近期流行的 100倍 Prompt，用妄想式目标迫使 Agent 跳出原有架构思考，给出完整提示词模板。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
       "category": "教程"
@@ -177,14 +185,6 @@
       "summary": "Anthropic 的前向部署工程师团队分享企业级智能体从想法到生产的完整方法论，分为五个阶段共 13 步，覆盖用例优先级、发现与设计、构建与评估、上线和持续维护。 🔗 阅读原文 via AIHOT · https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t",
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (Claude：Blog)",
-      "category": "教程"
-    },
-    {
-      "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成",
-      "link": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp",
-      "summary": "Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。 🔗 阅读原文 via AIHOT · https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp",
-      "pub_date": "2026-12-06",
-      "author": "noreply@aihot.news (Ado Kukic)",
       "category": "教程"
     }
   ]
