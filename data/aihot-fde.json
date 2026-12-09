@@ -1,8 +1,24 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-10T04:03:01.554975+08:00",
+  "updated_at": "2026-12-10T04:33:01.696663+08:00",
   "total": 22,
   "items": [
+    {
+      "title": "Cloudflare 开源新版 security-audit-skill：10 个已知漏洞盲测找到 7 个",
+      "link": "https://aihot.news/items/aquwm6g0rg4fresioh4gv7drt",
+      "summary": "Cloudflare 开源新版 security-audit-skill，把审计编排从提示词改为代码 harness，无需专用安全模型即可运行。盲测 10 个自家已修复漏洞找到 7 个，每次全量审计成本约 $15 到 $100，同代码两次运行一致率约 90%，高于所测开源工具的约 50%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/aquwm6g0rg4fresioh4gv7drt",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Cloudflare AI 博客)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "Midjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode",
+      "link": "https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi",
+      "summary": "Midjourney 发布 V9 图像模型，主打更细腻、更细节的生成效果。新功能包括输入时的实时图像预览、4K 放大器、新的编辑模型、更好的排版文字，以及面向更长更复杂提示词的 thinking mode。 🔗 阅读原文 via AIHOT · https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Midjourney)",
+      "category": "AI 模型"
+    },
     {
       "title": "MIT 研究用卫星测得 SpaceX Colossus 2 数据中心 NOx 排放",
       "link": "https://aihot.news/items/ck3uj76uq5xb6r9u00z666uab",
@@ -162,22 +178,6 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Factory 研究 / 产品)",
       "category": "论文"
-    },
-    {
-      "title": "Upstage 发布 Solar Mini 4.5 智能体模型，34B 总参数激活 3B",
-      "link": "https://aihot.news/items/epnqso52z4jkqo0i3k600wrkf",
-      "summary": "Upstage 发布紧凑型智能体模型 Solar Mini 4.5，可跨长文档工作并编写、修改、测试代码，已在 Upstage Console 和 OpenRouter 开放 API，12 月 15 日（UTC）前两平台 90% 折扣。 🔗 阅读原文 via AIHOT · https://aihot.news/items/epnqso52z4jkqo0i3k600wrkf",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Upstage 官方博客)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统",
-      "link": "https://aihot.news/items/a1kcx3a3tk5qpwhhggqxzm6tq",
-      "summary": "Anthropic 发布对开放标准 Workload Authorization Grant（WAG）的支持，该标准基于 OAuth，让每个 Agent 拥有可追溯的短期凭证和按权限限定的访问，无需共享 API key。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a1kcx3a3tk5qpwhhggqxzm6tq",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Claude：Blog)",
-      "category": "AI 产品"
     }
   ]
 }
