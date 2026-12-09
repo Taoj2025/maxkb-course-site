@@ -1,8 +1,24 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-09T08:33:02.283435+08:00",
+  "updated_at": "2026-12-09T09:03:01.391358+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制",
+      "link": "https://aihot.news/items/mrq0eibgqalokxhfren2xxklk",
+      "summary": "Anthropic 开发者关系员工 Ado 演示 Claude artifact 如何连接外部应用：首次使用时 Claude 会列出将调用的应用和工具并请求批准，可单独关闭某个工具，让看板只能读 Asana 而不能修改，自定义 connector 也支持。 🔗 阅读原文 via AIHOT · https://aihot.news/items/mrq0eibgqalokxhfren2xxklk",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "面壁智能 MiniCPM5-15B-A2.5B 以 123 分获 CMO 2026 金牌，分享端侧高阶推理实践",
+      "link": "https://aihot.news/items/yguvvu6jwme5dffumdqk84se8",
+      "summary": "面壁智能宣布端侧模型 MiniCPM5-15B-A2.5B 在 CMO 2026 决赛中与人类选手同场限时 4.5 小时作答，以 123 分（满分 126 分）获官方金牌认定，此前 IMO 2026 自测取得 32 分、超过 29 分金牌线，全程完全离线完成。 🔗 阅读原文 via AIHOT · https://aihot.news/items/yguvvu6jwme5dffumdqk84se8",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (公众号：面壁智能)",
+      "category": "AI 模型"
+    },
     {
       "title": "实测Nano Banana 3：长板极长的偏科生图模型",
       "link": "https://aihot.news/items/ynpl04b0gleuga71kwpn9m7ws",
@@ -10,6 +26,14 @@
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
       "category": "AI 模型"
+    },
+    {
+      "title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token",
+      "link": "https://aihot.news/items/blpi5hbslnf3730uzue2zkhhi",
+      "summary": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。 🔗 阅读原文 via AIHOT · https://aihot.news/items/blpi5hbslnf3730uzue2zkhhi",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (OpenRouter：Announcements)",
+      "category": "教程"
     },
     {
       "title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源",
@@ -378,30 +402,6 @@
       "pub_date": "2026-12-06",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
       "category": "行业动态"
-    },
-    {
-      "title": "英国 AISI 总结 AI 系统影响人类能力的研究发现",
-      "link": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
-      "summary": "英国 AI Security Institute 的 Human Influence 团队总结两年来的数十项实证研究（超 8 万名参与者），系统梳理 AI 在关系建立、信息推断、心智理论、主动说服和身份隐藏五个方面的能力。 🔗 阅读原文 via AIHOT · https://aihot.news/items/f24tjrazygquprqcrny55k7ih",
-      "pub_date": "2026-12-06",
-      "author": "noreply@aihot.news (英国 AI Security Institute：Blog)",
-      "category": "论文"
-    },
-    {
-      "title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究",
-      "link": "https://aihot.news/items/grgwbls2gm409v4vnzh5el8g9",
-      "summary": "据路透社 12 月 6 日报道，美国国家安全局（NSA）拟对 AI 企业密码学研究推出大范围限制，包括要求从业者持安全许可、限制商用 AI 搜寻加密漏洞、重大发现先交 NSA 审阅。 🔗 阅读原文 via AIHOT · https://aihot.news/items/grgwbls2gm409v4vnzh5el8g9",
-      "pub_date": "2026-12-06",
-      "author": "noreply@aihot.news (IT之家·人工智能)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Anthropic 员工讲解 Claude 聊天内交互式可视化的用法",
-      "link": "https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx",
-      "summary": "Anthropic 开发者关系的 Ado Kukic 讲解 Claude 在聊天中生成的交互式 HTML 可视化：由 Claude 根据问题从零生成、非模板套用，可点击图内元素触发下一步提示，也可直接要求“画成图”“加个滑块”或上传 CSV 让 Claude 出图。 🔗 阅读原文 via AIHOT · https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx",
-      "pub_date": "2026-12-06",
-      "author": "noreply@aihot.news (Ado Kukic)",
-      "category": "教程"
     }
   ]
 }
