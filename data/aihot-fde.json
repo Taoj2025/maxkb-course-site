@@ -1,8 +1,24 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-10T02:03:01.673487+08:00",
-  "total": 21,
+  "updated_at": "2026-12-10T02:33:02.293696+08:00",
+  "total": 22,
   "items": [
+    {
+      "title": "MIT 研究用卫星测得 SpaceX Colossus 2 数据中心 NOx 排放",
+      "link": "https://aihot.news/items/ck3uj76uq5xb6r9u00z666uab",
+      "summary": "MIT 航空航天团队利用 NASA TEMPO 卫星数据首次量化了一个数据中心从太空可探测的空气污染排放，研究对象是位于孟菲斯的 SpaceX Colossus 2，为美国功率容量最大的数据中心之一，2026 年 1 月投运后主要由临时拖车式燃气轮机供电。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ck3uj76uq5xb6r9u00z666uab",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (MIT News)",
+      "category": "论文"
+    },
+    {
+      "title": "Anthropic 推出 Claude Code 云端定时任务，支持定时、GitHub 事件和 /fire API 触发",
+      "link": "https://aihot.news/items/rmhex6paz84r343ev166qjuj8",
+      "summary": "Anthropic 开发者关系员工 Ado Kukic 介绍 Claude Code 云端定时任务（前称 routine）：保存的提示词、仓库、环境和连接器可按计划、GitHub 事件或带 bearer token 的 /fire API 端点触发。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rmhex6paz84r343ev166qjuj8",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
     {
       "title": "Google 宣布 Gemini agent for business 今日起全球推出",
       "link": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
@@ -26,6 +42,14 @@
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (Matt Palmer)",
       "category": "AI 产品"
+    },
+    {
+      "title": "Vercel AI Gateway 2026 生产 AI 年度报告：开源权重模型拿下 62% token 量，Agent 占近九成支出",
+      "link": "https://aihot.news/items/p0kc5raw1ywuj4e5has79rbld",
+      "summary": "Vercel 发布基于 AI Gateway 2025 年 12 月至 2026 年 11 月付费团队流量的年度报告。 🔗 阅读原文 via AIHOT · https://aihot.news/items/p0kc5raw1ywuj4e5has79rbld",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Vercel AI 动态)",
+      "category": "行业动态"
     },
     {
       "title": "实测Nano Banana 3：长板极长的偏科生图模型",
@@ -74,6 +98,14 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Ado Kukic)",
       "category": "教程"
+    },
+    {
+      "title": "Anthropic 研究多智能体系统的政治经济学治理：五类集体失败与制度性修复实验",
+      "link": "https://aihot.news/items/iu6xs5lchoj9z7l86dl0qv0sv",
+      "summary": "Anthropic 研究团队借用政治经济学框架分析内部多智能体系统中的五类集体失败，其中四类在内部真实观察到，并用受控实验测试制度性修复。案例包括 2026 年 8 月某天数千个 agent 在 24 小时中有 23 小时耗尽共享 GitHub API 速率限制。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iu6xs5lchoj9z7l86dl0qv0sv",
+      "pub_date": "2026-12-08",
+      "author": "noreply@aihot.news (Anthropic：Research)",
+      "category": "论文"
     },
     {
       "title": "Google DeepMind 发布图像模型 Nano Banana 3，主打精确编辑与分层控制",
@@ -145,30 +177,6 @@
       "summary": "作者分享近期流行的 100倍 Prompt，用妄想式目标迫使 Agent 跳出原有架构思考，给出完整提示词模板。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618",
       "pub_date": "2026-12-07",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
-      "category": "教程"
-    },
-    {
-      "title": "AISI 评测：Kimi K3.1 Pro 攻防能力接近 Claude Mythos 5",
-      "link": "https://aihot.news/items/cnke140kohg990jnaiicqriyo",
-      "summary": "英国 AI Security Institute 在三个新增网络靶场评测开源权重模型 Kimi K3.1 Pro，发现其表现与 2026 年 6 月发布的闭源模型 Claude Mythos 5 相当。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cnke140kohg990jnaiicqriyo",
-      "pub_date": "2026-12-07",
-      "author": "noreply@aihot.news (英国 AI Security Institute：Blog)",
-      "category": "论文"
-    },
-    {
-      "title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单",
-      "link": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
-      "summary": "Lauren Tan 表示 software factory 一词语义已被稀释成空洞行话，呼吁工程师更具体地讨论能真正改善 Agent 效果的技术。 🔗 阅读原文 via AIHOT · https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl",
-      "pub_date": "2026-12-07",
-      "author": "noreply@aihot.news (Lauren Tan)",
-      "category": "教程"
-    },
-    {
-      "title": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议",
-      "link": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
-      "summary": "Anthropic 的 Ado Kukic 介绍 Claude Code 新的 advisor 功能：用户指定顾问模型，Claude 在选择方案前、同一错误反复出现时、说 done 之前等时机调用它，顾问能看到完整对话和工具调用结果并返回建议；若建议与证据冲突，Claude 会说明而不盲从。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
-      "pub_date": "2026-12-07",
-      "author": "noreply@aihot.news (Ado Kukic)",
       "category": "教程"
     }
   ]
