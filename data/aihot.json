@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-10T05:03:01.724794+08:00",
+  "updated_at": "2026-12-10T05:33:01.834501+08:00",
   "total": 50,
   "items": [
     {
@@ -76,6 +76,14 @@
       "category": "AI 产品"
     },
     {
+      "title": "OpenAI 发布 ChatGPT 与 Codex 单次查询水电消耗研究报告",
+      "link": "https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife",
+      "summary": "OpenAI 发布基于 2026 年 7 月真实请求的数据中心研究报告，估算 ChatGPT 和 Codex 单次查询的资源消耗。典型查询用电 0.33 瓦时，数据中心用水中位数 0.002 毫升；报告称是首个同时统计数据中心用水和发电用水的行业研究。数据覆盖其推理容量约四分之一，未含训练、API 流量等；3 至 7 月平均每查询用电下降 27%，数据中心用水下降 49%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (OpenAI 官网动态)",
+      "category": "论文"
+    },
+    {
       "title": "Thinking Machines Lab 推出 Tinker Serving 公测",
       "link": "https://aihot.news/items/xc18txjludoiu1ndo2fb2po0x",
       "summary": "Thinking Machines Lab 于 12 月 9 日推出 Tinker Serving 公测，Tinker 用户可在同一平台把自定义模型从训练直接上线为生产 API，无需导出权重或自行管理部署，无需排队、使用现有 API key 即可。 🔗 阅读原文 via AIHOT · https://aihot.news/items/xc18txjludoiu1ndo2fb2po0x",
@@ -121,6 +129,14 @@
       "summary": "Zed 宣布 GPUI 从 Zed 仓库独立出来，以 Apache 2.0 许可发布，新站点 gpui.rs 和 crates.io 新版本同步上线。GPUI 是 Zed 用 Rust 从零构建的游戏引擎式 UI 框架，已移植到 WebAssembly 用于浏览器端渲染新应用 Delta。 🔗 阅读原文 via AIHOT · https://aihot.news/items/wooug4h5u4e3jagphq0x9a2wc",
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (Zed 官方博客)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "Anthropic 在 Messages API 推出异步工具，Claude 等待工具时可持续工作",
+      "link": "https://aihot.news/items/ovxoycyqk19dgpxctzeitg4ft",
+      "summary": "Anthropic 发布异步工具（async tools），在 Messages API 正式可用，Claude Managed Agents（公测）中也支持。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ovxoycyqk19dgpxctzeitg4ft",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Claude：Blog)",
       "category": "AI 产品"
     },
     {
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Factory 研究 / 产品)",
       "category": "论文"
-    },
-    {
-      "title": "Intuit QuickBooks 插件上线 Claude，面向美国小企业主与会计师开放",
-      "link": "https://aihot.news/items/p57995hxivrz2juipee98jcpi",
-      "summary": "Anthropic 与 Intuit 合作推出 QuickBooks in Claude 插件和 Intuit Accountant Suite 插件（beta）。 🔗 阅读原文 via AIHOT · https://aihot.news/items/p57995hxivrz2juipee98jcpi",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Claude：Blog)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用",
-      "link": "https://aihot.news/items/jr4ype7v6x3qg57wzeire3x1l",
-      "summary": "Anthropic 宣布 Claude Tag 在 Slack 正式可用，用户可在频道和群聊中 @Claude 交付工作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/jr4ype7v6x3qg57wzeire3x1l",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Claude：Blog)",
-      "category": "AI 产品"
     }
   ]
 }
