@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-10T09:03:01.409658+08:00",
-  "total": 26,
+  "updated_at": "2026-12-10T09:33:02.091448+08:00",
+  "total": 25,
   "items": [
+    {
+      "title": "英伟达延迟提交10-Q，风险因素增至11项",
+      "link": "https://aihot.news/items/ns0qkwq67kdj88r8bbihrw7ip",
+      "summary": "英伟达向美国证券交易委员会提交延迟的季度10-Q报告，风险因素从上季度的3项增至11项，部分措辞从潜在问题转为承认现存问题。报告披露财务内控不可再依赖、出口合规罚款可能重大、1180亿美元担保、H200对华业务计提4亿美元亏损、非上市证券约18亿美元减值，并首次警告129.3亿美元收购Hugging Face的交易可能受反开源游说影响。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ns0qkwq67kdj88r8bbihrw7ip",
+      "pub_date": "2026-12-10",
+      "author": "noreply@aihot.news (TechCrunch：AI)",
+      "category": "行业动态"
+    },
     {
       "title": "卡兹克开源 Agent Cast Skill，让 Claude、GPT 和 Gemini 在原客户端里互相派活协同",
       "link": "https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp",
@@ -194,22 +202,6 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Google DeepMind：Blog)",
       "category": "AI 产品"
-    },
-    {
-      "title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令",
-      "link": "https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
-      "summary": "Anthropic 开发者博客总结了几类拖累新版 Claude 的 harness 反模式，包括验证仪式、冗余评审、推理脚手架、固定流程、狭窄工具、强制子智能体分工和过小 token 预算等，并在 support-desk 基准上量化其代价，如逐次工具调用评审使单票成本升约 89%，强制委派专家升约 55%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
-      "category": "教程"
-    },
-    {
-      "title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上",
-      "link": "https://aihot.news/items/mubutyih473hx06juaj7ii87n",
-      "summary": "Anthropic 工程师 Mohamed Hegazy 介绍其合并 PR 数量 23 周增长超过 12 倍（周合并量从 3,099 升至 38,876）、Claude Code 和 Claude 应用 PR 约每 45 天翻倍后，代码审查体系如何跟上。 🔗 阅读原文 via AIHOT · https://aihot.news/items/mubutyih473hx06juaj7ii87n",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
-      "category": "教程"
     }
   ]
 }
