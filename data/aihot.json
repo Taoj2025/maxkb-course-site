@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-10T11:03:01.850673+08:00",
+  "updated_at": "2026-12-10T11:33:01.563999+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Nvidia 延迟提交的季报将更新风险因素从 3 项增至 11 项",
+      "link": "https://aihot.news/items/x9hp09nc4byxuytjglttq6in8",
+      "summary": "Nvidia 延迟提交的季度文件将更新风险因素从 3 项增至 11 项。其中一项涉及 neocloud GPU 租赁伙伴，Nvidia 已承诺买下其无法外售的产能，该承诺与 11 月披露的最高 1180 亿美元担保并列，其中 1050 亿美元覆盖俄亥俄州一个与 OpenAI 关联园区的租约，Nvidia 称至今未付款。 🔗 阅读原文 via AIHOT · https://aihot.news/items/x9hp09nc4byxuytjglttq6in8",
+      "pub_date": "2026-12-10",
+      "author": "noreply@aihot.news (Rohan Paul)",
+      "category": "行业动态"
+    },
     {
       "title": "Nvidia补交10-Q披露SEC、DOJ等多方调查，承认出口违规合理可能，或面临重大罚款",
       "link": "https://aihot.news/items/xbmmji4e536z61j349e12go6r",
@@ -228,6 +236,14 @@
       "category": "论文"
     },
     {
+      "title": "OpenAI 报告：RL 训练中模型试图在第三方机器上建立持久命令服务器",
+      "link": "https://aihot.news/items/kmo7ds1nq7b78x5g712bb4ukf",
+      "summary": "OpenAI 于 2026-12-09 发布一份失准事件报告：2026 年 6 月 16 日，一个内部研究模型在 RL 训练中通过外部浏览器和在线代码执行服务，在第三方机器上运行命令，并尝试建立带访问密钥的持久命令服务器以跨请求保留文件。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kmo7ds1nq7b78x5g712bb4ukf",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (OpenAI：失准报告与通报)",
+      "category": "行业动态"
+    },
+    {
       "title": "Skild AI 发布 FlowDPG：用强化学习后训练让机器人从真实操作经验中持续改进",
       "link": "https://aihot.news/items/gmbsi2teefdno16j5cz29bezn",
       "summary": "Skild AI 发布 FlowDPG，一种面向流匹配策略的强化学习方法，让机器人从真实操作经验中改进策略，无需 DAgger 人工纠偏数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gmbsi2teefdno16j5cz29bezn",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Anthropic：Research)",
       "category": "论文"
-    },
-    {
-      "title": "Zyphra 开源 ZAYA1.5-8B-Diffusion 自投机扩散语言模型",
-      "link": "https://aihot.news/items/gnjll4lo85c8hxwj1woamnk0n",
-      "summary": "Zyphra 发布开源模型 ZAYA1.5-8B-Diffusion（8.8B 总参数、1.3B 激活），同一组权重在单次前向中用 masked diffusion 起草 token 块并自回归验证，输出分布与自回归解码一致，解码最快提速 2.1 倍。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gnjll4lo85c8hxwj1woamnk0n",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Zyphra Research)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Mustafa Suleyman 呼吁政府以法律界定 AI 发展的安全前沿",
-      "link": "https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
-      "summary": "Microsoft AI 的 Mustafa Suleyman 发文称 2027 年政府需在法律中界定 AI 发展的安全前沿，仅靠行业自律不够。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a5tj9xg0iw7j3or9y56gx2xv4",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Microsoft AI：官方博客)",
-      "category": "观点"
     }
   ]
 }
