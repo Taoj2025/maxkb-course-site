@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-11T06:03:02.090023+08:00",
+  "updated_at": "2026-12-11T06:33:02.011458+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "黄仁勋向美国国会说明英伟达防止芯片转售的端到端合规方案",
+      "link": "https://aihot.news/items/bi697yn36snly72vv5nkkrir0",
+      "summary": "黄仁勋第三次出席美国国会作证，宣布英伟达将转向端到端合规业务模式：向云服务商交付完整计算机系统而非单个部件，保留系统所有权并要求披露所有终端用户，必要时需获得美国商务部许可，同时将实地检查设备以核实合规情况。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bi697yn36snly72vv5nkkrir0",
+      "pub_date": "2026-12-10",
+      "author": "noreply@aihot.news (TechCrunch：AI)",
+      "category": "行业动态"
+    },
     {
       "title": "Google 联合 Samsung、Gentle Monster、Warby Parker 推出的 Gemini 智能眼镜今日开售",
       "link": "https://aihot.news/items/ivsgfez985dr835ighdekibw7",
@@ -292,6 +300,14 @@
       "category": "论文"
     },
     {
+      "title": "Anthropic 研究探讨 AI 能力加速：219 组情景推演 2028 年底 AECI 或超 300",
+      "link": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8",
+      "summary": "Anthropic 发布与经济学家合作的研究，用包含研究投入、想法变难、自动化和弱链四个通道的 AI 研发模型，推演能力加速是否持续。基于 AECI 指数的 219 组情景显示，到 2028 年底 AI 能力增速可能翻倍，AECI 超过 300，对应完成软件任务时长从约一周升到 10 万年以上；作者同时列出指标、领域迁移等局限，并指出这建立在无减速干预的前提下。 🔗 阅读原文 via AIHOT · https://aihot.news/items/re03nlhbtsufdsbsxm12854u8",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Anthropic：Research)",
+      "category": "论文"
+    },
+    {
       "title": "OpenAI 复盘与 Mazda 用 Astra 优化汽车空气动力学与碰撞结构设计",
       "link": "https://aihot.news/items/e0zurws4sf0o9uwg8jvhn3e4w",
       "summary": "OpenAI 介绍与 Mazda 合作中如何用 Astra 智能体做汽车工程设计。在碰撞吸能盒设计中，Astra 经数十次迭代将吸能提升近一倍且重量更轻；在前脸上部面板优化中约 24 小时测试数十个设计，局部压力损失降低 12.8%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/e0zurws4sf0o9uwg8jvhn3e4w",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (OpenAI：失准报告与通报)",
       "category": "行业动态"
-    },
-    {
-      "title": "Skild AI 发布 FlowDPG：用强化学习后训练让机器人从真实操作经验中持续改进",
-      "link": "https://aihot.news/items/gmbsi2teefdno16j5cz29bezn",
-      "summary": "Skild AI 发布 FlowDPG，一种面向流匹配策略的强化学习方法，让机器人从真实操作经验中改进策略，无需 DAgger 人工纠偏数据。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gmbsi2teefdno16j5cz29bezn",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Skild AI 官方博客)",
-      "category": "论文"
-    },
-    {
-      "title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token",
-      "link": "https://aihot.news/items/blpi5hbslnf3730uzue2zkhhi",
-      "summary": "OpenRouter 用 20 个技能库在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上测试 Claude Skills 的按需加载机制，180 次运行中按需加载比把全部技能放进 system prompt 减少 91% 到 94% 输入 token。 🔗 阅读原文 via AIHOT · https://aihot.news/items/blpi5hbslnf3730uzue2zkhhi",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (OpenRouter：Announcements)",
-      "category": "教程"
     }
   ]
 }
