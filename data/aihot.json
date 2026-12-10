@@ -1,8 +1,24 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-10T08:03:01.385370+08:00",
+  "updated_at": "2026-12-10T08:33:01.478003+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "CMU 推出 Safety Nudges 浏览器扩展，在 ChatGPT 和 Claude 对话中实时提示潜在风险",
+      "link": "https://aihot.news/items/mf66px38din3f2j8w1tv5zjpx",
+      "summary": "CMU 团队发布 Safety Nudges，一款 Chrome 扩展，用另一个提供商的外部 LLM 审查 ChatGPT 和 Claude 的对话，按 14 类风险（含过度自信、潜在幻觉、谄媚、拟人化语言、隐私风险）给出上下文警告、风险等级和证据片段。 🔗 阅读原文 via AIHOT · https://aihot.news/items/mf66px38din3f2j8w1tv5zjpx",
+      "pub_date": "2026-12-10",
+      "author": "noreply@aihot.news (CMU：Machine Learning Blog)",
+      "category": "论文"
+    },
+    {
+      "title": "卡兹克开源 Agent Cast Skill，让 Claude、GPT 和 Gemini 在原客户端里互相派活协同",
+      "link": "https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp",
+      "summary": "作者开源了名为 Agent Cast 的 Skill（MIT 协议，地址 https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast），让用户在 Claude Code、Codex、Antigravity 等原有 Agent 客户端中用一句话调用其他 Agent 协同，无需切换窗口复制粘贴。 🔗 阅读原文 via AIHOT · https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
+      "category": "教程"
+    },
     {
       "title": "OpenClaw 12.6+ 支持 Google AI Ultra 订阅直连 Gemini 4 模型",
       "link": "https://aihot.news/items/sn59cjcw6fhpxaeobr1owdcxy",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-08",
       "author": "noreply@aihot.news (Anthropic：Claude.dev 开发者博客)",
       "category": "教程"
-    },
-    {
-      "title": "Trail of Bits 基于 500+ 已合并修复发布开源漏洞补丁 playbook",
-      "link": "https://aihot.news/items/dcjw829my3jxnydmqasa48162",
-      "summary": "Trail of Bits 基于 Patch the Planet 项目 500 多个已合并修复的经验，发布一套帮助更快构建、测试和审查补丁的 playbook，涉及 PHP、Node.js、SQLite、OpenSSL 等关键开源软件。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dcjw829my3jxnydmqasa48162",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (Trail of Bits：AI安全研究)",
-      "category": "教程"
-    },
-    {
-      "title": "HappyWan 宣布加入 Runware 创意产品体系",
-      "link": "https://aihot.news/items/ftt31yg8l6rbd9i4gljkie8j0",
-      "summary": "HappyWan 官方宣布其视频模型 HappyWan（Wan4.0）已接入 Runware 创意产品体系，并感谢相关支持者。引用 Runware 的介绍称，该模型上线首日即开放，为阿里一体化视频模型，单次生成最长 45 秒并带原生音频（此前 Wan3.0 为 30 秒），支持最高 1080p 输出、每请求最多 50 张参考图、10 段参考视频和 10 段参考音频、首帧/尾帧控制、单次多处定点编辑与视频扩展，模型 ID 为 alibaba:happywan@0，价格自 $0.05 per second 起。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ftt31yg8l6rbd9i4gljkie8j0",
-      "pub_date": "2026-12-08",
-      "author": "noreply@aihot.news (HappyWan)",
-      "category": "AI 产品"
     }
   ]
 }
