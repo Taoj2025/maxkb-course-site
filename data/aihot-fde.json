@@ -1,8 +1,32 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-12T03:33:02.037228+08:00",
-  "total": 23,
+  "updated_at": "2026-12-12T04:03:01.884576+08:00",
+  "total": 24,
   "items": [
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra，向 ChatGPT、Codex 和 API 用户推送",
+      "link": "https://aihot.news/items/iw5nngbgz1vgc2cw48vtxlc41",
+      "summary": "OpenAI 发布 GPT-6.3 Astra，正逐步推送至 Plus、Pro、Business、Enterprise 和 Edu 用户，可在 ChatGPT 和 Codex 中使用，API 定价与 GPT-6.2 Astra 相同。详情见 https://openai.com/index/introducing-gpt-6-3-astra。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iw5nngbgz1vgc2cw48vtxlc41",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (OpenAI Developers)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "OpenAI 为 Codex 和 API 推出持久模式，GPT-6.3 Astra 可不间断执行任务",
+      "link": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq",
+      "summary": "OpenAI 宣布在 Codex 和 API 中推出新的持久模式（persistent mode），可设定截止时间或让 GPT-6.3 Astra 不间断工作直到任务完成。官方给出的用例包括迁移大型代码库、模拟数千种用户使用应用的方式，以及承接原本需要通宵反复提示词的项目，且无需使用 /goal。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ijrofyu8r934qmeocy5r371aq",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (OpenAI Developers)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线",
+      "link": "https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph",
+      "summary": "OpenAI 发布新旗舰模型 GPT-6.3 Astra，主打编码、专业工作和设计，官方称其在理解需求、遵循指令和解释工作过程上更好，并原生支持音频和视频输入。它被定位为迄今最快的前沿模型，当天起可在 Codex 和 API 中使用。 🔗 阅读原文 via AIHOT · https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (OpenAI Developers)",
+      "category": "AI 模型"
+    },
     {
       "title": "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出",
       "link": "https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p",
@@ -18,6 +42,14 @@
       "pub_date": "2026-12-11",
       "author": "noreply@aihot.news (Ado Kukic)",
       "category": "AI 产品"
+    },
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra，原生处理音频与视频",
+      "link": "https://aihot.news/items/avc8vh14v04ofmlkma1pykmn7",
+      "summary": "OpenAI 发布 GPT-6.3 Astra，首次原生感知音频和视频，无需先转成静态图片和文本转录，并可通过合并处理视频帧减少 token 用量。 🔗 阅读原文 via AIHOT · https://aihot.news/items/avc8vh14v04ofmlkma1pykmn7",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (The Verge：AI)",
+      "category": "AI 模型"
     },
     {
       "title": "分析称 Anthropic 资助与政策游说指向 TRACE Act 发起议员，或冲击开源模型生态",
@@ -162,30 +194,6 @@
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (MIT News)",
       "category": "论文"
-    },
-    {
-      "title": "Anthropic 推出 Claude Code 云端定时任务，支持定时、GitHub 事件和 /fire API 触发",
-      "link": "https://aihot.news/items/rmhex6paz84r343ev166qjuj8",
-      "summary": "Anthropic 开发者关系员工 Ado Kukic 介绍 Claude Code 云端定时任务（前称 routine）：保存的提示词、仓库、环境和连接器可按计划、GitHub 事件或带 bearer token 的 /fire API 端点触发。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rmhex6paz84r343ev166qjuj8",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Ado Kukic)",
-      "category": "教程"
-    },
-    {
-      "title": "Google 宣布 Gemini agent for business 今日起全球推出",
-      "link": "https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
-      "summary": "Sundar Pichai 宣布 Gemini agent for business 于当日开始全球推出。其引用帖介绍：该工作通用智能体可回答问题、处理知识工作、生成图像媒体并编写运行代码，可在 Web、移动端、CLI、Google Workspace 等入口调用，将推出个人与团队两种形式的 minis，开始接入 Gmail、Docs、Sheets 等 Workspace 应用，支持 Gemini 4 Neon 并动态路由 Gemini 4 Argon 和 Gemini 4 Hydrogen，管理员可选用 Claude Opus 5.5 与 Claude Sonnet 5.5，OpenAI 模型下周起陆续开放，并配有管理控制台、微 VM 沙箱、Agent Gateway 与 Model Armor 等治理与安全机制。 🔗 阅读原文 via AIHOT · https://aihot.news/items/c7mjld28rsiewm5w08u7v9nss",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Sundar Pichai)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Fireworks 实测腾讯 Hy4 flash：16 个实践基准上逼近闭源模型，单任务成本中位数约低 39 倍",
-      "link": "https://aihot.news/items/x4dav7jb6th81yq1jf1hum0m1",
-      "summary": "Fireworks AI 发布与 Column Tax、Nimble、Toloka 等实践方共同构建的评测，显示腾讯 220B 参数 MoE 模型 Hy4 flash 在 16 个实践基准上与最强闭源模型分差仅几个点，单任务成本中位数约为其 1/39。 🔗 阅读原文 via AIHOT · https://aihot.news/items/x4dav7jb6th81yq1jf1hum0m1",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Fireworks AI)",
-      "category": "AI 模型"
     }
   ]
 }
