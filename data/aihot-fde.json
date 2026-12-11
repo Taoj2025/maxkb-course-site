@@ -1,14 +1,22 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-12T04:03:01.884576+08:00",
-  "total": 24,
+  "updated_at": "2026-12-12T04:33:01.886219+08:00",
+  "total": 22,
   "items": [
     {
-      "title": "OpenAI 发布 GPT-6.3 Astra，向 ChatGPT、Codex 和 API 用户推送",
-      "link": "https://aihot.news/items/iw5nngbgz1vgc2cw48vtxlc41",
-      "summary": "OpenAI 发布 GPT-6.3 Astra，正逐步推送至 Plus、Pro、Business、Enterprise 和 Edu 用户，可在 ChatGPT 和 Codex 中使用，API 定价与 GPT-6.2 Astra 相同。详情见 https://openai.com/index/introducing-gpt-6-3-astra。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iw5nngbgz1vgc2cw48vtxlc41",
+      "title": "OpenAI 开始向多档用户推送 GPT-6.3 Astra",
+      "link": "https://aihot.news/items/u3g3yav6gde0byfmzgm3dek7h",
+      "summary": "OpenAI 宣布 GPT-6.3 Astra 今日开始在 ChatGPT Work 和 Codex 中向 Plus、Pro、Business、Enterprise 和 Edu 用户推送。API 中的 gpt-6.3-astra 是其迄今最快的前沿模型，定价与 GPT-6.2 Astra 相同。 🔗 阅读原文 via AIHOT · https://aihot.news/items/u3g3yav6gde0byfmzgm3dek7h",
       "pub_date": "2026-12-11",
-      "author": "noreply@aihot.news (OpenAI Developers)",
+      "author": "noreply@aihot.news (OpenAI)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra，可直接感知动态画面与声音",
+      "link": "https://aihot.news/items/mnypfsrt66aj617to4qwafaxz",
+      "summary": "OpenAI 发布 GPT-6.3 Astra，首次可直接感知动态画面与声音，能将说话人语气变化或画外音与屏幕内容关联。通过批量处理视频帧降低 token 消耗，使分析更快更省，同时在视频和动画生成与编辑上有大幅提升。 🔗 阅读原文 via AIHOT · https://aihot.news/items/mnypfsrt66aj617to4qwafaxz",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (OpenAI)",
       "category": "AI 模型"
     },
     {
@@ -42,14 +50,6 @@
       "pub_date": "2026-12-11",
       "author": "noreply@aihot.news (Ado Kukic)",
       "category": "AI 产品"
-    },
-    {
-      "title": "OpenAI 发布 GPT-6.3 Astra，原生处理音频与视频",
-      "link": "https://aihot.news/items/avc8vh14v04ofmlkma1pykmn7",
-      "summary": "OpenAI 发布 GPT-6.3 Astra，首次原生感知音频和视频，无需先转成静态图片和文本转录，并可通过合并处理视频帧减少 token 用量。 🔗 阅读原文 via AIHOT · https://aihot.news/items/avc8vh14v04ofmlkma1pykmn7",
-      "pub_date": "2026-12-11",
-      "author": "noreply@aihot.news (The Verge：AI)",
-      "category": "AI 模型"
     },
     {
       "title": "分析称 Anthropic 资助与政策游说指向 TRACE Act 发起议员，或冲击开源模型生态",
@@ -105,6 +105,14 @@
       "summary": "Microsoft AI 宣布 MAI Code 2.1 在 Artificial Analysis Coding Agent Index 得分 53，排第 6，与 GPT 6.2 Astra 同分但每任务成本约为其 1/10，比 MAI Code 2 提升 14 分。该结果基于 GitHub Copilot CLI 测得，官方称即将通过 GitHub Copilot 和 Microsoft Foundry 向开发者开放。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hre9tyu0grzfxjlzob4grej7h",
       "pub_date": "2026-12-10",
       "author": "noreply@aihot.news (Microsoft AI)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "Artificial Analysis 评测 GPT-6.3 Astra：智能指数仅次于 Claude Fable 5.2，单任务成本约低 4 倍",
+      "link": "https://aihot.news/items/q2vsuwygfjp2wdqzqwnnd6iwj",
+      "summary": "Artificial Analysis 发布对 OpenAI GPT-6.3 Astra 的评测，其以 64 分居 Artificial Analysis Intelligence Index 第二位。 🔗 阅读原文 via AIHOT · https://aihot.news/items/q2vsuwygfjp2wdqzqwnnd6iwj",
+      "pub_date": "2026-12-10",
+      "author": "noreply@aihot.news (Artificial Analysis 完整文章)",
       "category": "AI 模型"
     },
     {
@@ -170,30 +178,6 @@
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (Timothy B. Lee：Understanding AI)",
       "category": "观点"
-    },
-    {
-      "title": "Cloudflare 开源新版 security-audit-skill：10 个已知漏洞盲测找到 7 个",
-      "link": "https://aihot.news/items/aquwm6g0rg4fresioh4gv7drt",
-      "summary": "Cloudflare 开源新版 security-audit-skill，把审计编排从提示词改为代码 harness，无需专用安全模型即可运行。盲测 10 个自家已修复漏洞找到 7 个，每次全量审计成本约 $15 到 $100，同代码两次运行一致率约 90%，高于所测开源工具的约 50%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/aquwm6g0rg4fresioh4gv7drt",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Cloudflare AI 博客)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Midjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode",
-      "link": "https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi",
-      "summary": "Midjourney 发布 V9 图像模型，主打更细腻、更细节的生成效果。新功能包括输入时的实时图像预览、4K 放大器、新的编辑模型、更好的排版文字，以及面向更长更复杂提示词的 thinking mode。 🔗 阅读原文 via AIHOT · https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Midjourney)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "MIT 研究用卫星测得 SpaceX Colossus 2 数据中心的 NOx 排放",
-      "link": "https://aihot.news/items/ck3uj76uq5xb6r9u00z666uab",
-      "summary": "MIT 团队发表论文，首次利用 NASA TEMPO 卫星数据量化数据中心排放，测得孟菲斯 SpaceX Colossus 2 数据中心自 2026 年 1 月投运后区域 NOx 浓度明显上升，2025 年 8 月至 2026 年 8 月平均排放率约每小时 870 公斤，2026 年 8 月峰值达每小时 1250 公斤。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ck3uj76uq5xb6r9u00z666uab",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (MIT News)",
-      "category": "论文"
     }
   ]
 }
