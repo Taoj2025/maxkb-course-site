@@ -1,8 +1,24 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-12T03:03:02.254172+08:00",
-  "total": 21,
+  "updated_at": "2026-12-12T03:33:02.037228+08:00",
+  "total": 23,
   "items": [
+    {
+      "title": "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出",
+      "link": "https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p",
+      "summary": "Arena 宣布 OpenAI 的 GPT-6.3 Astra 已进入 Arena，用户可前往 Agent Arena 实测，分数稍后公布。Agent Arena 通过全球用户数百万个真实长程智能体任务评测模型，模型可调用网页搜索、文件系统和终端工具，排行榜用因果追踪方法按结果相对平均模型衡量表现。 🔗 阅读原文 via AIHOT · https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (Arena)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序",
+      "link": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+      "summary": "Ado Kukic 介绍 Claude Code 内置一个默认关闭的 computer-use MCP 服务器：运行 /mcp 启用 computer-use，再授予辅助功能与屏幕录制权限。Claude 会把它当作最后手段，调用顺序为 MCP server 优先，其次 Bash，再到 Chrome，最后才是屏幕操作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "AI 产品"
+    },
     {
       "title": "分析称 Anthropic 资助与政策游说指向 TRACE Act 发起议员，或冲击开源模型生态",
       "link": "https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8",

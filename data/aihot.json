@@ -1,8 +1,32 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-12T03:03:02.253254+08:00",
+  "updated_at": "2026-12-12T03:33:02.036343+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出",
+      "link": "https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p",
+      "summary": "Arena 宣布 OpenAI 的 GPT-6.3 Astra 已进入 Arena，用户可前往 Agent Arena 实测，分数稍后公布。Agent Arena 通过全球用户数百万个真实长程智能体任务评测模型，模型可调用网页搜索、文件系统和终端工具，排行榜用因果追踪方法按结果相对平均模型衡量表现。 🔗 阅读原文 via AIHOT · https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (Arena)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra，Plus、Pro 和 Business 计划用量提升 3 倍",
+      "link": "https://aihot.news/items/cuchoqq0fcnrs459s7muzzo59",
+      "summary": "OpenAI 发布 GPT-6.3 Astra，称其可端到端构建此前模型无法完成的作品，包括该公告视频本身。官方称其在编码、视觉设计和专业工作方面达到前沿水平，并作为更好的协作者。今日起推出，Plus、Pro 和 Business 计划用量较 GPT-6.2 Astra 提升 3 倍，详情见 https://openai.com/index/introducing-gpt-6-3-astra/。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cuchoqq0fcnrs459s7muzzo59",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (OpenAI)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序",
+      "link": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+      "summary": "Ado Kukic 介绍 Claude Code 内置一个默认关闭的 computer-use MCP 服务器：运行 /mcp 启用 computer-use，再授予辅助功能与屏幕录制权限。Claude 会把它当作最后手段，调用顺序为 MCP server 优先，其次 Bash，再到 Chrome，最后才是屏幕操作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "AI 产品"
+    },
     {
       "title": "商汤开源流式音视频模型 SenseNova-Realita",
       "link": "https://aihot.news/items/k92jvc1wndp9wnzmhunf10dic",
@@ -41,6 +65,14 @@
       "summary": "Meta Superintelligence Labs 发布 PSIVal 评测基准及 Muse 模型表现，用动态模拟环境衡量智能体在数周至数月内达成个人目标的能力，首版含 37 个场景，最强模型 Muse Wonder Full 通过率仅 27.6%，单次成本 $23。 🔗 阅读原文 via AIHOT · https://aihot.news/items/vfk9lvfqxjhda0x7wfc7irga9",
       "pub_date": "2026-12-11",
       "author": "noreply@aihot.news (Meta AI：Research Blog)",
+      "category": "论文"
+    },
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra 系统卡：评估为生化能力 High 门槛",
+      "link": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio",
+      "summary": "OpenAI 发布 GPT-6.3 Astra 系统卡，评估该模型与上一代 GPT-6.2 Astra 一样达到 Preparedness Framework 中生物与化学能力的 High 门槛，但未达到 Critical 门槛。 🔗 阅读原文 via AIHOT · https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (OpenAI：部署安全与系统卡)",
       "category": "论文"
     },
     {
@@ -370,38 +402,6 @@
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (Fireworks AI)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Black Forest Labs 收购苏黎世机器人公司 mimic robotics",
-      "link": "https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs",
-      "summary": "Black Forest Labs 宣布收购苏黎世的机器人学习公司 mimic robotics，60 余人加入后组建 Black Forest Labs Robotics 机器人部门，公司团队超过 175 人，苏黎世成为第三个中心。 🔗 阅读原文 via AIHOT · https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Black Forest Labs：Blog)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Anthropic 更新风险报告，将错对齐风险上调为低、AI 研发自动化风险上调为不确定",
-      "link": "https://aihot.news/items/uuh0lgkeousf9b3i11brtczuu",
-      "summary": "Anthropic 发布两份更新，修订 2026 年 8 月风险报告中的灾难性风险评估：错对齐风险从很低上调为低，自动 AI 研发（AI R&D）风险从低上调为不确定。 🔗 阅读原文 via AIHOT · https://aihot.news/items/uuh0lgkeousf9b3i11brtczuu",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Anthropic：Newsroom)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Anthropic 发布 2026 年公众 AI 观点调研",
-      "link": "https://aihot.news/items/u32c7sy5p9ufvyag9coaf8kf2",
-      "summary": "Anthropic 发布 2026 年公众对 AI 看法的调研，全球层面最普遍诉求是更安全的 AI，非洲和拉美则最希望提高可及性。76% 谈及自身经济状况的人认为 AI 带来了改善，但谈论身边人时超 80% 的例子是负面；人们最不想被 AI 改变的是工作、友谊和艺术，最希望其重塑的是教育、工作和政府。 🔗 阅读原文 via AIHOT · https://aihot.news/items/u32c7sy5p9ufvyag9coaf8kf2",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Anthropic：Research)",
-      "category": "论文"
-    },
-    {
-      "title": "Anthropic 研究探讨 AI 能力加速：219 组情景推演 2028 年底 AECI 或超 300",
-      "link": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8",
-      "summary": "Anthropic 发布与经济学家合作的研究，用包含研究投入、想法变难、自动化和弱链四个通道的 AI 研发模型，推演能力加速是否持续。基于 AECI 指数的 219 组情景显示，到 2028 年底 AI 能力增速可能翻倍，AECI 超过 300，对应完成软件任务时长从约一周升到 10 万年以上；作者同时列出指标、领域迁移等局限，并指出这建立在无减速干预的前提下。 🔗 阅读原文 via AIHOT · https://aihot.news/items/re03nlhbtsufdsbsxm12854u8",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Anthropic：Research)",
-      "category": "论文"
     }
   ]
 }
