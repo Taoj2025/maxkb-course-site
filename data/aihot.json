@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-12T00:03:01.645664+08:00",
+  "updated_at": "2026-12-12T00:33:01.428397+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "商汤开源流式音视频模型 SenseNova-Realita",
+      "link": "https://aihot.news/items/k92jvc1wndp9wnzmhunf10dic",
+      "summary": "商汤宣布开源流式音视频模型 SenseNova-Realita，可在视频仍在生成时通过文本提示进行导演式干预，约每 0.7 秒改变角色动作、姿态或表情。单次初始化可连续生成 24 小时以上，官方称测试中无画面漂移；基于 LightX2V，在 8×RTX 5090 上实现 768p 25.34 fps，4×RTX 5090 上实现 544p 27.77 fps。 🔗 阅读原文 via AIHOT · https://aihot.news/items/k92jvc1wndp9wnzmhunf10dic",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (商汤 SenseTime)",
+      "category": "AI 模型"
+    },
     {
       "title": "Anthropic 因内部 Model 7 触发预警阈值将自动化 AI 研究风险上调至 uncertain",
       "link": "https://aihot.news/items/aplcc8bv3le1m5vgt16bvlwz4",
@@ -34,6 +42,14 @@
       "pub_date": "2026-12-11",
       "author": "noreply@aihot.news (公众号：月之暗面)",
       "category": "AI 产品"
+    },
+    {
+      "title": "AMD MOAT 项目用 AI 智能体完成 127 个 CUDA 项目向 ROCm 的移植",
+      "link": "https://aihot.news/items/iyvpsavu7ei1gk00zwr297h7x",
+      "summary": "AMD 介绍 MOAT（Migration Orchestration via Automated Translation）项目，用 Claude Code 或 Codex 等 AI 编码智能体驱动 CUDA 到 HIP 的移植，截至 2026 年 11 月 30 日已完成 127 个移植，向上游提交 119 个 PR、合并 38 个。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iyvpsavu7ei1gk00zwr297h7x",
+      "pub_date": "2026-12-11",
+      "author": "noreply@aihot.news (AMD ROCm 博客)",
+      "category": "教程"
     },
     {
       "title": "从0到1速通 Google Antigravity：安装设置与 /swarm、/run-workflow 等进阶玩法攻略",
@@ -332,6 +348,14 @@
       "category": "论文"
     },
     {
+      "title": "Fireworks 实测腾讯 Hy4 flash：16 个实践基准上逼近闭源模型，单任务成本中位数约低 39 倍",
+      "link": "https://aihot.news/items/x4dav7jb6th81yq1jf1hum0m1",
+      "summary": "Fireworks AI 发布与 Column Tax、Nimble、Toloka 等实践方共同构建的评测，显示腾讯 220B 参数 MoE 模型 Hy4 flash 在 16 个实践基准上与最强闭源模型分差仅几个点，单任务成本中位数约为其 1/39。 🔗 阅读原文 via AIHOT · https://aihot.news/items/x4dav7jb6th81yq1jf1hum0m1",
+      "pub_date": "2026-12-09",
+      "author": "noreply@aihot.news (Fireworks AI)",
+      "category": "AI 模型"
+    },
+    {
       "title": "Black Forest Labs 收购苏黎世机器人公司 mimic robotics",
       "link": "https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs",
       "summary": "Black Forest Labs 宣布收购苏黎世的机器人学习公司 mimic robotics，60 余人加入后组建 Black Forest Labs Robotics 机器人部门，公司团队超过 175 人，苏黎世成为第三个中心。 🔗 阅读原文 via AIHOT · https://aihot.news/items/v7vg05na8s61tukwvjvtihlzs",
@@ -378,30 +402,6 @@
       "pub_date": "2026-12-09",
       "author": "noreply@aihot.news (Matt Palmer)",
       "category": "AI 产品"
-    },
-    {
-      "title": "OpenAI 发布 ChatGPT 与 Codex 单次查询水电消耗研究报告",
-      "link": "https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife",
-      "summary": "OpenAI 发布基于 2026 年 7 月真实请求的数据中心研究报告，估算 ChatGPT 和 Codex 单次查询的资源消耗。典型查询用电 0.33 瓦时，数据中心用水中位数 0.002 毫升；报告称是首个同时统计数据中心用水和发电用水的行业研究。数据覆盖其推理容量约四分之一，未含训练、API 流量等；3 至 7 月平均每查询用电下降 27%，数据中心用水下降 49%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (OpenAI 官网动态)",
-      "category": "论文"
-    },
-    {
-      "title": "Thinking Machines Lab 推出 Tinker Serving 公测",
-      "link": "https://aihot.news/items/xc18txjludoiu1ndo2fb2po0x",
-      "summary": "Thinking Machines Lab 于 12 月 9 日推出 Tinker Serving 公测，Tinker 用户可在同一平台把自定义模型从训练直接上线为生产 API，无需导出权重或自行管理部署，无需排队、使用现有 API key 即可。 🔗 阅读原文 via AIHOT · https://aihot.news/items/xc18txjludoiu1ndo2fb2po0x",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Thinking Machines Lab：News)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Vercel 发布 AI Gateway 2026 年度生产 AI 报告",
-      "link": "https://aihot.news/items/p0kc5raw1ywuj4e5has79rbld",
-      "summary": "Vercel 发布 AI Gateway Production Index 2026 年度报告，基于 2025 年 12 月至 2026 年 11 月付费团队流量数据复盘生产端 AI 使用格局。 🔗 阅读原文 via AIHOT · https://aihot.news/items/p0kc5raw1ywuj4e5has79rbld",
-      "pub_date": "2026-12-09",
-      "author": "noreply@aihot.news (Vercel AI 动态)",
-      "category": "行业动态"
     }
   ]
 }
