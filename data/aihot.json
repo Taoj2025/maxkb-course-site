@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-15T01:33:01.902552+08:00",
+  "updated_at": "2026-12-15T02:03:01.744629+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Gemini 应用上线 Agent 优先的新体验",
+      "link": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o",
+      "summary": "Logan Kilpatrick 宣布 Gemini 应用上线全新的 Agent 优先体验。新体验支持在单一连续会话线程中使用 Gemini、通过 iMessage 集成访问，以及基于个人上下文主动推送提醒。作者称已使用数周，感觉像魔法。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o",
+      "pub_date": "2026-12-14",
+      "author": "noreply@aihot.news (Logan Kilpatrick)",
+      "category": "AI 产品"
+    },
     {
       "title": "Google 在 Gemini Live 推出免费智能体能力，覆盖 70+ 语言",
       "link": "https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h",
@@ -76,6 +84,14 @@
       "category": "教程"
     },
     {
+      "title": "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件",
+      "link": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2",
+      "summary": "Claude 推出 beta 版主屏小组件功能，用户用自然语言描述即可生成会议准备、发布倒计时、店铺订单、复古记分牌等组件，可连接一个已授权应用或网站并按需调用 Claude 提炼信息。 🔗 阅读原文 via AIHOT · https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2",
+      "pub_date": "2026-12-14",
+      "author": "noreply@aihot.news (Claude：Blog)",
+      "category": "AI 产品"
+    },
+    {
       "title": "Advent of Claude 2026 Day 13：演示在 Claude API 中使用 Agent Skills 生成 .pptx",
       "link": "https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj",
       "summary": "Anthropic 的 Ado Kukic 在 Advent of Claude 2026 第 13 天演示 Claude Platform API 中的 Agent Skills 用法：向 Messages 请求中加入 Skills 并索要幻灯片，可直接返回真实的 .pptx 文件。官方预置的 pptx、xlsx、docx、pdf Skills 以及用户自行上传的 Skills 都能在请求中加载。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ow10kqsgafqdww9560hrxw1dj",
@@ -98,6 +114,14 @@
       "pub_date": "2026-12-13",
       "author": "noreply@aihot.news (The Decoder：AI News)",
       "category": "行业动态"
+    },
+    {
+      "title": "OpenAI 开发者演示如何用 GPT-6.3 Astra 打造带全局光照的浏览器写实游戏 Afterlight",
+      "link": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp",
+      "summary": "OpenAI 开发者分享用 GPT-6.3 Astra 在 Codex 中从零构建浏览器第一人称写实场景 Afterlight 的过程，重点是让 Astra 从第一性原理实现全局光照，并用 Three.js、C++ path tracer、GLSL 着色器和 WebGPU HDR 输出搭建引擎。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp",
+      "pub_date": "2026-12-13",
+      "author": "noreply@aihot.news (OpenAI Developers：Blog)",
+      "category": "教程"
     },
     {
       "title": "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 得 67.3%，价格不变",
@@ -378,30 +402,6 @@
       "pub_date": "2026-12-10",
       "author": "noreply@aihot.news (The Decoder：AI News)",
       "category": "行业动态"
-    },
-    {
-      "title": "Epoch AI 分析 OpenAI 与 Anthropic 收入若持续增长，2027 年或达 5000 亿至 1 万亿美元",
-      "link": "https://aihot.news/items/d7upa2p6daocjk5gou0mtnuau",
-      "summary": "Epoch AI 客座文章提出模型：OpenAI 与 Anthropic 合并年化收入在 2026 年 9 月约 1200 亿美元（OpenAI 约 500 亿、Anthropic 约 700 亿），基准月增速约 10%，其间两次“解锁”式激增分别与编码和智能体相关。 🔗 阅读原文 via AIHOT · https://aihot.news/items/d7upa2p6daocjk5gou0mtnuau",
-      "pub_date": "2026-12-10",
-      "author": "noreply@aihot.news (Epoch AI：Gradient Updates)",
-      "category": "观点"
-    },
-    {
-      "title": "Google Labs 发布智能眼镜，重 41g 续航最长 9 小时并支持 70+ 语言实时翻译",
-      "link": "https://aihot.news/items/sjsjtnpmtellnv30oj3uwas6i",
-      "summary": "Josh Woodward 宣布智能眼镜从今天起开售，重 41g，单次充电最长可用 9 小时，支持 70+ 种语言实时翻译，并配有物理开关。他还提到音质表现不错，适合外出通话和听音乐。 🔗 阅读原文 via AIHOT · https://aihot.news/items/sjsjtnpmtellnv30oj3uwas6i",
-      "pub_date": "2026-12-10",
-      "author": "noreply@aihot.news (Josh Woodward)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型",
-      "link": "https://aihot.news/items/nzxyrbu2dkgzh74kwba92j9f6",
-      "summary": "Google 发布 Gemini Transcribe Live 1 和 Gemini Transcribe 1 两款语音转写模型，是其首个采用新命名体系的 Gemini Audio 模型。 🔗 阅读原文 via AIHOT · https://aihot.news/items/nzxyrbu2dkgzh74kwba92j9f6",
-      "pub_date": "2026-12-10",
-      "author": "noreply@aihot.news (Google Blog：AI)",
-      "category": "AI 模型"
     }
   ]
 }
