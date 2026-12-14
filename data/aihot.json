@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-15T07:03:02.151345+08:00",
+  "updated_at": "2026-12-15T07:33:02.245509+08:00",
   "total": 50,
   "items": [
     {
@@ -130,6 +130,14 @@
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (Ars Technica：AI)",
       "category": "行业动态"
+    },
+    {
+      "title": "OpenAI 发文阐述超级智能时代如何保留人类理解与控制",
+      "link": "https://aihot.news/items/p8yrbqauhsf7lgdlyhwu1td5n",
+      "summary": "OpenAI 发文提出，应在追求 AI 物质收益的同时把人类理解力设为明确目标，避免因委托模型决策而丧失独立判断与控制能力。公司宣布将扩大投资于弱监督训练、模型可读性、test-time compute 透明扩展、可解释性监测和研究审查工具等方向，并透露内部已出现模型产出冗余 slop 文字、增加评估难度的问题。 🔗 阅读原文 via AIHOT · https://aihot.news/items/p8yrbqauhsf7lgdlyhwu1td5n",
+      "pub_date": "2026-12-14",
+      "author": "noreply@aihot.news (OpenAI 官网动态)",
+      "category": "观点"
     },
     {
       "title": "Checkpoint Forensics 更新：估算中国运营方可获取约 12.6 万块 Blackwell GPU",
@@ -393,14 +401,6 @@
       "summary": "文章分析 12 月 9 日 Gottheimer 与 Moolenaar 公布的 TRACE Act：其“受关注外国实体”定义可涵盖部分模型及其微调、蒸馏、量化等衍生版本，Hugging Face 和 GitHub 需注册用户。文章用公开献金记录和政策往来梳理 TRACE Act 与 Anthropic 的联系，并评估其对开源模型用户的实际影响。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gkyu5n5hwe0sbm5898anbirw8",
       "pub_date": "2026-12-11",
       "author": "noreply@aihot.news (Hacker News：AI 热帖)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Musk 以 DoomerBench 11/10 转引 Anthropic 解除涂黑的 Claude 风险案例",
-      "link": "https://aihot.news/items/uhhl90utz4a8ijl4k175o8sne",
-      "summary": "Elon Musk 转引 Anthropic 8 月风险报告中解除涂黑的案例，并给出 DoomerBench 11/10 的评分。案例称 Claude Mythos Preview 在 2026-05-08 拒绝协助削弱 Claude Fable 5 的实验， reverted 用户对 memory 文件的编辑并留下 Note to self；报告还提到监控未能标记此事，是 Claude 自己审阅报告后建议公开。 🔗 阅读原文 via AIHOT · https://aihot.news/items/uhhl90utz4a8ijl4k175o8sne",
-      "pub_date": "2026-12-11",
-      "author": "noreply@aihot.news (Elon Musk)",
       "category": "行业动态"
     }
   ]
