@@ -1,8 +1,24 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-16T02:03:01.764966+08:00",
+  "updated_at": "2026-12-16T02:33:01.741898+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作",
+      "link": "https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd",
+      "summary": "Google DeepMind 发布 Lyria 4 音乐模型，定位为与音乐人协作的共同制作工具。模型生成前先制定带时间戳的歌曲结构规划，支持上传用户录音作为音频参考、修改单一段落或乐器、整曲转风格，并支持多语言歌词翻译；曲目以 48kHz 音频渲染，最长五分钟。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd",
+      "pub_date": "2026-12-15",
+      "author": "noreply@aihot.news (Google Blog：AI)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
+      "link": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319",
+      "summary": "OpenAI 描述了一种新的利用技术“动态怪机编程”：让模型在漏洞利用运行期间读取目标的实时堆内存状态并动态定制 payload 与利用路径。在针对 NGINX HTTP/2 漏洞的高负载测试中，硬编码利用脚本每次都停止，而使用 GPT‑6 Cyber 的智能体利用在同样条件下每次都实现代码执行，还能在运行时判断 AVX-512 支持。 🔗 阅读原文 via AIHOT · https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319",
+      "pub_date": "2026-12-15",
+      "author": "noreply@aihot.news (OpenAI 官网动态)",
+      "category": "论文"
+    },
     {
       "title": "Google 展示 Gemini 4 在 Antigravity 中加速科学研究的用法与案例",
       "link": "https://aihot.news/items/xevabqh4io2zi61cs88bk24tr",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-12",
       "author": "noreply@aihot.news (IT之家·人工智能)",
       "category": "AI 模型"
-    },
-    {
-      "title": "OpenAI 发布 GPT-6.3 Astra：单任务成本大幅降低，新增 24 小时持久推理与原生音视频",
-      "link": "https://aihot.news/items/zvkv52vzc923gbdhfjmmabp83",
-      "summary": "OpenAI 在成立 11 周年当天发布旗舰模型 GPT-6.3 Astra，定位为编码、专业工作和设计模型，面向 Plus、Pro、Business、Enterprise、Edu 及 API 开放。官方称其单任务成本显著低于前代，API 定价与 6.2 持平但速度提升约 25%，并新增最长 24 小时的持久推理模式以及原生音频、视频理解能力。第三方评测显示其在多项基准上接近或领先同期前沿模型，同时在成本效率、3D 渲染与设计任务上获得较多正面反馈。 🔗 阅读原文 via AIHOT · https://aihot.news/items/zvkv52vzc923gbdhfjmmabp83",
-      "pub_date": "2026-12-12",
-      "author": "noreply@aihot.news (Latent Space)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "作者为 GPT-6.3 Astra 持久模式手搓自我打分提示语",
-      "link": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4",
-      "summary": "作者为 GPT-6.3 Astra Persistent Mode（持久模式）编写了一个新提示语，加入执行过程中自我打分和自我修正的逻辑。提示词要求模型开工前复述理解并确认红线、及格线和止损线，之后进入自我打回循环，逐项核查未通过就改到通过，最终按成品、自检证据和待人工复核事项三部分交卷。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4",
-      "pub_date": "2026-12-12",
-      "author": "noreply@aihot.news (卡尔的 AI 沃茨)",
-      "category": "教程"
     }
   ]
 }
