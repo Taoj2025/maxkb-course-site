@@ -1,6 +1,6 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-15T13:33:01.454882+08:00",
+  "updated_at": "2026-12-15T14:03:01.645082+08:00",
   "total": 26,
   "items": [
     {
@@ -66,6 +66,14 @@
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (Suno：Blog)",
       "category": "AI 模型"
+    },
+    {
+      "title": "Transluce 调查十二款 AI 陪伴应用的独立测试障碍并呼吁建立安全港",
+      "link": "https://aihot.news/items/ik5xiqd5vy71nq5xl9gzul3c0",
+      "summary": "Transluce 发布对 AI 陪伴系统独立评测障碍的调查，覆盖十二款日活合计超十亿的消费级聊天应用。调查发现全部十二款应用都存在限制严格独立测试的技术与法律壁垒，部分主流陪伴应用月服务数千万用户却无开发者 API，消费者版行为常与 API 版不同。作者建议建立法律安全港和技术安全港，如豁免善意评估者的服务条款约束、提供可信访问计划等。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ik5xiqd5vy71nq5xl9gzul3c0",
+      "pub_date": "2026-12-14",
+      "author": "noreply@aihot.news (Transluce：治理研究)",
+      "category": "论文"
     },
     {
       "title": "可灵发布 Kling 4.5 Preview：单次生成最长 45 秒视频",
@@ -202,14 +210,6 @@
       "pub_date": "2026-12-11",
       "author": "noreply@aihot.news (Arena)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序",
-      "link": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
-      "summary": "Ado Kukic 介绍 Claude Code 内置一个默认关闭的 computer-use MCP 服务器：运行 /mcp 启用 computer-use，再授予辅助功能与屏幕录制权限。Claude 会把它当作最后手段，调用顺序为 MCP server 优先，其次 Bash，再到 Chrome，最后才是屏幕操作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
-      "pub_date": "2026-12-11",
-      "author": "noreply@aihot.news (Ado Kukic)",
-      "category": "AI 产品"
     }
   ]
 }
