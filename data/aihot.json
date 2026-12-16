@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-17T02:33:01.585859+08:00",
+  "updated_at": "2026-12-17T03:03:02.084466+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Claude Code 推出 /ship 命令，自动提交、开 PR 并跟进最长七天",
+      "link": "https://aihot.news/items/tepa6oak2kf41it4hgeo3zr4y",
+      "summary": "Anthropic 开发者关系团队 Ado Kukic 演示 Claude Code 的新命令 /ship：改动完成后输入 /ship，Claude 会自动提交、创建 PR 并进行审查。之后最长七天内持续跟进，修复红掉的检查、解决冲突并回复审阅者，用户只需按下合并。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tepa6oak2kf41it4hgeo3zr4y",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "AI 产品"
+    },
     {
       "title": "Google Notebook 推出沉浸式音频概览，支持配乐与最多 10 位主持人",
       "link": "https://aihot.news/items/cmx71k7ishpwnecmcqn5yih4k",
@@ -58,6 +66,14 @@
       "pub_date": "2026-12-16",
       "author": "noreply@aihot.news (Claude：Blog)",
       "category": "AI 产品"
+    },
+    {
+      "title": "DeepSeek V4.1 Flash 1214 在 Requesty 编码基准上以 $0.13 单任务成本并列第 4",
+      "link": "https://aihot.news/items/pipqitd25lumq17n3pn8wi2rk",
+      "summary": "Requesty 发布对 DeepSeek V4.1 Flash 1214 的编码基准结果：模型解决 129 个真实 Go 后端任务中的 113 个（87.6%），与 Claude Sonnet 5.5 和 GPT-6 Astra 并列 36 个模型中的第 4，每解决一个任务成本 $0.13，排在其前的三款模型成本高 7.7x 到 30x。 🔗 阅读原文 via AIHOT · https://aihot.news/items/pipqitd25lumq17n3pn8wi2rk",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Hacker News：AI 热帖)",
+      "category": "AI 模型"
     },
     {
       "title": "实测分享 GPT-6.3 Astra 的 5 种多模态玩法，从笔迹还原到自动配音",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (404 Media)",
       "category": "行业动态"
-    },
-    {
-      "title": "可灵发布 Kling 4.5 Preview：单次生成最长 45 秒视频",
-      "link": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
-      "summary": "可灵（Kling）发布 Kling 4.5 Preview，向订阅者开放，并为部分企业客户和开发者提供 API 访问及 MCP、CLI 支持。模型单次可生成最长 45 秒视频，提示词最多支持 16,000 token，并新增 480p 低成本草稿模式、18 种新语言的对话支持，以及随剧情演进的立体声音乐生成。 🔗 阅读原文 via AIHOT · https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (可灵 Kling AI)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Sakana AI 发布 Sakana Code 开源编码 Agent 与 Fugu Max v2 编排模型",
-      "link": "https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba",
-      "summary": "Sakana AI 发布开源编码 Agent Sakana Code（核心引擎与 CLI 以 Apache 2.0 协议上架 GitHub）和新一代编排模型 Fugu Max v2，默认搭配使用，API 定价为每 1M 输入/输出/缓存 token $1.0/$4.5/$0.1。 🔗 阅读原文 via AIHOT · https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Sakana AI：Blog)",
-      "category": "AI 产品"
     }
   ]
 }
