@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-17T03:33:02.213342+08:00",
+  "updated_at": "2026-12-17T04:03:01.647771+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Anthropic 员工解释近期 Claude 账号封禁增多原因并给出申诉入口",
+      "link": "https://aihot.news/items/a6yxabw7qzafz3niqyd9a9irk",
+      "summary": "Anthropic 的 Lydia Hallie 说明近期 Claude 账号封禁增多的背景，部分正常账号被误封。封禁针对账号农场转售访问、大规模知识蒸馏、网络攻击，以及在不支持的国家使用或规避封禁新建账号。被误封用户应登录被封账号通过 http://claude.ai/restricted 申诉，而不是重新注册账号。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a6yxabw7qzafz3niqyd9a9irk",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Lydia Hallie)",
+      "category": "行业动态"
+    },
     {
       "title": "Claude Code 推出 /ship 命令，自动提交、开 PR 并跟进最长七天",
       "link": "https://aihot.news/items/tepa6oak2kf41it4hgeo3zr4y",
@@ -76,6 +84,14 @@
       "category": "AI 模型"
     },
     {
+      "title": "Gemini API 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1",
+      "link": "https://aihot.news/items/k4vhvqtxn3oeyegfalr808lyr",
+      "summary": "Gemini API 于 12 月 16 日发布 Gemini Live 1（gemini-live-1）正式版，在 Free 与 Paid 档位提供实时音视频对话，支持 Live Interactions API 与 BidiGenerateContent，具备更强的多步工具调用、70+ 语言和 2000+ 预设音色；原有 gemini-4-live 仍可用，未公布停用日期。 🔗 阅读原文 via AIHOT · https://aihot.news/items/k4vhvqtxn3oeyegfalr808lyr",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Gemini API：更新日志)",
+      "category": "AI 模型"
+    },
+    {
       "title": "实测分享 GPT-6.3 Astra 的 5 种多模态玩法，从笔迹还原到自动配音",
       "link": "https://aihot.news/items/bg38c13zwbppoy0q57ac0qlma",
       "summary": "作者团队实测整理 GPT-6.3 Astra 原生视频与音频理解能力的 5 种玩法，包括动作还原笔迹与碎纸复原、比赛与电影解说、视频二创混剪、音乐声部拆解和人声配音编曲。文中案例包括樊振东对张本智和比赛的自动解说、41 分钟拼出碎纸简历等，多数实测有效但配音稳定性仍有不足。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bg38c13zwbppoy0q57ac0qlma",
@@ -146,6 +162,14 @@
       "pub_date": "2026-12-15",
       "author": "noreply@aihot.news (TechCrunch：AI)",
       "category": "行业动态"
+    },
+    {
+      "title": "Vercel 详解 WebMCP：让网页把功能以工具形式暴露给 AI Agent 的浏览器 API",
+      "link": "https://aihot.news/items/gitnosb98u9b44ladv7w93mue",
+      "summary": "Vercel 发文详解 WebMCP，一个由 Microsoft 和 Google 工程师通过 W3C 提出的实验性浏览器 API，让网页把功能注册为 Agent 可直接调用的工具，截至 2026 年 12 月在 Chrome 和 Edge 通过 origin trials 提供。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gitnosb98u9b44ladv7w93mue",
+      "pub_date": "2026-12-15",
+      "author": "noreply@aihot.news (Vercel AI 动态)",
+      "category": "教程"
     },
     {
       "title": "ElevenLabs 发布 Eleven Dubbing v2.5，支持歌曲配音并覆盖 90 多种语言",
@@ -378,30 +402,6 @@
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (Transluce：治理研究)",
       "category": "论文"
-    },
-    {
-      "title": "Anthropic 发布智能体团队规模化研究报告",
-      "link": "https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc",
-      "summary": "Anthropic 发布关于规模化智能体团队的研究长文，称截至 2026 年 10 月内部平台约有 43,000 个智能体同时运行，远超约 5,300 名员工，约四分之三的智能体以 10 个以上的团队协作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Anthropic：The Institute)",
-      "category": "论文"
-    },
-    {
-      "title": "Anthropic 发布前沿 AI 公司嵌入式独立评估的七项政策原则",
-      "link": "https://aihot.news/items/asjbs5ecw1v37aqf6sqyfmg23",
-      "summary": "Anthropic 提出嵌入式独立评估立法应遵循的七项原则，并呼吁政策制定者在 2027 年通过相关法律。原则涵盖 IVO 应聚焦失控、自动化 AI 研发、生物武器、攻击性网络行动和模型权重安全等灾难性风险，拥有与内部安全团队相当的访问权限，政府可在评估显示灾难性风险证据时介入。 🔗 阅读原文 via AIHOT · https://aihot.news/items/asjbs5ecw1v37aqf6sqyfmg23",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Anthropic：Newsroom)",
-      "category": "观点"
-    },
-    {
-      "title": "解封文件披露 Meta 曾计划购买并销毁数百万本书用于 AI 训练",
-      "link": "https://aihot.news/items/pxpttlfermmst3y8p0twysdi8",
-      "summary": "newly unsealed 法庭文件显示，Meta 在 Anthropic 版权案判决认定盗版书籍训练可能违法、但购买扫描合法后，从 torrented 书籍转向购书扫描。 🔗 阅读原文 via AIHOT · https://aihot.news/items/pxpttlfermmst3y8p0twysdi8",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (404 Media)",
-      "category": "行业动态"
     }
   ]
 }

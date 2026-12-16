@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-17T03:33:02.214223+08:00",
-  "total": 23,
+  "updated_at": "2026-12-17T04:03:01.648635+08:00",
+  "total": 24,
   "items": [
+    {
+      "title": "Anthropic 员工解释近期 Claude 账号封禁增多原因并给出申诉入口",
+      "link": "https://aihot.news/items/a6yxabw7qzafz3niqyd9a9irk",
+      "summary": "Anthropic 的 Lydia Hallie 说明近期 Claude 账号封禁增多的背景，部分正常账号被误封。封禁针对账号农场转售访问、大规模知识蒸馏、网络攻击，以及在不支持的国家使用或规避封禁新建账号。被误封用户应登录被封账号通过 http://claude.ai/restricted 申诉，而不是重新注册账号。 🔗 阅读原文 via AIHOT · https://aihot.news/items/a6yxabw7qzafz3niqyd9a9irk",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Lydia Hallie)",
+      "category": "行业动态"
+    },
     {
       "title": "Claude Code 推出 /ship 命令，自动提交、开 PR 并跟进最长七天",
       "link": "https://aihot.news/items/tepa6oak2kf41it4hgeo3zr4y",
@@ -58,6 +66,14 @@
       "pub_date": "2026-12-15",
       "author": "noreply@aihot.news (Cognition 模型 / Devin 博客)",
       "category": "行业动态"
+    },
+    {
+      "title": "Vercel 详解 WebMCP：让网页把功能以工具形式暴露给 AI Agent 的浏览器 API",
+      "link": "https://aihot.news/items/gitnosb98u9b44ladv7w93mue",
+      "summary": "Vercel 发文详解 WebMCP，一个由 Microsoft 和 Google 工程师通过 W3C 提出的实验性浏览器 API，让网页把功能注册为 Agent 可直接调用的工具，截至 2026 年 12 月在 Chrome 和 Edge 通过 origin trials 提供。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gitnosb98u9b44ladv7w93mue",
+      "pub_date": "2026-12-15",
+      "author": "noreply@aihot.news (Vercel AI 动态)",
+      "category": "教程"
     },
     {
       "title": "开发者 Riley Walz 让 AI 智能体替他完成 22 门课和视频口试并拿到大学文凭",
@@ -177,14 +193,6 @@
       "summary": "Transluce 发布对 AI 陪伴系统独立评测障碍的调查，覆盖十二款日活合计超十亿的消费级聊天应用。调查发现全部十二款应用都存在限制严格独立测试的技术与法律壁垒，部分主流陪伴应用月服务数千万用户却无开发者 API，消费者版行为常与 API 版不同。作者建议建立法律安全港和技术安全港，如豁免善意评估者的服务条款约束、提供可信访问计划等。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ik5xiqd5vy71nq5xl9gzul3c0",
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (Transluce：治理研究)",
-      "category": "论文"
-    },
-    {
-      "title": "Anthropic 发布智能体团队规模化研究报告",
-      "link": "https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc",
-      "summary": "Anthropic 发布关于规模化智能体团队的研究长文，称截至 2026 年 10 月内部平台约有 43,000 个智能体同时运行，远超约 5,300 名员工，约四分之三的智能体以 10 个以上的团队协作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Anthropic：The Institute)",
       "category": "论文"
     }
   ]
