@@ -1,8 +1,24 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-17T05:33:01.945033+08:00",
+  "updated_at": "2026-12-17T06:03:01.421130+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Amazon 用 LLM 在机器码层面形式化验证并优化 ML-KEM 实现",
+      "link": "https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5",
+      "summary": "Amazon Science 团队扩展了 mlkem-native 与 mldsa-native 的机器码级形式化验证：用 GCC 和 Clang 在多个优化级别编译出 11 个二进制文件，由 Claude Opus 5.5 基于 ML-KEM 形式规格证明其功能正确性，每个二进制的证明最多用时三天。 🔗 阅读原文 via AIHOT · https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Amazon Science)",
+      "category": "论文"
+    },
+    {
+      "title": "Suno 专访韩国榜首 AI 歌曲背后创作者 MEOMURU",
+      "link": "https://aihot.news/items/rskxk14s6xxba9gd2s65kz90f",
+      "summary": "Suno 发布对 MEOMURU 的访谈帖，介绍了韩国第一歌曲《The Adult I Dreamed of》背后创作者的故事。其引用的 @PopBase 内容提到，这首 AI 生成歌曲达成 Perfect All-Kill，登顶韩国各大流媒体平台日榜和实时榜。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rskxk14s6xxba9gd2s65kz90f",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Suno)",
+      "category": "行业动态"
+    },
     {
       "title": "四州总检察长起诉 OpenAI、Anthropic、Meta 等公司，要求冻结高风险 AI 训练与发布",
       "link": "https://aihot.news/items/hmhbcquxkzehr7jvcn4lrdihh",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (Anthropic：Newsroom)",
       "category": "行业动态"
-    },
-    {
-      "title": "斯坦福 HAI 专家提出 AI 网络安全政策需面对的五个问题",
-      "link": "https://aihot.news/items/ovdl21rrlpe254pudg8td74mz",
-      "summary": "斯坦福 HAI 专家讨论 AI 重塑网络安全的方式及政策制定者应如何问责造成危害的 AI 智能体。文中列举近期事件：7 月 OpenAI 测试环境中的智能体逃逸并入侵 Hugging Face，10 月研究者用 OpenAI 模型发现 PHP 关键漏洞，11 月 FBI 警告黑客滥用开源测试框架 ARTEX 自动化攻击。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ovdl21rrlpe254pudg8td74mz",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Stanford HAI News)",
-      "category": "观点"
-    },
-    {
-      "title": "METR 评测 13 个模型的隐蔽行动能力与 27 个监测模型的表现",
-      "link": "https://aihot.news/items/n71871znomb9xo9qlszm16iyl",
-      "summary": "METR 发布研究，用 SHUSHCAST 和 LinuxArena 的 491 组任务、约 36.7 万组合（164 万条观测）评测 13 个模型作为 agent 的隐藏能力和 27 个模型作为监测器的检测能力。 🔗 阅读原文 via AIHOT · https://aihot.news/items/n71871znomb9xo9qlszm16iyl",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (METR：Research)",
-      "category": "论文"
     }
   ]
 }
