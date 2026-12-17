@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-17T09:03:01.853567+08:00",
+  "updated_at": "2026-12-17T09:33:01.636996+08:00",
   "total": 50,
   "items": [
     {
@@ -10,6 +10,14 @@
       "pub_date": "2026-12-17",
       "author": "noreply@aihot.news (Artificial Analysis)",
       "category": "AI 模型"
+    },
+    {
+      "title": "前 OpenAI 与 Anthropic 研究员宣誓指称两家公司为竞争放宽安全标准",
+      "link": "https://aihot.news/items/q6iqw9d95sqj5aocvmzip0qcp",
+      "summary": "四位州总检察长诉讼新公开的前研究员宣誓证词称，Anthropic 在 Claude Opus 4 发布前八天放宽安全要求，把国家级攻击者移出模型权重防护威胁清单；OpenAI 则由发布团队自批安全案例，并要求安全研究员为 GPT-5.6 Sol 的失准证据和 GPT-6 Astra 的低链式推理可监控性作正面表述。 🔗 阅读原文 via AIHOT · https://aihot.news/items/q6iqw9d95sqj5aocvmzip0qcp",
+      "pub_date": "2026-12-17",
+      "author": "noreply@aihot.news (TechCrunch：AI)",
+      "category": "行业动态"
     },
     {
       "title": "GPT-6.3 Astra 实测破解马赛克：从聊天记录到股票持仓都能还原",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (Gemini)",
       "category": "AI 产品"
-    },
-    {
-      "title": "Microsoft 研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝行为，但 Fool's Gold 防御仍然有效",
-      "link": "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l",
-      "summary": "Microsoft Azure 研究人员让 Claude Opus 5.5 通过 MCP 工具直接编辑权重，仅改动 0.04–0.39% 即移除 Qwen3-14B 和 Qwen3.5-27B 的拒绝行为，MMLU 和 IFEval 变化不超过 0.1 点，改动量远小于 Heretic。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Microsoft Research 博客)",
-      "category": "论文"
     }
   ]
 }
