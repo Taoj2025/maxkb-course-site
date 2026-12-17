@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-17T10:33:01.975101+08:00",
+  "updated_at": "2026-12-17T11:03:02.049892+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "GPT-6.3 Astra 20种玩法整理：从3D复原到手写机器码，附原版提示词",
+      "link": "https://aihot.news/items/vkq52squerh8l4bxokif6f5ok",
+      "summary": "作者整理了GPT-6.3 Astra发布后四天内全网出现的20类玩法，包括3D复原苏特罗浴场与《清明上河图》、纯代码做3D游戏、听车内异响判断故障零件并建3D透视爆炸图、白墙反光猜出《速度与激情10》片段、碎纸机残片还原、16KiB逐字节手写ELF二进制等，并尽量附上原作者公开的原版提示词。 🔗 阅读原文 via AIHOT · https://aihot.news/items/vkq52squerh8l4bxokif6f5ok",
+      "pub_date": "2026-12-17",
+      "author": "noreply@aihot.news (公众号：卡尔的AI沃茨)",
+      "category": "教程"
+    },
     {
       "title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
       "link": "https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6",
@@ -140,6 +148,14 @@
       "category": "AI 产品"
     },
     {
+      "title": "腾讯混元发布 Hy Image3.5 正式版图像生成与编辑模型",
+      "link": "https://aihot.news/items/pj7w0v8repoo9z0p9d5oa9jw1",
+      "summary": "腾讯混元发布 Hy Image3.5 正式版，相比 9 月的 preview 版提升了文生图与图生图的可控性、一致性和图像质量，新增视觉指代、透明图生成和组图生成功能，并支持更多小语种。腾讯云 API 生成 2K 图像定价为中国 0.2 元/张、国际 0.032USD/张；官方同时表示该模型在指令遵循和画面美感方面与 GPT-Image 2.6-sunburst-max 仍有差距。 🔗 阅读原文 via AIHOT · https://aihot.news/items/pj7w0v8repoo9z0p9d5oa9jw1",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (腾讯混元：Research)",
+      "category": "AI 模型"
+    },
+    {
       "title": "Claude for Microsoft 365 更新：Outlook 全面开放，Word 和 PowerPoint 功能改进",
       "link": "https://aihot.news/items/rt1ew50f3v53gqbwuuh4rs5t1",
       "summary": "Anthropic 宣布 Claude for Outlook 在所有付费套餐全面开放，加入 Claude for Excel、PowerPoint 和 Word。 🔗 阅读原文 via AIHOT · https://aihot.news/items/rt1ew50f3v53gqbwuuh4rs5t1",
@@ -162,6 +178,14 @@
       "pub_date": "2026-12-16",
       "author": "noreply@aihot.news (Gemini API：更新日志)",
       "category": "AI 模型"
+    },
+    {
+      "title": "Vercel AI Gateway 上线 Google Gemini Live 1 与 Gemini Live Duplex 1",
+      "link": "https://aihot.news/items/dyukb1psc5lgjgcgnhrksafx2",
+      "summary": "Vercel 宣布 Google 的 Gemini Live 1 和 Gemini Live Duplex 1 已在 AI Gateway 上线，两款均为实时音视频对话模型，支持超过 2,000 个表现力语音、摄像头和屏幕理解、自动隐式上下文缓存、Google Search grounding 和 SynthID 音频水印。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dyukb1psc5lgjgcgnhrksafx2",
+      "pub_date": "2026-12-16",
+      "author": "noreply@aihot.news (Vercel AI 动态)",
+      "category": "AI 产品"
     },
     {
       "title": "实测分享 GPT-6.3 Astra 的 5 种多模态玩法，从笔迹还原到自动配音",
@@ -377,30 +401,6 @@
       "summary": "ChatGPT 官方宣布 Chat 与 Work 合并为一个简化体验，用户可在同一对话中从快速提问到建站、做幻灯片或完成网页任务。Instant 模式会对复杂任务自动使用更高推理，可用滑块调整思考深度；更高推理下任意模型可使用内置浏览器并在云端创建或编辑文件。今日起向 Pro 用户推出，本周稍后覆盖 Plus 和 Business 用户，支持移动端、网页和桌面端。 🔗 阅读原文 via AIHOT · https://aihot.news/items/c0fwbn35w4nkyphcrn93g7c5l",
       "pub_date": "2026-12-14",
       "author": "noreply@aihot.news (ChatGPT)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面",
-      "link": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
-      "summary": "OpenAI 推出 Skydive，一个内置于 macOS ChatGPT 桌面应用的电脑操作界面，用户通过语音或文字指挥它实时点击、输入和导航，速度比现有 ChatGPT computer use 快 10 倍以上。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (OpenAI 官网动态)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Gemini 应用上线 Agent 优先的新体验",
-      "link": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o",
-      "summary": "Logan Kilpatrick 宣布 Gemini 应用上线全新的 Agent 优先体验。新体验支持在单一连续会话线程中使用 Gemini、通过 iMessage 集成访问，以及基于个人上下文主动推送提醒。作者称已使用数周，感觉像魔法。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Logan Kilpatrick)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Google 在 Gemini Live 推出免费智能体能力，覆盖 70+ 语言",
-      "link": "https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h",
-      "summary": "Google 宣布在 Android 和 iOS 的 Gemini Live 中推出新的智能体能力，面向 70+ 语言免费开放。用户可指向摄像头或共享屏幕将所见内容转为 Docs、Sheets 或愿望清单，用自然语音交办多项事务、中途停顿或改变方向，并可在挂断电话后由 Gemini 继续代办。 🔗 阅读原文 via AIHOT · https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h",
-      "pub_date": "2026-12-14",
-      "author": "noreply@aihot.news (Google)",
       "category": "AI 产品"
     }
   ]
