@@ -1,8 +1,24 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-19T03:33:02.318822+08:00",
-  "total": 17,
+  "updated_at": "2026-12-19T04:03:02.005514+08:00",
+  "total": 19,
   "items": [
+    {
+      "title": "GPT-6.3 Astra (Medium) 上架 Arena，限时开放 Direct Mode 测试",
+      "link": "https://aihot.news/items/sczgjsm7gr7ggxp92lh1r0sok",
+      "summary": "Arena 宣布用户现可在 Direct Mode 中限时测试 OpenAI 的 GPT-6.3 Astra (Medium)，开放至 12 月 21 日上午 10 点（PT）。此后该模型仍将继续在 Battle 和 Agent Mode 中提供。 🔗 阅读原文 via AIHOT · https://aihot.news/items/sczgjsm7gr7ggxp92lh1r0sok",
+      "pub_date": "2026-12-18",
+      "author": "noreply@aihot.news (Arena)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "Anthropic 员工分享 Claude Code 本地规划加云端执行的混合工作流",
+      "link": "https://aihot.news/items/fxululp3x8nbo6qnboxm6ycn4",
+      "summary": "作者分享自己的 Claude Code 使用循环：本地做规划，提交并推送计划，用 --cloud 发送到云端执行，再用 claude --teleport 拉回本地手动收尾。他说明云端会话可以拉下来，但正在运行的本地会话不能推上去；该能力面向 Pro、Max、Ultra、Team 和 Enterprise 席位。 🔗 阅读原文 via AIHOT · https://aihot.news/items/fxululp3x8nbo6qnboxm6ycn4",
+      "pub_date": "2026-12-18",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "教程"
+    },
     {
       "title": "Google DeepMind 推出 Gemini 新模型，成为 Gemini agent 默认模型",
       "link": "https://aihot.news/items/svdwllxqwquedaimrfkuc8mzp",
@@ -26,6 +42,14 @@
       "pub_date": "2026-12-18",
       "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
       "category": "教程"
+    },
+    {
+      "title": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
+      "link": "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq",
+      "summary": "Google Research 发布博客，介绍基于 Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon 的多智能体系统 Cogentic 在数学与理论计算机科学多项开放问题上取得进展。 🔗 阅读原文 via AIHOT · https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq",
+      "pub_date": "2026-12-18",
+      "author": "noreply@aihot.news (Google Research：Blog)",
+      "category": "论文"
     },
     {
       "title": "Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想",
@@ -129,14 +153,6 @@
       "summary": "Josh Woodward 表示连夜修复两个 bug，新 Gemini 智能体此前控制在不到 50% 的灰度发布，现已开始全速放量，并感谢用户耐心等待。其引用的发布说明称该智能体免费、正陆续在美国、加拿大、澳大利亚和韩国推出，定位为连续的助手式线程，原有聊天仍适合写作、编码和深度工作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/e05s6quu3bbp42v0fvosnflpv",
       "pub_date": "2026-12-16",
       "author": "noreply@aihot.news (Josh Woodward)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Vercel AI Gateway 上线 Google Gemini Live 1 与 Gemini Live Duplex 1",
-      "link": "https://aihot.news/items/dyukb1psc5lgjgcgnhrksafx2",
-      "summary": "Vercel 宣布 Google 的 Gemini Live 1 和 Gemini Live Duplex 1 已在 AI Gateway 上线，两款均为实时音视频对话模型，支持超过 2,000 个表现力语音、摄像头和屏幕理解、自动隐式上下文缓存、Google Search grounding 和 SynthID 音频水印。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dyukb1psc5lgjgcgnhrksafx2",
-      "pub_date": "2026-12-16",
-      "author": "noreply@aihot.news (Vercel AI 动态)",
       "category": "AI 产品"
     }
   ]
