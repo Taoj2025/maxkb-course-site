@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-20T13:33:02.275422+08:00",
+  "updated_at": "2026-12-20T14:03:02.143022+08:00",
   "total": 22,
   "items": [
+    {
+      "title": "Anthropic 限制外部用户用 Claude 研究 AI 预训练，LeCun 等科技人士齐声反对",
+      "link": "https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv",
+      "summary": "Anthropic 联合创始人 Sam McCandlish 宣布，下一代 Opus 模型（Claude Opus 5.5 的继任者）将禁止外部用户利用 Claude 开展 AI 模型预训练相关研究，涉及训练数据、模型架构、优化器和规模扩展等方面，触发限制的请求会自动切换至旧版模型处理，而 Anthropic 内部研究模型不受该限制。图灵奖得主杨立昆（Yann LeCun）、Hugging Face 首席执行官 Clem Delangue、埃隆·马斯克、Epic Games 首席执行官 Tim Sweeney 等公开批评该政策，部分开源开发者提议在许可协议中增加禁止 Anthropic 使用其成果的条款。Anthropic 称新限制出于安全考虑，并承认此前曾在未告知用户的情况下部署安全防护机制、削弱 Claude 回答 AI 研究相关问题时的表现。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv",
+      "pub_date": "2026-12-20",
+      "author": "noreply@aihot.news (IT之家·人工智能)",
+      "category": "行业动态"
+    },
     {
       "title": "GPT-6.3 Astra (Medium) 上架 Arena，限时开放 Direct Mode 测试",
       "link": "https://aihot.news/items/sczgjsm7gr7ggxp92lh1r0sok",
@@ -169,14 +177,6 @@
       "summary": "Perplexity 宣布 Hydra 1 Flash 模型权重与独立 harness 现已开放，论文 PDF 发布在 r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf。权重托管于 Hugging Face 的 perplexity-ai/hydra-1-flash 仓库，代码位于 GitHub 的 perplexityai/hydra 仓库。 🔗 阅读原文 via AIHOT · https://aihot.news/items/wq2dn5mf6u18g5c40xl5dmv4k",
       "pub_date": "2026-12-16",
       "author": "noreply@aihot.news (Perplexity)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Google DeepMind 发布开源多模态嵌入模型 EmbeddingGemma for Biomedicine",
-      "link": "https://aihot.news/items/dfawksxjc0ywzao3smt4awwu5",
-      "summary": "Google DeepMind 发布开源轻量多模态嵌入模型 EmbeddingGemma for Biomedicine，面向医疗 AI 开发者，将医学影像、临床文本和单细胞数据映射到统一嵌入空间，支持私有离线搜索、分类、聚类和 RAG。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dfawksxjc0ywzao3smt4awwu5",
-      "pub_date": "2026-12-16",
-      "author": "noreply@aihot.news (Google Blog：AI)",
       "category": "AI 模型"
     }
   ]
