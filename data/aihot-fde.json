@@ -1,7 +1,7 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-22T00:33:01.460237+08:00",
-  "total": 24,
+  "updated_at": "2026-12-22T01:03:01.460241+08:00",
+  "total": 25,
   "items": [
     {
       "title": "LangChain 报告：当前模型在真实 Agent 场景中的四类失当行为",
@@ -26,6 +26,22 @@
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (OpenAI：部署安全与系统卡)",
       "category": "论文"
+    },
+    {
+      "title": "OpenRouter 推出 :tee 加密推理，支持 16 个模型防止提供商读取提示词",
+      "link": "https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz",
+      "summary": "OpenRouter 推出 :tee 加密推理功能，在模型 slug 后加 :tee 或设置 provider.tee: true，请求只会路由到在可信执行环境（TEE）内运行模型的提供商，提供商无法读取提示词和回复。 🔗 阅读原文 via AIHOT · https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (OpenRouter：Announcements)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "JFrog 发现 skills.sh 上超 4000 个恶意 agent skills 投放 Windows 信息窃取木马",
+      "link": "https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav",
+      "summary": "JFrog 研究团队披露 skills.sh 目录遭大规模投毒，共发现 5,050 个恶意 skills，其中 3,778 个发布在 33 个免费 surge.sh 站点上，累计约 1.01 亿次可疑安装，攻击者通过伪造安装量把这些 skills 推上 Hot 和 Trending 榜首。 🔗 阅读原文 via AIHOT · https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav",
+      "pub_date": "2026-12-20",
+      "author": "noreply@aihot.news (Hacker News：AI 热帖)",
+      "category": "行业动态"
     },
     {
       "title": "Anthropic 限制外部用户用 Claude 研究 AI 预训练，LeCun 等科技人士齐声反对",
@@ -185,14 +201,6 @@
       "summary": "Factory 在 Workstreams 中推出 Autoresearch，一个面向自主多智能体研究的系统，通过 orchestrator 拆分任务、并行验证假设并管理预算。 🔗 阅读原文 via AIHOT · https://aihot.news/items/n6v3xarvnu83c2ls1f7fvkutl",
       "pub_date": "2026-12-17",
       "author": "noreply@aihot.news (Factory 研究 / 产品)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Grok Build 新增 macOS 虚拟机与 Android 模拟器支持",
-      "link": "https://aihot.news/items/eavzwhtdy3a2slia82c9s73dc",
-      "summary": "Grok Build 的 Cloud Agents 新增两项升级：macOS 虚拟机（beta）支持端到端 iOS 开发，预装 Xcode 和 iOS Simulator，模拟器运行无需 Apple 账号或签名；Linux 环境支持嵌套虚拟化，可直接运行 Android 模拟器并支持 QEMU、Firecracker、Kata Containers 等工具。 🔗 阅读原文 via AIHOT · https://aihot.news/items/eavzwhtdy3a2slia82c9s73dc",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (Grok：News)",
       "category": "AI 产品"
     }
   ]
