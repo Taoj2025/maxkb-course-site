@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-22T01:03:01.459376+08:00",
+  "updated_at": "2026-12-22T01:33:02.093801+08:00",
   "total": 50,
   "items": [
     {
@@ -60,12 +60,36 @@
       "category": "AI 产品"
     },
     {
+      "title": "World Labs 发布 Martel：基于 Atlas 微调的持久化 3D 世界生成器",
+      "link": "https://aihot.news/items/gx6lspo49o9rhcqcr72nmcfh9",
+      "summary": "World Labs 发布 Martel，在 Atlas 基础模型上微调，直接在 3D 中生成世界，而非像 Atlas 那样通过视图聚合构建场景。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gx6lspo49o9rhcqcr72nmcfh9",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (World Labs 官方博客)",
+      "category": "论文"
+    },
+    {
+      "title": "OpenHands 宣布加入 micro1 成为开源智能体团队",
+      "link": "https://aihot.news/items/eybpokowtl7td795n1c5figlb",
+      "summary": "OpenHands 官方宣布加入 micro1，28 名 agentic SDLC 专家连同开源平台和企业客户一并加入，作为其 Open Source Agents 团队。 🔗 阅读原文 via AIHOT · https://aihot.news/items/eybpokowtl7td795n1c5figlb",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (OpenHands 官方博客)",
+      "category": "行业动态"
+    },
+    {
       "title": "JFrog 发现 skills.sh 上超 4000 个恶意 agent skills 投放 Windows 信息窃取木马",
       "link": "https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav",
       "summary": "JFrog 研究团队披露 skills.sh 目录遭大规模投毒，共发现 5,050 个恶意 skills，其中 3,778 个发布在 33 个免费 surge.sh 站点上，累计约 1.01 亿次可疑安装，攻击者通过伪造安装量把这些 skills 推上 Hot 和 Trending 榜首。 🔗 阅读原文 via AIHOT · https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav",
       "pub_date": "2026-12-20",
       "author": "noreply@aihot.news (Hacker News：AI 热帖)",
       "category": "行业动态"
+    },
+    {
+      "title": "Liquid AI 发布 LFM3-DFlash2 草稿模型加速端侧推理",
+      "link": "https://aihot.news/items/h5lioaj0l9owt9624glx7zw1y",
+      "summary": "Liquid AI 发布面向 LFM3-1.7B 和 LFM3-VL-2B 的 DFlash2 草稿模型，已上架 Hugging Face，并按芯片内存与算力比例调整草稿树大小。 🔗 阅读原文 via AIHOT · https://aihot.news/items/h5lioaj0l9owt9624glx7zw1y",
+      "pub_date": "2026-12-20",
+      "author": "noreply@aihot.news (Liquid AI 模型与工程博客)",
+      "category": "AI 模型"
     },
     {
       "title": "OpenAI 称内部 AI 模型提出 Birch and Swinnerton-Dyer 猜想证明",
@@ -378,30 +402,6 @@
       "pub_date": "2026-12-17",
       "author": "noreply@aihot.news (TechCrunch：AI)",
       "category": "行业动态"
-    },
-    {
-      "title": "Anthropic 总结六家团队评测新模型的四个最佳实践",
-      "link": "https://aihot.news/items/pvf38dd8yh9rcon0193snydvz",
-      "summary": "Anthropic 从交易公司、对冲基金、咨询公司和软件公司六家团队的实践中总结评测新模型的四个最佳实践：用真实工作构建评测、每个新模型都重测所有 effort 档位、评分不止通过率、持续检查评测本身。 🔗 阅读原文 via AIHOT · https://aihot.news/items/pvf38dd8yh9rcon0193snydvz",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (Claude：Blog)",
-      "category": "教程"
-    },
-    {
-      "title": "Claude Sheets 正式全量开放，新增连接刷新与动态场景功能",
-      "link": "https://aihot.news/items/pmlhuzml8a18udw528bxkzvg2",
-      "summary": "Anthropic 宣布 Claude Sheets 正式开放（GA），面向包括 Free 在内的所有计划推出。用户在聊天中让 Claude 生成追踪表、预算或模型，即可得到含标签页和公式的表格，团队可与 Claude 共同继续编辑。 🔗 阅读原文 via AIHOT · https://aihot.news/items/pmlhuzml8a18udw528bxkzvg2",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (Claude 应用发布说明)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "Factory 在 Workstreams 中推出自主多智能体研究功能 Autoresearch",
-      "link": "https://aihot.news/items/n6v3xarvnu83c2ls1f7fvkutl",
-      "summary": "Factory 在 Workstreams 中推出 Autoresearch，一个面向自主多智能体研究的系统，通过 orchestrator 拆分任务、并行验证假设并管理预算。 🔗 阅读原文 via AIHOT · https://aihot.news/items/n6v3xarvnu83c2ls1f7fvkutl",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (Factory 研究 / 产品)",
-      "category": "AI 产品"
     }
   ]
 }
