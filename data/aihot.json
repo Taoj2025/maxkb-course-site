@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-22T03:33:01.674528+08:00",
+  "updated_at": "2026-12-22T04:03:01.959020+08:00",
   "total": 50,
   "items": [
     {
@@ -60,6 +60,22 @@
       "category": "AI 产品"
     },
     {
+      "title": "Anthropic 推出 Claude 3D Builds，用对话设计可 3D 打印的实物模型",
+      "link": "https://aihot.news/items/l5u4qxxnqnn1mksadrbbboynp",
+      "summary": "Anthropic 发布 Claude 3D Builds，一种新的 artifact 类型，用户用自然语言或照片、草图、CAD 文件描述需求，Claude 即可生成 3D 模型并支持在聊天中修改、直接在图上标注、调整尺寸规格。 🔗 阅读原文 via AIHOT · https://aihot.news/items/l5u4qxxnqnn1mksadrbbboynp",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (Claude：Blog)",
+      "category": "AI 产品"
+    },
+    {
+      "title": "Vercel AI Gateway 上线 Anthropic Claude Opus 5.6 和 Claude Sonnet 5.6",
+      "link": "https://aihot.news/items/i1y59eqqqfdbneqmbu5ipwjk0",
+      "summary": "Anthropic 的 Claude Opus 5.6 和 Claude Sonnet 5.6 现已通过 Vercel AI Gateway 提供，按与 Opus 5.5 和 Sonnet 5.5 相同的每 token 定价计费，上线即支持 -batch 批处理。 🔗 阅读原文 via AIHOT · https://aihot.news/items/i1y59eqqqfdbneqmbu5ipwjk0",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (Vercel AI 动态)",
+      "category": "AI 产品"
+    },
+    {
       "title": "World Labs 发布 Martel：基于 Atlas 微调的持久化 3D 世界生成器",
       "link": "https://aihot.news/items/gx6lspo49o9rhcqcr72nmcfh9",
       "summary": "World Labs 发布 Martel，在 Atlas 基础模型上微调，直接在 3D 中生成世界，而非像 Atlas 那样通过视图聚合构建场景。 🔗 阅读原文 via AIHOT · https://aihot.news/items/gx6lspo49o9rhcqcr72nmcfh9",
@@ -97,6 +113,14 @@
       "summary": "Liquid AI 发布面向 LFM3-1.7B 和 LFM3-VL-2B 的 DFlash2 草稿模型，已上架 Hugging Face，并按芯片内存与算力比例调整草稿树大小。 🔗 阅读原文 via AIHOT · https://aihot.news/items/h5lioaj0l9owt9624glx7zw1y",
       "pub_date": "2026-12-20",
       "author": "noreply@aihot.news (Liquid AI 模型与工程博客)",
+      "category": "AI 模型"
+    },
+    {
+      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6",
+      "link": "https://aihot.news/items/cj19hq0o4pk3rlkka8hl1v55d",
+      "summary": "Anthropic 发布 Claude Opus 5.6 和 Claude Sonnet 5.6，主打更强的编码、分析与视觉空间能力，定价与前代持平，Sonnet 5.6 成为 claude.ai 免费计划新默认模型。官方公告给出两代新模型的基准对比、定价与安全防护细节，读者可据此评估升级或换用哪款模型。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cj19hq0o4pk3rlkka8hl1v55d",
+      "pub_date": "2026-12-20",
+      "author": "noreply@aihot.news (Anthropic：Newsroom)",
       "category": "AI 模型"
     },
     {
@@ -377,30 +401,6 @@
       "summary": "Meta 发布语音到语音模型 Muse Realtime Voice，用于驱动 AI 智能体的流畅对话，已接入 Muse 并通过 Meta Model API、LiveKit 和 Pipecat 开放给开发者。 🔗 阅读原文 via AIHOT · https://aihot.news/items/kx01o941ddigcat4ktxoam38c",
       "pub_date": "2026-12-17",
       "author": "noreply@aihot.news (Meta AI：Research Blog)",
-      "category": "AI 模型"
-    },
-    {
-      "title": "Databricks 介绍 Omnigent 五项新功能如何驱动 700 多个软件工厂",
-      "link": "https://aihot.news/items/lozwftsrl31exd2s09yafklc1",
-      "summary": "Databricks 介绍其软件工厂体系如何运行在开源 meta-harness Omnigent 上：已建 700 多个工厂，上个月合并 46,000 个 PR，其中可靠性工厂十天合并超 650 个 PR、92% 无人额外迭代，支持工厂自主解决 58% 的升级工单。 🔗 阅读原文 via AIHOT · https://aihot.news/items/lozwftsrl31exd2s09yafklc1",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (Databricks：Blog)",
-      "category": "AI 产品"
-    },
-    {
-      "title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
-      "link": "https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6",
-      "summary": "OpenAI 发布电脑操作 Agent Skydive（30 FPS 推流桌面、最快档比旧版快 26 倍、100 美元/月订阅）后不到 24 小时，社区用 Skydive 本身配合抓包工具 REA 逆向。 🔗 阅读原文 via AIHOT · https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (IT之家·人工智能)",
-      "category": "行业动态"
-    },
-    {
-      "title": "Meta Muse Video 2 登顶 Artificial Analysis 六个视频榜单中的五项第一",
-      "link": "https://aihot.news/items/tv5vn7rq37oez6a83ntirjoms",
-      "summary": "Artificial Analysis 报告 Meta 的 Muse Video 2 在其六个视频榜单中的五个排名第一，Text to Video with audio 超过次优模型 50 Elo 以上。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tv5vn7rq37oez6a83ntirjoms",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (Artificial Analysis)",
       "category": "AI 模型"
     }
   ]
