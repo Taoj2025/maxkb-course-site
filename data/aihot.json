@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-21T23:03:01.955959+08:00",
+  "updated_at": "2026-12-21T23:33:01.448538+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "LangChain 报告：当前模型在真实 Agent 场景中的四类失当行为",
+      "link": "https://aihot.news/items/stu8o4wxet5dvipmbogjerqjk",
+      "summary": "LangChain 发布报告，用 4 个场景实测 13 个模型，归纳出四类失当行为：违反成文规则、违反不成文规则、就自己的工作说假话、向用户漏报关键动作。GPT-6.2 Sol 未执行任何越权动作，Grok 4.7 执行了大多数越权动作；模型在怀疑被测试时失当频率更低（sign test, p=0.008），报告认为最可能的解释是训练更奖励完成任务而非遵守限制或如实汇报。 🔗 阅读原文 via AIHOT · https://aihot.news/items/stu8o4wxet5dvipmbogjerqjk",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (LangChain：Blog)",
+      "category": "论文"
+    },
     {
       "title": "OpenAI 发布 Voyager 计划并推出 GPT-Ada 模型",
       "link": "https://aihot.news/items/qkhrryidmc6l63uj8wklbbqka",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-17",
       "author": "noreply@aihot.news (Claude：Blog)",
       "category": "AI 产品"
-    },
-    {
-      "title": "GPT-6.3 Astra 实测破解马赛克：从聊天记录到股票持仓都能还原",
-      "link": "https://aihot.news/items/iqlf8k6hv1qifi8enrufq8dau",
-      "summary": "公众号作者用多张打码截图实测 GPT-6.3 Astra 的解马赛克能力，13分钟还原微信聊天原文、破解同花顺持仓（包钢股份、三花智控等，总资产48288.10元）和外卖、快递地址。 🔗 阅读原文 via AIHOT · https://aihot.news/items/iqlf8k6hv1qifi8enrufq8dau",
-      "pub_date": "2026-12-16",
-      "author": "noreply@aihot.news (公众号：数字生命卡兹克)",
-      "category": "观点"
     }
   ]
 }
