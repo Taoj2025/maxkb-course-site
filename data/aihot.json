@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-22T01:33:02.093801+08:00",
+  "updated_at": "2026-12-22T02:03:02.026467+08:00",
   "total": 50,
   "items": [
     {
@@ -74,6 +74,14 @@
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (OpenHands 官方博客)",
       "category": "行业动态"
+    },
+    {
+      "title": "Anthropic 发布两份技术报告，公开 Claude 对齐训练与评估方法",
+      "link": "https://aihot.news/items/zv3ee7ttwueua6juq57v040m2",
+      "summary": "Anthropic 发布两份对齐技术报告，概述截至 2026 年 12 月 Claude 的对齐训练方法，涵盖预训练、监督微调和强化学习三个阶段的干预，并介绍评估模型说谎、作弊或危险行为等对齐表现的评估手段。报告还披露曾使用 inoculation prompting 防止训练中学会作弊的模型扩大不当行为，因当前训练流程中收益甚微而缩减了该做法，并承认评估对隐蔽或罕见失当行为的捕捉能力较弱。 🔗 阅读原文 via AIHOT · https://aihot.news/items/zv3ee7ttwueua6juq57v040m2",
+      "pub_date": "2026-12-20",
+      "author": "noreply@aihot.news (Anthropic：Research)",
+      "category": "论文"
     },
     {
       "title": "JFrog 发现 skills.sh 上超 4000 个恶意 agent skills 投放 Windows 信息窃取木马",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-17",
       "author": "noreply@aihot.news (Artificial Analysis)",
       "category": "AI 模型"
-    },
-    {
-      "title": "前 OpenAI 与 Anthropic 研究员宣誓指称两家公司为竞争放宽安全标准",
-      "link": "https://aihot.news/items/q6iqw9d95sqj5aocvmzip0qcp",
-      "summary": "四位州总检察长诉讼新公开的前研究员宣誓证词称，Anthropic 在 Claude Opus 4 发布前八天放宽安全要求，把国家级攻击者移出模型权重防护威胁清单；OpenAI 则由发布团队自批安全案例，并要求安全研究员为 GPT-5.6 Sol 的失准证据和 GPT-6 Astra 的低链式推理可监控性作正面表述。 🔗 阅读原文 via AIHOT · https://aihot.news/items/q6iqw9d95sqj5aocvmzip0qcp",
-      "pub_date": "2026-12-17",
-      "author": "noreply@aihot.news (TechCrunch：AI)",
-      "category": "行业动态"
     }
   ]
 }
