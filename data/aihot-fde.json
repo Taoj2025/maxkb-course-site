@@ -1,6 +1,6 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-22T09:33:01.682229+08:00",
+  "updated_at": "2026-12-22T10:03:01.924437+08:00",
   "total": 29,
   "items": [
     {
@@ -34,6 +34,14 @@
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (LangChain：Blog)",
       "category": "论文"
+    },
+    {
+      "title": "Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险",
+      "link": "https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675",
+      "summary": "Pluto Security 发文指出，基于 VS Code 的多款 AI IDE 未及时合入微软 2026 年 11 月 10 日修复的 Restricted Mode 漏洞 CVE-2026-70094，打开不受信任文件夹即可在信任提示出现前运行攻击者代码。 🔗 阅读原文 via AIHOT · https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (Hacker News：AI 热帖)",
+      "category": "行业动态"
     },
     {
       "title": "OpenAI 发布 Voyager 计划并推出 GPT-Ada 模型",
@@ -226,14 +234,6 @@
       "pub_date": "2026-12-18",
       "author": "noreply@aihot.news (Meta AI：Research Blog)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Thinking Machines Lab 发布 TinkerBench：衡量 Agent 在微调任务上的表现",
-      "link": "https://aihot.news/items/bbc3y0wlsccr6bdy62hxfvga9",
-      "summary": "Thinking Machines Lab 发布 TinkerBench 基准，用 20 个任务衡量 Agent 在 Tinker 上端到端微调模型的能力，与 Proximal 合作开发。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bbc3y0wlsccr6bdy62hxfvga9",
-      "pub_date": "2026-12-18",
-      "author": "noreply@aihot.news (Thinking Machines Lab：News)",
-      "category": "论文"
     }
   ]
 }

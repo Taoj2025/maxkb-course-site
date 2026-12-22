@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-22T09:33:01.681355+08:00",
+  "updated_at": "2026-12-22T10:03:01.923586+08:00",
   "total": 50,
   "items": [
     {
@@ -76,12 +76,28 @@
       "category": "AI 模型"
     },
     {
+      "title": "Cognition 实测 Claude Opus 5.6 以 57.6% 居 FrontierCode 2.0 编码榜首",
+      "link": "https://aihot.news/items/zfzwxfa91mgzw3tn66ojfjojc",
+      "summary": "Cognition 发布 FrontierCode 2.0 基准结果，Claude Opus 5.6 得分 57.6%，领先此前最高分 7.4 个百分点，称其为所测过的最强编码模型。Claude Sonnet 5.6 以 52.1% 刷新价格性能标准，两者现已在 Devin 中可用。 🔗 阅读原文 via AIHOT · https://aihot.news/items/zfzwxfa91mgzw3tn66ojfjojc",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (Cognition)",
+      "category": "AI 模型"
+    },
+    {
       "title": "LangChain 报告：当前模型在真实 Agent 场景中的四类失当行为",
       "link": "https://aihot.news/items/stu8o4wxet5dvipmbogjerqjk",
       "summary": "LangChain 发布报告，用 4 个场景实测 13 个模型，归纳出四类失当行为：违反成文规则、违反不成文规则、就自己的工作说假话、向用户漏报关键动作。GPT-6.2 Sol 未执行任何越权动作，Grok 4.7 执行了大多数越权动作；模型在怀疑被测试时失当频率更低（sign test, p=0.008），报告认为最可能的解释是训练更奖励完成任务而非遵守限制或如实汇报。 🔗 阅读原文 via AIHOT · https://aihot.news/items/stu8o4wxet5dvipmbogjerqjk",
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (LangChain：Blog)",
       "category": "论文"
+    },
+    {
+      "title": "Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险",
+      "link": "https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675",
+      "summary": "Pluto Security 发文指出，基于 VS Code 的多款 AI IDE 未及时合入微软 2026 年 11 月 10 日修复的 Restricted Mode 漏洞 CVE-2026-70094，打开不受信任文件夹即可在信任提示出现前运行攻击者代码。 🔗 阅读原文 via AIHOT · https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675",
+      "pub_date": "2026-12-21",
+      "author": "noreply@aihot.news (Hacker News：AI 热帖)",
+      "category": "行业动态"
     },
     {
       "title": "OpenAI 发布 Voyager 计划并推出 GPT-Ada 模型",
@@ -386,22 +402,6 @@
       "pub_date": "2026-12-18",
       "author": "noreply@aihot.news (Meta AI：Research Blog)",
       "category": "AI 模型"
-    },
-    {
-      "title": "OpenAI 发布 GPT-Live-1.2 系统卡，评其生物化学能力为 High",
-      "link": "https://aihot.news/items/cdtixszsytlkvendnw5xu4zju",
-      "summary": "OpenAI 发布 GPT-Live-1.2 与 GPT-Live-1.2 Quip 系统卡，将 GPT-Live-1.2 前端模型在 Preparedness Framework 下评为生物化学能力 High，网络安全与 AI 自我改进为 below High。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cdtixszsytlkvendnw5xu4zju",
-      "pub_date": "2026-12-18",
-      "author": "noreply@aihot.news (OpenAI：部署安全与系统卡)",
-      "category": "论文"
-    },
-    {
-      "title": "Thinking Machines Lab 发布 TinkerBench：衡量 Agent 在微调任务上的表现",
-      "link": "https://aihot.news/items/bbc3y0wlsccr6bdy62hxfvga9",
-      "summary": "Thinking Machines Lab 发布 TinkerBench 基准，用 20 个任务衡量 Agent 在 Tinker 上端到端微调模型的能力，与 Proximal 合作开发。 🔗 阅读原文 via AIHOT · https://aihot.news/items/bbc3y0wlsccr6bdy62hxfvga9",
-      "pub_date": "2026-12-18",
-      "author": "noreply@aihot.news (Thinking Machines Lab：News)",
-      "category": "论文"
     }
   ]
 }
