@@ -1,6 +1,6 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-23T03:33:01.847062+08:00",
+  "updated_at": "2026-12-23T04:03:01.966151+08:00",
   "total": 27,
   "items": [
     {
@@ -10,6 +10,14 @@
       "pub_date": "2026-12-22",
       "author": "noreply@aihot.news (Google Blog：AI)",
       "category": "观点"
+    },
+    {
+      "title": "OpenAI 发布 GPT-6.2 Cyber，可几乎无需人工介入破解路由器固件",
+      "link": "https://aihot.news/items/slk6uh78mx8imgimnx0qed815",
+      "summary": "OpenAI 在 Daybreak 安全计划中推出专注漏洞挖掘与修复的 GPT-6.2 Cyber，在 ExploitBench Plus 上以 82.7% 的成功率在 Chrome 渲染引擎中执行任意代码，高于 Gemini Titanium 的 63.5% 和 Claude Mythos 5.2 的 36.5%，且输出 token 明显更少。 🔗 阅读原文 via AIHOT · https://aihot.news/items/slk6uh78mx8imgimnx0qed815",
+      "pub_date": "2026-12-22",
+      "author": "noreply@aihot.news (The Decoder：AI News)",
+      "category": "AI 模型"
     },
     {
       "title": "Google DeepMind 介绍 AI Agent 安全监督智能体并开始在 Google Antigravity 和 Gemini app 推出",
@@ -210,14 +218,6 @@
       "pub_date": "2026-12-20",
       "author": "noreply@aihot.news (OpenAI：失准报告与通报)",
       "category": "行业动态"
-    },
-    {
-      "title": "Berkeley RDI 实测 AI 智能体可从 PHP2Shell 补丁自动生成可用漏洞利用",
-      "link": "https://aihot.news/items/e0bw9snz0fekljesw6zgboddz",
-      "summary": "Berkeley RDI 以 PHP2Shell（2026 年 10 月披露的两个 PHP 关键漏洞之一 CVE-2026-109619）为案例，测试 AI 智能体能否仅凭剥除符号的漏洞版与已修补版二进制自动生成可用远程漏洞利用。 🔗 阅读原文 via AIHOT · https://aihot.news/items/e0bw9snz0fekljesw6zgboddz",
-      "pub_date": "2026-12-20",
-      "author": "noreply@aihot.news (Berkeley RDI：Blog)",
-      "category": "论文"
     }
   ]
 }
