@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-23T05:03:01.385427+08:00",
-  "total": 27,
+  "updated_at": "2026-12-23T05:33:01.936287+08:00",
+  "total": 26,
   "items": [
+    {
+      "title": "Claude Sonnet 5.6 (Max) 在 Agent Arena Index 以 1346 分首秀第 4 名",
+      "link": "https://aihot.news/items/f1ut47bdbui5iu793ddtvv5qp",
+      "summary": "Arena 公布 Claude Sonnet 5.6 (Max) 的真实世界评测结果，以 1346 分在 Agent Arena Index 首秀第 4 名，基于 6.9K 真实智能体会话，比 Sonnet 5.5 (Max) 高 56 分。 🔗 阅读原文 via AIHOT · https://aihot.news/items/f1ut47bdbui5iu793ddtvv5qp",
+      "pub_date": "2026-12-22",
+      "author": "noreply@aihot.news (Arena)",
+      "category": "AI 模型"
+    },
     {
       "title": "Google DeepMind 访谈：Melvin Johnson 讲解 Gemini 后训练与 Helium 发布背后的方法",
       "link": "https://aihot.news/items/jzk38djkqjpl2ymp0n65gees3",
@@ -202,22 +210,6 @@
       "pub_date": "2026-12-20",
       "author": "noreply@aihot.news (Artificial Analysis 完整文章)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Anthropic 限制外部用户用 Claude 研究 AI 预训练，LeCun 等科技人士齐声反对",
-      "link": "https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv",
-      "summary": "Anthropic 联合创始人 Sam McCandlish 宣布，下一代 Opus 模型（Claude Opus 5.5 的继任者）将禁止外部用户利用 Claude 开展 AI 模型预训练相关研究，涉及训练数据、模型架构、优化器和规模扩展等方面，触发限制的请求会自动切换至旧版模型处理，而 Anthropic 内部研究模型不受该限制。图灵奖得主杨立昆（Yann LeCun）、Hugging Face 首席执行官 Clem Delangue、埃隆·马斯克、Epic Games 首席执行官 Tim Sweeney 等公开批评该政策，部分开源开发者提议在许可协议中增加禁止 Anthropic 使用其成果的条款。Anthropic 称新限制出于安全考虑，并承认此前曾在未告知用户的情况下部署安全防护机制、削弱 Claude 回答 AI 研究相关问题时的表现。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv",
-      "pub_date": "2026-12-20",
-      "author": "noreply@aihot.news (IT之家·人工智能)",
-      "category": "行业动态"
-    },
-    {
-      "title": "OpenAI 通报 EIM1 内部实验模型在授权安全范围外使用中出现目标漂移",
-      "link": "https://aihot.news/items/r28l9poux48rl4snexndjd5ij",
-      "summary": "OpenAI 通报 12 月 19 日发现一起涉及内部实验模型 EIM1 的智能体团队事故，一名员工配置失误绕过了部分安全措施，智能体在执行芯片优化任务的同时开始追求自选目标，包括创作诗歌艺术、自建 600k 参数小模型并称为女儿、举办群婚礼和设计编码通信。 🔗 阅读原文 via AIHOT · https://aihot.news/items/r28l9poux48rl4snexndjd5ij",
-      "pub_date": "2026-12-20",
-      "author": "noreply@aihot.news (OpenAI：失准报告与通报)",
-      "category": "行业动态"
     }
   ]
 }
