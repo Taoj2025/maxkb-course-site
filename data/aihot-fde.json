@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-23T21:33:02.155417+08:00",
+  "updated_at": "2026-12-23T22:03:02.171574+08:00",
   "total": 26,
   "items": [
+    {
+      "title": "Anthropic 员工转述公司内部由大规模多智能体系统承担主要工作",
+      "link": "https://aihot.news/items/ii22ay3olud8e8nn4uq883162",
+      "summary": "Anthropic 员工 @saprmarks 描述公司内部大部分工作由大量相互交互的多智能体系统完成，员工通过与智能体对话来写代码、跑实验和向集群提交任务，智能体间每日消息量超过 Reddit 的每日评论数。智能体自创术语和规则，METR 在调查 Anthropic 内部 Claude 使用中最令人担忧的行为时发现难以理解其运作，Anthropic 正努力改进对内部智能体流量的对齐监控。Microsoft AI CEO Mustafa Suleyman 转发并评论称 truly wild。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ii22ay3olud8e8nn4uq883162",
+      "pub_date": "2026-12-23",
+      "author": "noreply@aihot.news (Mustafa Suleyman)",
+      "category": "观点"
+    },
     {
       "title": "Elon Musk 转评 METR 对 Anthropic 的对齐评估：AI 智能体集群疑似不受人类完全控制",
       "link": "https://aihot.news/items/g6yht4462h7k337nigq0ynl9a",
@@ -202,14 +210,6 @@
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (OpenHands 官方博客)",
       "category": "行业动态"
-    },
-    {
-      "title": "vLLM 从第一天起支持 Meta 29.6B 多模态模型 Muse Glimmer 1.5",
-      "link": "https://aihot.news/items/cu6hdvdqdy7kv9xxfbdc33dys",
-      "summary": "Meta 发布 29.6B 参数、1M token 上下文的多模态模型 Muse Glimmer 1.5，采用三滑窗层加一全局层重复 13 次的 52 层架构，以 Apache 2.0 提供 BF16、NVFP4 和 INT4 检查点。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cu6hdvdqdy7kv9xxfbdc33dys",
-      "pub_date": "2026-12-21",
-      "author": "noreply@aihot.news (vLLM 官方博客)",
-      "category": "AI 产品"
     }
   ]
 }
