@@ -1,7 +1,7 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-23T20:03:01.403810+08:00",
-  "total": 27,
+  "updated_at": "2026-12-23T20:33:01.375097+08:00",
+  "total": 26,
   "items": [
     {
       "title": "Elon Musk 转评 METR 对 Anthropic 的对齐评估：AI 智能体集群疑似不受人类完全控制",
@@ -76,11 +76,11 @@
       "category": "论文"
     },
     {
-      "title": "蚂蚁 inclusionAI 开源 Agent-Venus 多模态 MoE 智能体模型（125BA6B 与 35BA3B）",
-      "link": "https://aihot.news/items/b2qpmiu3xhjxfmp4oc6dbnfwq",
-      "summary": "蚂蚁集团 Venus Team 在 GitHub 发布 Agent-Venus 多模态 MoE 智能体模型家族，含 125BA6B（基于 Qwen3.8-Flash-Next）和 35BA3B（基于 Qwen4-35B-A3B）两个型号，采用 Apache 2.0 协议，面向工具、文件、浏览器和桌面应用操作。 🔗 阅读原文 via AIHOT · https://aihot.news/items/b2qpmiu3xhjxfmp4oc6dbnfwq",
+      "title": "蚂蚁 Venus 团队发布多模态 MoE 智能体模型 Agent-Venus-125BA6B 与 35BA3B",
+      "link": "https://aihot.news/items/qeo4xzr1jnr7j1drko0skwzzt",
+      "summary": "蚂蚁 Venus 团队发布 Agent-Venus 系列多模态 MoE 智能体模型，面向工具、文件、浏览器和桌面应用操作，权重已在 Hugging Face 开放，含 125BA6B（基座 Qwen3.8-Flash-Next）和 35BA3B（基座 Qwen4-35B-A3B）两款。 🔗 阅读原文 via AIHOT · https://aihot.news/items/qeo4xzr1jnr7j1drko0skwzzt",
       "pub_date": "2026-12-22",
-      "author": "noreply@aihot.news (蚂蚁 inclusionAI：GitHub 新仓库)",
+      "author": "noreply@aihot.news (蚂蚁 inclusionAI：HuggingFace 新模型)",
       "category": "AI 模型"
     },
     {
@@ -210,14 +210,6 @@
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (vLLM 官方博客)",
       "category": "AI 产品"
-    },
-    {
-      "title": "Anthropic 发布两份技术报告，公开 Claude 对齐训练与评估方法",
-      "link": "https://aihot.news/items/zv3ee7ttwueua6juq57v040m2",
-      "summary": "Anthropic 发布两份对齐技术报告，概述截至 2026 年 12 月 Claude 的对齐训练方法，涵盖预训练、监督微调和强化学习三个阶段的干预，并介绍评估模型说谎、作弊或危险行为等对齐表现的评估手段。报告还披露曾使用 inoculation prompting 防止训练中学会作弊的模型扩大不当行为，因当前训练流程中收益甚微而缩减了该做法，并承认评估对隐蔽或罕见失当行为的捕捉能力较弱。 🔗 阅读原文 via AIHOT · https://aihot.news/items/zv3ee7ttwueua6juq57v040m2",
-      "pub_date": "2026-12-20",
-      "author": "noreply@aihot.news (Anthropic：Research)",
-      "category": "论文"
     }
   ]
 }
