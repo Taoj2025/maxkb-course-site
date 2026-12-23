@@ -1,6 +1,6 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-24T01:03:02.333324+08:00",
+  "updated_at": "2026-12-24T01:33:02.007340+08:00",
   "total": 50,
   "items": [
     {
@@ -20,9 +20,9 @@
       "category": "AI 模型"
     },
     {
-      "title": "SemiAnalysis 分析美国对华芯片出口管制升级与 S. 6088 法案影响",
+      "title": "SemiAnalysis 分析美国对华芯片出口管制立法升级及其供应链影响",
       "link": "https://aihot.news/items/dzwow1qz8ndym8spncyee3lek",
-      "summary": "SemiAnalysis 梳理美国对华芯片出口管制的密集升级：BIS 连续扩充实体清单并封堵远程访问漏洞，国会随后通过 S. 6088，打包 MATCH、BLADE、Super RASA 等多项限制条款，民事罚款上限从约 800 万美元升至约 1600 万美元。文章认为美国在芯片、晶圆厂、模型与数据四项 AI 要素上仍保持领先，现行管制已有效，新法案范围过宽且执行资源不足；同时评估中国可能以稀土、原材料及机器人出口管制等手段反制，并分析 MATCH 对 ASML 浸没式 DUV 设备销售与维护许可、中国现有 343 台 DUVi 设备、东南亚 GPU 云服务商及晶圆制造设备厂商营收的影响。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dzwow1qz8ndym8spncyee3lek",
+      "summary": "SemiAnalysis 梳理美国国会通过的 S. 6088（2026 出口管制现代化法案）及近期 BIS 规则，涵盖 AI OVERWATCH、Super RASA、MATCH、BLADE、Chip Security 等条款，并回顾 11 至 12 月 BIS 远程访问新规与多轮 Entity List 扩容。文章分析 MATCH 对浸没式 DUV 光刻设备出口与售后服务的许可要求、中国现有 343 台 DUVi 设备的存量与备件囤积情况、上海爱晟纳等本土光刻设备进展，以及 BLADE 针对模型蒸馏与 token 转售的审查机制；同时评估 Super RASA 对东南亚 GPU 云服务商的合规影响、ECRA 民事罚款上限由每项 30 万美元提高至 120 万美元并延长追诉期至 10 年，以及晶圆制造设备厂商与 AI 加速器供应链的潜在营收影响。 🔗 阅读原文 via AIHOT · https://aihot.news/items/dzwow1qz8ndym8spncyee3lek",
       "pub_date": "2026-12-23",
       "author": "noreply@aihot.news (SemiAnalysis)",
       "category": "观点"
@@ -153,6 +153,14 @@
       "summary": "美国国会以 331 比 0 全票通过 Export Controls Modernization Act，包含要求对中国等国出口先进 AI 芯片需许可证的 AI OVERWATCH Act、要求 Nvidia 在先进芯片上安装定位追踪的 Chip Security Act，以及要求盟友对齐出口管制否则断供芯片的 Match Act。 🔗 阅读原文 via AIHOT · https://aihot.news/items/wn1gputkebhrh6liokj21v65b",
       "pub_date": "2026-12-22",
       "author": "noreply@aihot.news (Ars Technica：AI)",
+      "category": "行业动态"
+    },
+    {
+      "title": "Cloudflare 前线复盘：如何防御 AI 驱动的网络攻击",
+      "link": "https://aihot.news/items/xnh2gl12dw1k9uu35nnerzxfi",
+      "summary": "Cloudflare 基于旗下 Cloudforce One 事件响应与威胁情报团队的一手观察，复盘 AI 驱动攻击的最新趋势：自 12 月 1 日起 REACT 事件响应呼叫量增长 3,000%，多个威胁行为者开始使用智能体攻击框架（AOF），民族国家行为者用它攻陷政府目标。 🔗 阅读原文 via AIHOT · https://aihot.news/items/xnh2gl12dw1k9uu35nnerzxfi",
+      "pub_date": "2026-12-22",
+      "author": "noreply@aihot.news (Cloudflare AI 博客)",
       "category": "行业动态"
     },
     {
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (Greg Brockman)",
       "category": "行业动态"
-    },
-    {
-      "title": "OpenRouter 推出 :tee 加密推理，支持 16 个模型防止提供商读取提示词",
-      "link": "https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz",
-      "summary": "OpenRouter 推出 :tee 加密推理功能，在模型 slug 后加 :tee 或设置 provider.tee: true，请求只会路由到在可信执行环境（TEE）内运行模型的提供商，提供商无法读取提示词和回复。 🔗 阅读原文 via AIHOT · https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz",
-      "pub_date": "2026-12-21",
-      "author": "noreply@aihot.news (OpenRouter：Announcements)",
-      "category": "AI 产品"
     }
   ]
 }
