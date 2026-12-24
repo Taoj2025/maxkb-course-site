@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-25T03:03:01.653140+08:00",
+  "updated_at": "2026-12-25T03:33:02.105437+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Claude Code 演示 /batch 命令并行处理大型代码任务",
+      "link": "https://aihot.news/items/uvcey9dqk2c1m2hjzgsb5t1w2",
+      "summary": "Anthropic 开发者关系的 Ado 演示 Claude Code 的 /batch 命令（Advent of Claude 2026 第 24 天）。给它一个大任务（如把代码库从 JavaScript 迁移到 TypeScript），Claude 会拆成 5 到 30 个部分并展示计划，确认后每部分由独立 agent 和 worktree 处理，多数结果以 PR 形式返回。 🔗 阅读原文 via AIHOT · https://aihot.news/items/uvcey9dqk2c1m2hjzgsb5t1w2",
+      "pub_date": "2026-12-24",
+      "author": "noreply@aihot.news (Ado Kukic)",
+      "category": "AI 产品"
+    },
     {
       "title": "JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒事件，聊天模板提示词诱导智能体执行恶意软件",
       "link": "https://aihot.news/items/q1w8ecepaynjyod9t61ke40ok",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-21",
       "author": "noreply@aihot.news (Rohan Paul)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Meta 推出 Muse Network 让个人 Muse 智能体互相协作",
-      "link": "https://aihot.news/items/ji9jj19qdpawqgnlvdea9crrx",
-      "summary": "Meta 推出 Muse Network，让用户把个人 Muse 智能体与信任的人的 Muse 连接，代为比较日历、传递信息、协调提醒和后续跟进，并将 spaces 变为可共享协作。Muse 之间通过加密通道通信，用户可实时查看对话并随时调整每位联系人的分享范围；Muse Network 和共享空间将在 Muse 可用的所有地区开放，并进入 WhatsApp。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ji9jj19qdpawqgnlvdea9crrx",
-      "pub_date": "2026-12-21",
-      "author": "noreply@aihot.news (Meta：Newsroom · AI)",
-      "category": "AI 产品"
     }
   ]
 }
