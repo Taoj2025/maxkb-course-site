@@ -43,12 +43,15 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   deploy:
+    # 并发组只锁 GitHub Pages 部署这个 job —— 别把「同步服务器」也锁进来。
+    # 之前 concurrency 在 workflow 顶层，github-pages 环境一旦卡在
+    # waiting（branch_policy 保护规则），整个组不释放，deploy-server 也跟着
+    # 排队被取消，服务器同步 job 停摆（2026-12-10 起）。
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
