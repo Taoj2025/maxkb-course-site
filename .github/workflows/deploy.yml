@@ -17,6 +17,9 @@ on:
       - 'faq.html'
       - 'fde-jobs.html'
       - 'fde-skills.html'
+      - 'fde-knowledge.html'
+      - 'dl-course.html'
+      - 'object-detection.html'
       - 'cases.html'
       - 'enterprise.html'
       - 'about.html'
@@ -62,8 +65,9 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html membership.html user.html admin.html \
-                 article.html latest.html faq.html fde-jobs.html fde-skills.html \
+                 article.html latest.html faq.html fde-jobs.html fde-skills.html fde-knowledge.html \
                  cases.html enterprise.html about.html trial.html syllabus.html \
+                 dl-course.html object-detection.html \
                  assets articles articles.json data downloads \
                  CNAME .nojekyll sitemap.xml robots.txt promotion.md \
                  _site/
