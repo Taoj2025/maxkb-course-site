@@ -31,6 +31,7 @@ NAV_GROUPS = [
     ("专题模块", [
         ("dl-course.html", "深度学习专题", "9 章讲解 + 7 大实验"),
         ("object-detection.html", "目标检测专题", "30 篇论文精读 + 9 张架构图"),
+        ("fde-knowledge.html", "FDE 知识库", "6 大知识域 + 精选文章"),
         ("fde-skills.html", "FDE 技能图谱", "能力矩阵与自评"),
         ("fde-jobs.html", "招聘需求", "岗位画像与技能要求"),
     ]),
@@ -65,6 +66,7 @@ PAGE_TITLE = {
     "latest.html": "最新动态",
     "fde-jobs.html": "招聘需求",
     "fde-skills.html": "FDE 技能图谱",
+    "fde-knowledge.html": "FDE 知识库",
     "user.html": "个人中心",
     "article.html": "文章详情",
 }

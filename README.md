@@ -50,6 +50,7 @@
 | 预约演示 | `/trial.html` | 企业内训 / 1v1 咨询 |
 | 常见问题 | `/faq.html` | 购买与退订须知 |
 | FDE 技能图谱 | `/fde-skills.html` | 能力矩阵与自评 |
+| FDE 知识库 | `/fde-knowledge.html` | 6 大知识域 + 精选文章 |
 | 招聘需求 | `/fde-jobs.html` | 岗位画像与技能要求 |
 | 资源下载 | `/downloads/` | 教学资源 · 工具 · 案例 |
 
