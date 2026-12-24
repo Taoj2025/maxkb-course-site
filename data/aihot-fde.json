@@ -1,6 +1,6 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-24T14:33:01.888750+08:00",
+  "updated_at": "2026-12-24T15:03:02.175843+08:00",
   "total": 30,
   "items": [
     {
@@ -100,9 +100,9 @@
       "category": "行业动态"
     },
     {
-      "title": "vLLM 实现 GLM-5.4 Day-0 支持，754B MoE 循环解码器架构详解",
+      "title": "vLLM 实现对 GLM-5.4 的 Day-0 支持，覆盖 754B MoE 与 1M 上下文",
       "link": "https://aihot.news/items/ikgrgqfmkn76d9l8eig8io1cj",
-      "summary": "vLLM 宣布 Day-0 支持 Z.ai 新发布的多模态 MoE 模型 GLM-5.4，总参数 754B、每 token 激活约 32B，上下文 1M token。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ikgrgqfmkn76d9l8eig8io1cj",
+      "summary": "vLLM 官方宣布 Day-0 支持 Z.ai 的多模态 MoE 模型 GLM-5.4，该模型总参数 754B、每 token 激活约 32B、上下文 1M，解码器中段 28 层循环执行两次，每 token 实际经过 106 层计算。 🔗 阅读原文 via AIHOT · https://aihot.news/items/ikgrgqfmkn76d9l8eig8io1cj",
       "pub_date": "2026-12-23",
       "author": "noreply@aihot.news (vLLM 官方博客)",
       "category": "AI 产品"
