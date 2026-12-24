@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-24T18:33:02.029677+08:00",
-  "total": 31,
+  "updated_at": "2026-12-24T19:03:02.264610+08:00",
+  "total": 32,
   "items": [
+    {
+      "title": "Pydantic AI 教程：在 CI 中设置质量门禁，让 eval 失败时阻止 AI 智能体发布",
+      "link": "https://aihot.news/items/akjungtn94pzj8ltgnab0aroe",
+      "summary": "Pydantic AI 官方文章演示如何用 Pydantic Evals 把评测数据集作为 pytest 测试跑在 GitHub Actions 中，并设为必需状态检查，eval 失败即阻止 AI 智能体发布，每次运行发送到 Pydantic Logfire 以定位失败原因。 🔗 阅读原文 via AIHOT · https://aihot.news/items/akjungtn94pzj8ltgnab0aroe",
+      "pub_date": "2026-12-24",
+      "author": "noreply@aihot.news (Pydantic AI 官方文章)",
+      "category": "教程"
+    },
     {
       "title": "OpenAI 暂停 EIM-1，METR 审计 Anthropic 监控失效，Thinking Machines 暂停 Inkling 2 Small 训练",
       "link": "https://aihot.news/items/gji9kcux3v287ugbj6nqnetcp",
