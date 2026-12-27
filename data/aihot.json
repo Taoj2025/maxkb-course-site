@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-27T08:33:01.868515+08:00",
+  "updated_at": "2026-12-27T09:03:02.007618+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Boris Cherny 分享在大型旧代码库试用 Claude Code 的提示词：从历史 bug 反推 CI 检查",
+      "link": "https://aihot.news/items/w9m0euhjf1378mz2wduqduhak",
+      "summary": "Boris Cherny 分享一条适合大型存量代码库的提示词：让 Claude 查看每一个历史 bug 和回归，实现能防止它们的 CI 检查，优先使用类型和 lint 规则等简单检查，并迭代优化直到找到可防止约 90% 历史故障的护栏。作者称 Claude 难以达到 90%，但在 Claude Code 代码库上工作一夜后轻松达到了约 30-40%。 🔗 阅读原文 via AIHOT · https://aihot.news/items/w9m0euhjf1378mz2wduqduhak",
+      "pub_date": "2026-12-27",
+      "author": "noreply@aihot.news (Boris Cherny)",
+      "category": "教程"
+    },
     {
       "title": "Addy Osmani 分享让 Claude Code 承接更大任务的 12 条技巧",
       "link": "https://aihot.news/items/nczv80kvj37s3kd3smmzp4cq9",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-22",
       "author": "noreply@aihot.news (Berkeley RDI：Blog)",
       "category": "论文"
-    },
-    {
-      "title": "Grok 团队复盘：两名工程师用 Grok Build Projects 一个月合并 6806 个 PR 构建 Android 应用",
-      "link": "https://aihot.news/items/fjffzjmud5wmvza0oxttsr92o",
-      "summary": "xAI 团队复盘如何用两名工程师和七个 Grok Build Projects 在一个月内合并 6806 个 PR（约每天 220 个），构建出与 iOS、web、桌面端行为对齐的 Grok Android 应用。 🔗 阅读原文 via AIHOT · https://aihot.news/items/fjffzjmud5wmvza0oxttsr92o",
-      "pub_date": "2026-12-22",
-      "author": "noreply@aihot.news (Grok：News)",
-      "category": "教程"
     }
   ]
 }
