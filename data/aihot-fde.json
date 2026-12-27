@@ -1,8 +1,16 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2026-12-27T14:03:01.771727+08:00",
+  "updated_at": "2026-12-27T14:33:02.097882+08:00",
   "total": 36,
   "items": [
+    {
+      "title": "Addy Osmani 分享让智能体 shift left 修正出错流程的方法与提示词",
+      "link": "https://aihot.news/items/jpn8ed6cf833qc6c9c329g4a9",
+      "summary": "Addy Osmani 提出，发现智能体出错时让它 shift left，把检查尽量前移到错误最早可被捕获的环节。例如智能体漏写权限检查时，让它写一个对缺少权限检查的 endpoint 必然失败的测试并接入 CI，下次智能体会在 review 前自行修复；类型或 lint 规则比测试更早暴露问题，复杂并发可用 TLA+ 在写代码前检查设计。 🔗 阅读原文 via AIHOT · https://aihot.news/items/jpn8ed6cf833qc6c9c329g4a9",
+      "pub_date": "2026-12-27",
+      "author": "noreply@aihot.news (Addy Osmani)",
+      "category": "教程"
+    },
     {
       "title": "Boris Cherny 分享在大型旧代码库试用 Claude Code 的提示词：从历史 bug 反推 CI 检查",
       "link": "https://aihot.news/items/w9m0euhjf1378mz2wduqduhak",
@@ -282,14 +290,6 @@
       "pub_date": "2026-12-22",
       "author": "noreply@aihot.news (Latent Space)",
       "category": "AI 模型"
-    },
-    {
-      "title": "Berkeley RDI 发布 WiREBench 评测 AI 智能体逆向工程 Android 应用能力",
-      "link": "https://aihot.news/items/mq3528ke354lui2r7zhsm2s9f",
-      "summary": "Berkeley RDI 联合多所高校发布 WiREBench，评测 AI 智能体对 Android 应用黑盒二进制及其网络协议的逆向工程能力。 🔗 阅读原文 via AIHOT · https://aihot.news/items/mq3528ke354lui2r7zhsm2s9f",
-      "pub_date": "2026-12-22",
-      "author": "noreply@aihot.news (Berkeley RDI：Blog)",
-      "category": "论文"
     }
   ]
 }
