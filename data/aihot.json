@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2026-12-28T23:33:01.801700+08:00",
+  "updated_at": "2026-12-29T00:03:02.044891+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "Sand.ai 开源 482B 参数视频生成基座模型 MAGI-2",
+      "link": "https://aihot.news/items/lsjbf8qslmnhk6ebjnamhxylz",
+      "summary": "Sand.ai 宣布 MAGI-2 基座模型开源，这是一个 482B 参数、每 token 约 27B 激活的前沿视频生成模型，权重和推理代码已上架 GitHub 和 Hugging Face。模型支持 T2V、R2V 和带首帧控制的 I2V，可结合图像、视频和音频参考进行原生音视频生成，16 步采样且无需 CFG，支持 540p 与 720p 同步音频视频，帧率为 25 或 12.5 fps。 🔗 阅读原文 via AIHOT · https://aihot.news/items/lsjbf8qslmnhk6ebjnamhxylz",
+      "pub_date": "2026-12-28",
+      "author": "noreply@aihot.news (Sand.ai)",
+      "category": "AI 模型"
+    },
     {
       "title": "腾讯混元发布 Hypa 物理智能体框架并训练出 Hy4-Hypa",
       "link": "https://aihot.news/items/sk0lu7kevfvvmtwwa7qizje5j",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-22",
       "author": "noreply@aihot.news (Google DeepMind：Blog)",
       "category": "论文"
-    },
-    {
-      "title": "Google 删文承认 AI 搜索让点击进入网站的用户大幅减少",
-      "link": "https://aihot.news/items/qqtyh09pic0y29j2o2hb7t6wq",
-      "summary": "Google 在 12 月 15 日发布后又删除的一篇 Google Cloud 博文中承认，AI 答案引擎直接摄取页面内容并给出单一答案，导致点击进入引用来源的用户大幅减少，网站若无法被解析就会直接缺席结果且无排名惩罚提示。 🔗 阅读原文 via AIHOT · https://aihot.news/items/qqtyh09pic0y29j2o2hb7t6wq",
-      "pub_date": "2026-12-22",
-      "author": "noreply@aihot.news (The Verge：AI)",
-      "category": "行业动态"
     }
   ]
 }
