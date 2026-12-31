@@ -140,6 +140,7 @@ ensure_bcrypt || exit 1
 # ============ 4. 数据库迁移（幂等）============
 log "执行数据库迁移…"
 npm run --silent db:schema
+npm run --silent db:schema:chat
 npm run --silent db:seed
 
 # 文章表以 articles.json 为准做全量对齐 —— 内容机器人每天往清单里加文章，

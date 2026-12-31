@@ -11,6 +11,7 @@
     "dev": "node --watch server.js",
     "start": "node server.js",
     "db:schema": "node scripts/run-sql.js db/schema.sql",
+    "db:schema:chat": "node scripts/run-sql.js db/schema-chat.sql",
     "db:seed": "node scripts/run-sql.js db/seed.sql",
     "db:import-articles": "node scripts/import-articles.js",
     "db:import-aihot": "node scripts/import-aihot.js",
