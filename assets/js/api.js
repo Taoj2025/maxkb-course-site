@@ -193,6 +193,15 @@ const api = {
 
   adminLogs: (limit = 50) =>
     apiFetch(`/api/admin/logs?limit=${limit}`),
+
+  // ============ Admin · 智能体与留资 ============
+  adminLeads: (q = {}) =>
+    apiFetch('/api/admin/leads?' + new URLSearchParams(q).toString()),
+
+  adminChatStats: () => apiFetch('/api/admin/chat-stats'),
+
+  adminUpdateLeadStatus: (id, status) =>
+    apiFetch(`/api/admin/leads/${id}/status`, { method: 'POST', body: JSON.stringify({ status }) }),
 };
 
 window.api = api;

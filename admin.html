@@ -120,6 +120,22 @@ body { background: #0F172A; min-height: 100vh; }
 .section-card h3 .actions button.secondary {
   background: rgba(91,46,191,0.1); color: var(--purple-deep);
 }
+.section-card h3 .actions .mini-select {
+  background: #fff; color: var(--dark); border: 1px solid var(--gray-light);
+  padding: 7px 10px; border-radius: 6px; font-size: 12.5px;
+  font-family: inherit; cursor: pointer;
+}
+.section-card h3 .actions .mini-select:focus {
+  outline: none; border-color: var(--purple);
+}
+.lead-status-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 11.5px; font-weight: 600; color: #fff;
+}
+.lead-note-cell {
+  max-width: 320px; font-size: 12.5px; line-height: 1.6; color: var(--gray);
+  word-break: break-word;
+}
 
 .toolbar {
   display: flex; gap: 12px; margin-bottom: 16px;
@@ -287,6 +303,73 @@ body { background: #0F172A; min-height: 100vh; }
         </tbody>
       </table>
       <div class="pagination" id="pagination"></div>
+    </div>
+
+    <!-- 智能体与留资看板 -->
+    <div class="section-card">
+      <h3>
+        🤖 智能体 · 留资看板
+        <div class="actions">
+          <select id="lead-status-filter" class="mini-select" onchange="window.MAXKB_ADMIN.loadLeads()">
+            <option value="all">全部状态</option>
+            <option value="new">新留资</option>
+            <option value="contacted">已联系</option>
+            <option value="converted">已成交</option>
+            <option value="archived">已归档</option>
+          </select>
+          <select id="lead-source-filter" class="mini-select" onchange="window.MAXKB_ADMIN.loadLeads()">
+            <option value="all">全部来源</option>
+            <option value="chat">智能体对话</option>
+            <option value="commercial_page">商业化页</option>
+          </select>
+          <button class="secondary" id="refresh-leads-btn">🔄 刷新</button>
+        </div>
+      </h3>
+
+      <div class="admin-stats" style="margin-bottom:20px;">
+        <div class="stat-card-admin">
+          <div class="num" id="cs-sessions">0</div>
+          <div class="label">💬 对话会话</div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="num" id="cs-messages">0</div>
+          <div class="label">👤 用户提问数</div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="num" id="cs-fallback">0</div>
+          <div class="label">⚠️ 兜底激活数</div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="num" id="cs-fallback-rate">0%</div>
+          <div class="label">📉 兜底激活率</div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="num" id="cs-memories">0</div>
+          <div class="label">🧠 长期记忆条数</div>
+        </div>
+        <div class="stat-card-admin">
+          <div class="num" id="cs-leads-new">0</div>
+          <div class="label">📩 待跟进留资</div>
+        </div>
+      </div>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th style="width: 130px;">时间</th>
+            <th style="width: 110px;">称呼</th>
+            <th style="width: 150px;">联系方式</th>
+            <th style="width: 140px;">公司</th>
+            <th style="width: 120px;">需求方向</th>
+            <th>场景描述</th>
+            <th style="width: 90px;">来源</th>
+            <th style="width: 130px;">状态</th>
+          </tr>
+        </thead>
+        <tbody id="leads-tbody">
+          <tr><td colspan="8" style="text-align:center; padding: 24px; color: var(--gray);">加载中...</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <!-- 操作日志 -->

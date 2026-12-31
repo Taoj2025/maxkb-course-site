@@ -38,7 +38,7 @@
         return;
       }
       showAdmin();
-      await Promise.all([loadStats(), loadUsers(), loadLogs()]);
+      await Promise.all([loadStats(), loadUsers(), loadLogs(), loadChatStats(), loadLeads()]);
     } catch (e) {
       errorEl.textContent = '登录失败：' + (e.message || e);
     }
@@ -215,7 +215,94 @@
   }
 
   async function refreshAll() {
-    await Promise.all([loadStats(), loadUsers(currentPage), loadLogs()]);
+    await Promise.all([loadStats(), loadUsers(currentPage), loadLogs(), loadChatStats(), loadLeads()]);
+  }
+
+  // ============ 智能体 · 留资看板 ============
+
+  // 智能体运行指标
+  async function loadChatStats() {
+    try {
+      const s = await window.api.adminChatStats();
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('cs-sessions', s.total_sessions || 0);
+      set('cs-messages', s.user_messages || 0);
+      set('cs-fallback', s.fallback_messages || 0);
+      set('cs-fallback-rate', (s.fallback_rate || 0) + '%');
+      set('cs-memories', s.long_term_memories || 0);
+      set('cs-leads-new', (s.leads_by_status && s.leads_by_status.new) || 0);
+      // 兜底激活率 > 0 时标红提醒 —— 「发布成功」不等于「内容达标」
+      const fbEl = document.getElementById('cs-fallback');
+      if (fbEl) {
+        fbEl.style.color = (s.fallback_messages || 0) > 0 ? '#EF4444' : '#10B981';
+      }
+    } catch (e) {
+      console.error('loadChatStats failed:', e);
+    }
+  }
+
+  // 留资列表
+  async function loadLeads() {
+    const tbody = document.getElementById('leads-tbody');
+    if (!tbody) return;
+    try {
+      const status = (document.getElementById('lead-status-filter') || {}).value || 'all';
+      const source = (document.getElementById('lead-source-filter') || {}).value || 'all';
+      const r = await window.api.adminLeads({ status, source, limit: 100 });
+      renderLeads(r.items || []);
+    } catch (e) {
+      console.error('loadLeads failed:', e);
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 24px; color: #EF4444;">加载失败：' + escapeHtml(e.message) + '</td></tr>';
+    }
+  }
+
+  const LEAD_STATUS = {
+    'new':      { label: '新留资', color: '#EF4444' },
+    'contacted':{ label: '已联系', color: '#F59E0B' },
+    'converted':{ label: '已成交', color: '#10B981' },
+    'archived': { label: '已归档', color: '#94A3B8' },
+  };
+  const LEAD_SOURCE = { 'chat': '智能体', 'commercial_page': '商业页' };
+
+  function renderLeads(items) {
+    const tbody = document.getElementById('leads-tbody');
+    if (!tbody) return;
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 24px; color: var(--gray);">暂无留资</td></tr>';
+      return;
+    }
+    tbody.innerHTML = items.map(l => {
+      const st = LEAD_STATUS[l.status] || { label: l.status, color: '#94A3B8' };
+      const contact = [l.phone, l.email].filter(Boolean).map(escapeHtml).join(' / ') || '—';
+      return `
+      <tr>
+        <td style="white-space:nowrap;">${formatDate(l.created_at)}</td>
+        <td>${escapeHtml(l.name || '—')}</td>
+        <td>${contact}</td>
+        <td>${escapeHtml(l.company || '—')}</td>
+        <td>${escapeHtml(l.intent || '—')}</td>
+        <td class="lead-note-cell">${escapeHtml(l.note || '—')}</td>
+        <td style="font-size:12px;">${LEAD_SOURCE[l.source] || escapeHtml(l.source)}</td>
+        <td>
+          <span class="lead-status-badge" style="background:${st.color};">${st.label}</span>
+          <div style="margin-top:6px;">
+            ${l.status !== 'contacted'
+              ? `<button class="btn-mini" onclick="window.MAXKB_ADMIN.markLead('${l.id}', 'contacted')">标记已联系</button>` : ''}
+            ${l.status !== 'converted'
+              ? `<button class="btn-mini btn-success" onclick="window.MAXKB_ADMIN.markLead('${l.id}', 'converted')">标记成交</button>` : ''}
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function markLead(id, status) {
+    try {
+      await window.api.adminUpdateLeadStatus(id, status);
+      await Promise.all([loadChatStats(), loadLeads()]);
+    } catch (e) {
+      alert('更新失败：' + (e.message || e));
+    }
   }
 
   // ============ 工具 ============
@@ -232,7 +319,11 @@
   }
 
   function escapeHtml(s) {
-    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]));
+    // ⚠️ 原实现把替换目标写成了原字符本身（'&': '&'），实际等于没转义，
+    //    存在存储型 XSS 风险。已改为真实实体映射。
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
   }
 
   function planName(id) {
@@ -281,6 +372,12 @@
     const exportBtn = document.getElementById('export-btn');
     if (exportBtn) exportBtn.addEventListener('click', exportCSV);
 
+    // 留资看板刷新
+    const refreshLeadsBtn = document.getElementById('refresh-leads-btn');
+    if (refreshLeadsBtn) refreshLeadsBtn.addEventListener('click', function () {
+      loadChatStats(); loadLeads();
+    });
+
     // 登出
     const logoutBtn = document.getElementById('logout-btn');
     if (logoutBtn) logoutBtn.addEventListener('click', () => {
@@ -291,5 +388,6 @@
   // 暴露给 HTML 内嵌按钮调用
   window.MAXKB_ADMIN = {
     loadUsers, upgrade, downgrade, ban, unban, exportCSV, doSearch, loadStats, loadLogs, refreshAll,
+    loadChatStats, loadLeads, markLead,
   };
 })();
