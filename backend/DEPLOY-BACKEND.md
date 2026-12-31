@@ -559,7 +559,7 @@ gunzip -c /backup/maxkb-20260911.sql.gz | docker exec -i maxkb-postgres psql -U 
 部署过程中遇到任何问题：
 
 - 📧 邮箱：2949465671@qq.com
-- 💬 微信：taotao_maxkb
+- 💬 微信：TaoJM1
 - 📚 课程问题：[MaxKB FDE 教学](https://taotaoedu.ltd)
 
 ---
