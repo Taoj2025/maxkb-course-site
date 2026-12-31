@@ -202,6 +202,45 @@ const api = {
 
   adminUpdateLeadStatus: (id, status) =>
     apiFetch(`/api/admin/leads/${id}/status`, { method: 'POST', body: JSON.stringify({ status }) }),
+
+  // ============ Courses ============
+  courses: (q = {}) =>
+    apiFetch('/api/courses' + (Object.keys(q).length ? '?' + new URLSearchParams(q).toString() : '')),
+
+  course: (slug) => apiFetch(`/api/courses/${encodeURIComponent(slug)}`),
+
+  enrollCourse: (id) =>
+    apiFetch(`/api/courses/${id}/enroll`, { method: 'POST' }),
+
+  unenrollCourse: (id) =>
+    apiFetch(`/api/courses/${id}/unenroll`, { method: 'POST' }),
+
+  myCourses: () => apiFetch('/api/courses/enrolled/list'),
+
+  myProgress: () => apiFetch('/api/courses/my-progress'),
+
+  markLessonProgress: (id, completed) =>
+    apiFetch(`/api/courses/lessons/${id}/progress`, { method: 'POST', body: JSON.stringify({ completed }) }),
+
+  // ============ Admin · 课程管理 ============
+  adminCourses: () => apiFetch('/api/admin/courses'),
+
+  adminCourse: (id) => apiFetch(`/api/admin/courses/${id}`),
+
+  adminCreateCourse: (data) =>
+    apiFetch('/api/admin/courses', { method: 'POST', body: JSON.stringify(data) }),
+
+  adminUpdateCourse: (id, data) =>
+    apiFetch(`/api/admin/courses/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+
+  adminUnpublishCourse: (id) =>
+    apiFetch(`/api/admin/courses/${id}`, { method: 'DELETE' }),
+
+  adminAddLesson: (courseId, data) =>
+    apiFetch(`/api/admin/courses/${courseId}/lessons`, { method: 'POST', body: JSON.stringify(data) }),
+
+  adminDeleteLesson: (id) =>
+    apiFetch(`/api/admin/lessons/${id}`, { method: 'DELETE' }),
 };
 
 window.api = api;

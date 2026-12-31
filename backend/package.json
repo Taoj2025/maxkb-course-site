@@ -15,7 +15,9 @@
     "db:seed": "node scripts/run-sql.js db/seed.sql",
     "db:import-articles": "node scripts/import-articles.js",
     "db:import-aihot": "node scripts/import-aihot.js",
-    "init:admin": "node scripts/init-admin.js"
+    "init:admin": "node scripts/init-admin.js",
+    "db:schema:courses": "node scripts/run-sql.js db/schema-courses.sql",
+    "db:seed:courses": "node scripts/run-sql.js db/seed-courses.sql"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -26,7 +28,8 @@
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
-    "pg": "^8.12.0"
+    "pg": "^8.12.0",
+    "ws": "^8.20.0"
   },
   "author": "小陶老师· 由 Claude Code 协助生成",
   "license": "GPL-3.0"

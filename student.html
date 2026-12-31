@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的课程 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://taotaoedu.ltd/student.html">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235B2EBF'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.st-wrap { max-width: 1180px; margin: 0 auto; padding: 40px 32px 80px; }
+.st-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.st-head h1 { font-size: 30px; color: var(--ink); margin-bottom: 6px; }
+.st-head p { color: var(--gray); font-size: 14px; }
+.st-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.st-stat { background: #fff; border-radius: 14px; padding: 20px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.st-stat b { display: block; font-size: 30px; color: var(--purple-deep); font-weight: 800; line-height: 1.2; }
+.st-stat span { font-size: 13px; color: var(--gray); }
+
+.st-course { background: #fff; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 20px; overflow: hidden; }
+.st-course-head { padding: 22px 26px; display: flex; gap: 16px; align-items: flex-start; border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(91,46,191,.04), transparent); }
+.st-course-icon { width: 50px; height: 50px; border-radius: 13px; font-size: 24px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(91,46,191,.12), rgba(59,130,246,.12));
+  display: flex; align-items: center; justify-content: center; }
+.st-course-head .ti { flex: 1; min-width: 0; }
+.st-course-head h3 { font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+.st-course-head .sb { font-size: 13px; color: var(--gray); margin-bottom: 10px; }
+.st-bar { height: 7px; background: #E8EAF0; border-radius: 4px; overflow: hidden; max-width: 420px; }
+.st-bar i { display: block; height: 100%; background: linear-gradient(90deg, #5B2EBF, #3B82F6); border-radius: 4px; transition: width .4s; }
+.st-course-head .pc { font-size: 12.5px; color: var(--gray); margin-top: 6px; }
+.st-lesson-list { padding: 8px 26px 18px; }
+.st-lesson { display: flex; align-items: flex-start; gap: 12px; padding: 13px 0; border-bottom: 1px solid #F5F6F8; }
+.st-lesson:last-child { border-bottom: none; }
+.st-lesson .ck { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; cursor: pointer;
+  border: 2px solid #CBD5E1; background: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: #fff; transition: all .2s; margin-top: 1px; }
+.st-lesson .ck.done { background: #10B981; border-color: #10B981; }
+.st-lesson .ck:hover { border-color: var(--purple); }
+.st-lesson .info { flex: 1; min-width: 0; }
+.st-lesson .info .t { font-size: 14px; color: var(--ink); font-weight: 600; }
+.st-lesson .info .d { font-size: 12.5px; color: var(--gray); margin-top: 3px; line-height: 1.6; }
+.st-lesson .aside { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.st-lesson .kindtag { font-size: 11.5px; padding: 3px 10px; border-radius: 20px; background: #F3F4F6; color: var(--ink-2); }
+.st-lesson .dur { font-size: 12px; color: var(--gray); }
+.st-drop { margin-left: auto; }
+.st-empty { text-align: center; padding: 80px 20px; background: #fff; border-radius: 16px; border: 1px dashed var(--line); }
+.st-empty .em { font-size: 56px; margin-bottom: 16px; }
+.st-empty h3 { font-size: 20px; color: var(--ink); margin-bottom: 8px; }
+.st-empty p { color: var(--gray); font-size: 14px; margin-bottom: 22px; line-height: 1.8; }
+.st-btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 26px; border-radius: 11px;
+  background: linear-gradient(135deg, #5B2EBF, #3B82F6); color: #fff; font-size: 14.5px; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer; font-family: inherit; transition: all .22s; }
+.st-btn:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(91,46,191,.26); }
+.st-btn-ghost { background: #F3F4F6; color: #334155; }
+.st-btn-ghost:hover { color: #334155; box-shadow: none; }
+</style>
+</head>
+<body class="has-statusbar">
+
+<div id="top-status-bar" class="site-statusbar">
+  <span id="status-text">💎 未登录 · 访问全部资源需会员</span>
+  <a href="login.html">👤 登录 / 注册</a>
+</div>
+
+<nav class="navbar" id="site-nav">
+  <div class="nav-container">
+    <a class="nav-logo" href="index.html"><span class="logo-dot">M</span><span>MaxKB · FDE 教学</span></a>
+    <button class="hamburger" id="nav-hamburger" aria-label="展开菜单" aria-expanded="false">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">首页</a>
+      <a href="courses.html">课程中心</a>
+      <a href="student.html" class="active">我的课程</a>
+      <div class="nav-item has-drop">
+        <button class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">资源 <span class="caret">▾</span></button>
+        <div class="nav-drop">
+          <a href="latest.html"><b>最新动态</b><span>课程与文章更新</span></a>
+          <a href="index.html#news"><b>教学文章</b><span>技术长文与实践记录</span></a>
+          <a href="index.html#download"><b>资料下载</b><span>课件 / 讲义 / 源码</span></a>
+        </div>
+      </div>
+      <a href="membership.html" class="nav-cta">会员价格</a>
+      <a href="solutions.html" class="nav-cta nav-cta-primary">企业服务</a>
+    </div>
+  </div>
+</nav>
+
+<div class="st-wrap">
+  <div class="st-head">
+    <div>
+      <h1>我的课程</h1>
+      <p>已选课程、课时清单与学习进度</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="courses.html" class="st-btn">📚 去选课</a>
+      <button class="st-btn st-btn-ghost" id="st-logout" type="button">退出登录</button>
+    </div>
+  </div>
+
+  <div class="st-stat-row" id="st-stats"></div>
+  <div id="st-list"></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="nav-logo"><span class="logo-dot">M</span><span>MaxKB · FDE 教学</span></div>
+      <p>基于 1Panel-dev/MaxKB 的开源企业级智能体平台教学课程。</p>
+      <div class="footer-contact">
+        <div>📧 邮箱：<a href="mailto:2949465671@qq.com">2949465671@qq.com</a></div>
+        <div>💬 微信：2949465671</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>课程</h4>
+      <a href="courses.html">课程中心</a>
+      <a href="index.html#course">课程总览</a>
+      <a href="syllabus.html">完整课程大纲</a>
+      <a href="membership.html">会员价格与权益</a>
+    </div>
+    <div class="footer-col">
+      <h4>支持与合作</h4>
+      <a href="solutions.html">企业 AI 落地方案</a>
+      <a href="enterprise.html">企业服务</a>
+      <a href="trial.html">预约演示</a>
+      <a href="faq.html">常见问题</a>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>© 2026 小陶老师 · 由 AI 小 Q 辅助设计</span>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/membership.js"></script>
+<script src="assets/js/script.js"></script>
+<script src="assets/js/chat-widget.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var KIND_ICON = { video: '🎬', doc: '📄', code: '💻', practice: '🛠️', quiz: '📝' };
+  var PLAN_LABEL = { free: '体验会员', standard: '标准会员', flagship: '旗舰会员' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() {
+    var cfg = window.MAXKB_CONFIG || {};
+    return cfg.API_BASE || '';
+  }
+  function authHeaders() {
+    return { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (window.MAXKB_API_TOKEN.get() || '') };
+  }
+
+  var enrolled = [];   // 已选课程（含课时）
+  var doneSet = {};    // lessonId -> completed
+
+  async function loadAll() {
+    var listEl = document.getElementById('st-list');
+    if (!window.MAXKB_API_TOKEN.get()) {
+      location.href = 'login.html?next=student.html';
+      return;
+    }
+    listEl.innerHTML = '<div class="st-empty"><div class="em">⏳</div><p>加载中...</p></div>';
+    try {
+      // 1) 已选课程
+      var r1 = await fetch(apiBase() + '/api/courses/enrolled/list', { headers: authHeaders() });
+      var d1 = await r1.json();
+      if (!r1.ok) throw new Error(d1.error || '加载失败');
+      enrolled = d1.items || [];
+
+      // 2) 课程详情（拿课时）
+      var lessons = {};
+      for (var i = 0; i < enrolled.length; i++) {
+        var c = enrolled[i];
+        var r2 = await fetch(apiBase() + '/api/courses/' + encodeURIComponent(c.slug), { headers: authHeaders() });
+        var d2 = await r2.json();
+        if (r2.ok) lessons[c.slug] = d2.lessons || [];
+      }
+
+      // 3) 我的完成进度
+      var r3 = await fetch(apiBase() + '/api/courses/my-progress', { headers: authHeaders() });
+      if (r3.ok) {
+        var d3 = await r3.json();
+        (d3.items || []).forEach(function (p) { doneSet[p.lesson_id] = p.completed; });
+      }
+
+      render(lessons);
+    } catch (e) {
+      listEl.innerHTML = '<div class="st-empty"><div class="em">⚠️</div><h3>加载失败</h3><p>' + esc(e.message) + '</p></div>';
+    }
+  }
+
+  function render(lessonMap) {
+    var statsEl = document.getElementById('st-stats');
+    var listEl = document.getElementById('st-list');
+
+    var totalLessons = 0, doneLessons = 0;
+    enrolled.forEach(function (c) {
+      var ls = lessonMap[c.slug] || [];
+      totalLessons += ls.length;
+      ls.forEach(function (l) { if (doneSet[l.id]) doneLessons++; });
+    });
+    var avg = enrolled.length
+      ? Math.round(enrolled.reduce(function (s, c) { return s + (c.progress || 0); }, 0) / enrolled.length)
+      : 0;
+
+    statsEl.innerHTML =
+      '<div class="st-stat"><b>' + enrolled.length + '</b><span>已选课程</span></div>' +
+      '<div class="st-stat"><b>' + doneLessons + ' / ' + totalLessons + '</b><span>已完成课时</span></div>' +
+      '<div class="st-stat"><b>' + avg + '%</b><span>平均进度</span></div>';
+
+    if (!enrolled.length) {
+      listEl.innerHTML = '<div class="st-empty"><div class="em">📚</div>' +
+        '<h3>还没有选择课程</h3>' +
+        '<p>去课程中心挑一门课，选课后就能在这里看到课时清单并记录学习进度。</p>' +
+        '<a class="st-btn" href="courses.html">去选课 →</a></div>';
+      return;
+    }
+
+    listEl.innerHTML = enrolled.map(function (c) {
+      var ls = lessonMap[c.slug] || [];
+      var done = 0;
+      ls.forEach(function (l) { if (doneSet[l.id]) done++; });
+
+      var lessonsHtml = ls.length
+        ? ls.map(function (l) {
+            var done = !!doneSet[l.id];
+            var res = l.resource_slug
+              ? ' <a href="downloads/' + encodeURIComponent(l.resource_slug) + '" data-need-membership="true">📥 资料</a>'
+              : '';
+            return '<div class="st-lesson">' +
+              '<button class="ck' + (done ? ' done' : '') + '" data-lesson="' + esc(l.id) + '" title="标记完成">' + (done ? '✓' : '') + '</button>' +
+              '<div class="info"><div class="t">' + esc(l.title) + res + '</div>' +
+              (l.description ? '<div class="d">' + esc(l.description) + '</div>' : '') + '</div>' +
+              '<div class="aside"><span class="kindtag">' + esc(KIND_ICON[l.kind] || '📄') + '</span>' +
+              (l.duration ? '<span class="dur">' + esc(l.duration) + '</span>' : '') + '</div>' +
+            '</div>';
+          }).join('')
+        : '<div style="padding:14px 0;color:var(--gray);font-size:13px">该课程暂未添加课时</div>';
+
+      return '<div class="st-course">' +
+        '<div class="st-course-head">' +
+          '<div class="st-course-icon">' + esc(c.icon || '📘') + '</div>' +
+          '<div class="ti">' +
+            '<h3>' + esc(c.title) + '</h3>' +
+            '<div class="sb">' + esc(c.subtitle || '') + ' · ' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '</div>' +
+            '<div class="st-bar"><i style="width:' + (c.progress || 0) + '%"></i></div>' +
+            '<div class="pc">进度 ' + (c.progress || 0) + '% · ' + done + ' / ' + ls.length + ' 课时</div>' +
+          '</div>' +
+          '<button class="st-btn st-btn-ghost st-drop" data-drop="' + esc(c.id) + '" type="button">退课</button>' +
+        '</div>' +
+        '<div class="st-lesson-list">' + lessonsHtml + '</div>' +
+      '</div>';
+    }).join('');
+
+    // 标记完成
+    listEl.querySelectorAll('[data-lesson]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        var lid = b.getAttribute('data-lesson');
+        var nowDone = !b.classList.contains('done');
+        b.disabled = true;
+        try {
+          var res = await fetch(apiBase() + '/api/courses/lessons/' + lid + '/progress', {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({ completed: nowDone }),
+          });
+          var d = await res.json();
+          if (!res.ok) { alert(d.error || '操作失败'); b.disabled = false; return; }
+          doneSet[lid] = nowDone;
+          loadAll();
+        } catch (e) {
+          alert('操作失败：' + (e.message || '网络异常'));
+          b.disabled = false;
+        }
+      });
+    });
+
+    // 退课
+    listEl.querySelectorAll('[data-drop]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        if (!confirm('确认退课？退课后仍可重新选择。')) return;
+        b.disabled = true;
+        try {
+          var res = await fetch(apiBase() + '/api/courses/' + b.getAttribute('data-drop') + '/unenroll', {
+            method: 'POST', headers: authHeaders(),
+          });
+          var d = await res.json();
+          if (!res.ok) { alert(d.error || '退课失败'); b.disabled = false; return; }
+          loadAll();
+        } catch (e) {
+          alert('退课失败：' + (e.message || '网络异常'));
+          b.disabled = false;
+        }
+      });
+    });
+  }
+
+  document.getElementById('st-logout').addEventListener('click', function () {
+    window.api.logout();
+    location.href = 'index.html';
+  });
+
+  loadAll();
+})();
+</script>
+</body>
+</html>

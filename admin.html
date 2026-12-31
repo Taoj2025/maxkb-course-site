@@ -128,6 +128,39 @@ body { background: #0F172A; min-height: 100vh; }
 .section-card h3 .actions .mini-select:focus {
   outline: none; border-color: var(--purple);
 }
+/* 课程编辑弹窗 */
+.adm-modal { position: fixed; inset: 0; background: rgba(15,23,42,.6); z-index: 2000;
+  display: none; align-items: center; justify-content: center; padding: 24px; }
+.adm-modal.open { display: flex; }
+.adm-modal-box { background: #fff; border-radius: 16px; max-width: 720px; width: 100%;
+  max-height: 90vh; overflow-y: auto; padding: 28px; }
+.adm-modal-box h3 { margin: 0 0 18px; font-size: 19px; color: #0F172A; }
+.adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.adm-field { margin-bottom: 14px; }
+.adm-field.full { grid-column: 1 / -1; }
+.adm-field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+.adm-field input, .adm-field textarea, .adm-field select {
+  width: 100%; padding: 9px 11px; border: 1px solid #E8EAF0; border-radius: 8px;
+  font-size: 13.5px; font-family: inherit; outline: none; }
+.adm-field input:focus, .adm-field textarea:focus, .adm-field select:focus {
+  border-color: #8B5CF6; box-shadow: 0 0 0 3px rgba(139,92,246,.1); }
+.adm-field textarea { min-height: 70px; resize: vertical; }
+.adm-field .hint { font-size: 11.5px; color: #94A3B8; margin-top: 4px; line-height: 1.5; }
+.adm-chk { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #334155; }
+.adm-chk input { width: auto; }
+.adm-modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.adm-modal-actions button { flex: 1; padding: 11px; border-radius: 9px; font-size: 14px;
+  cursor: pointer; border: none; font-weight: 600; font-family: inherit; }
+.adm-save { background: linear-gradient(135deg, #5B2EBF, #3B82F6); color: #fff; }
+.adm-cancel { background: #F3F4F6; color: #334155; }
+.adm-lessons { margin-top: 24px; border-top: 1px solid #E8EAF0; padding-top: 18px; }
+.adm-lessons h4 { font-size: 15px; color: #0F172A; margin-bottom: 12px; }
+.adm-lesson-row { display: flex; gap: 8px; align-items: center; padding: 8px 0;
+  border-bottom: 1px solid #F5F6F8; font-size: 13px; }
+.adm-lesson-row .lt { flex: 1; }
+.adm-lesson-row .lt .sd { font-size: 11.5px; color: #94A3B8; }
+@media (max-width: 640px) { .adm-grid { grid-template-columns: 1fr; } }
+
 .lead-status-badge {
   display: inline-block; padding: 3px 10px; border-radius: 12px;
   font-size: 11.5px; font-weight: 600; color: #fff;
@@ -305,6 +338,34 @@ body { background: #0F172A; min-height: 100vh; }
       <div class="pagination" id="pagination"></div>
     </div>
 
+    <!-- 课程管理 -->
+    <div class="section-card">
+      <h3>
+        📚 课程管理
+        <div class="actions">
+          <button class="secondary" id="refresh-courses-btn">🔄 刷新</button>
+          <button id="new-course-btn">➕ 新建课程</button>
+        </div>
+      </h3>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th style="width:200px;">课程</th>
+            <th style="width:90px;">分类</th>
+            <th style="width:80px;">等级</th>
+            <th style="width:90px;">可见门槛</th>
+            <th style="width:70px;">课时</th>
+            <th style="width:70px;">学生</th>
+            <th style="width:80px;">状态</th>
+            <th style="width:170px;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="courses-tbody">
+          <tr><td colspan="8" style="text-align:center; padding: 24px; color: var(--gray);">加载中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <!-- 智能体与留资看板 -->
     <div class="section-card">
       <h3>
@@ -432,5 +493,117 @@ document.addEventListener('DOMContentLoaded', initHamburger);
   }
 })();
 </script>
+<!-- 课程编辑弹窗 -->
+<div class="adm-modal" id="course-modal">
+  <div class="adm-modal-box">
+    <h3 id="cm-title">新建课程</h3>
+    <form id="course-form">
+      <input type="hidden" id="cm-id">
+      <div class="adm-grid">
+        <div class="adm-field">
+          <label for="cm-slug">课程标识 slug *</label>
+          <input id="cm-slug" type="text" placeholder="maxkb-fde-basic" maxlength="61">
+          <div class="hint">小写字母、数字、中划线；创建后不可改</div>
+        </div>
+        <div class="adm-field">
+          <label for="cm-icon">图标</label>
+          <input id="cm-icon" type="text" value="📘" maxlength="4">
+        </div>
+        <div class="adm-field full">
+          <label for="cm-title-in">课程标题 *</label>
+          <input id="cm-title-in" type="text" placeholder="课程名称" maxlength="100">
+        </div>
+        <div class="adm-field full">
+          <label for="cm-subtitle">副标题</label>
+          <input id="cm-subtitle" type="text" placeholder="一句话说明" maxlength="150">
+        </div>
+        <div class="adm-field full">
+          <label for="cm-description">课程详情</label>
+          <textarea id="cm-description" placeholder="课程详细介绍，仅付费会员可见"></textarea>
+          <div class="hint">未达门槛的访客只会看到副标题，看不到这段详情</div>
+        </div>
+        <div class="adm-field">
+          <label for="cm-category">分类</label>
+          <select id="cm-category">
+            <option value="course">主课程</option>
+            <option value="topic">专题</option>
+            <option value="practice">实验</option>
+            <option value="scenario">场景实战</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="cm-level">难度</label>
+          <select id="cm-level">
+            <option value="beginner">入门</option>
+            <option value="intermediate">进阶</option>
+            <option value="advanced">高级</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="cm-min-plan">可见门槛</label>
+          <select id="cm-min-plan">
+            <option value="free">体验会员（登录即可）</option>
+            <option value="standard">标准会员</option>
+            <option value="flagship">旗舰会员</option>
+          </select>
+          <div class="hint">低于该等级的用户看不到课时内容</div>
+        </div>
+        <div class="adm-field">
+          <label for="cm-duration">学时</label>
+          <input id="cm-duration" type="text" placeholder="如 18 学时" maxlength="30">
+        </div>
+        <div class="adm-field">
+          <label for="cm-lessons-count">课时数</label>
+          <input id="cm-lessons-count" type="number" min="0" value="0">
+        </div>
+        <div class="adm-field">
+          <label for="cm-price">单独价格（元）</label>
+          <input id="cm-price" type="number" min="0" value="0">
+          <div class="hint">0 = 随会员免费</div>
+        </div>
+        <div class="adm-field">
+          <label for="cm-sort">排序</label>
+          <input id="cm-sort" type="number" value="0">
+        </div>
+        <div class="adm-field full">
+          <label class="adm-chk"><input type="checkbox" id="cm-published" checked> 已发布（学生可见）</label>
+        </div>
+      </div>
+      <div class="adm-modal-actions">
+        <button type="button" class="adm-cancel" id="cm-cancel">取消</button>
+        <button type="submit" class="adm-save" id="cm-save">保存</button>
+      </div>
+    </form>
+
+    <div class="adm-lessons" id="cm-lessons-wrap" style="display:none">
+      <h4>课时列表</h4>
+      <div id="cm-lessons"></div>
+      <div class="adm-grid" style="margin-top:14px">
+        <div class="adm-field"><label for="cl-title">课时标题</label><input id="cl-title" type="text" placeholder="如 第 1 课 · 基础"></div>
+        <div class="adm-field"><label for="cl-kind">类型</label>
+          <select id="cl-kind">
+            <option value="doc">📄 文档</option><option value="video">🎬 视频</option>
+            <option value="code">💻 代码</option><option value="practice">🛠️ 实践</option>
+            <option value="quiz">📝 测验</option>
+          </select>
+        </div>
+        <div class="adm-field"><label for="cl-duration">时长</label><input id="cl-duration" type="text" placeholder="30 分钟"></div>
+        <div class="adm-field"><label for="cl-min-plan">门槛</label>
+          <select id="cl-min-plan">
+            <option value="free">体验会员</option><option value="standard" selected>标准会员</option>
+            <option value="flagship">旗舰会员</option>
+          </select>
+        </div>
+        <div class="adm-field full"><label for="cl-desc">说明</label><input id="cl-desc" type="text" placeholder="课时说明（选填）"></div>
+        <div class="adm-field full"><label for="cl-resource">关联资料 slug（选填）</label>
+          <input id="cl-resource" type="text" placeholder="如 r_e5f6g7h8.pptx">
+          <div class="hint">填写后课时内会出现下载入口，走付费墙校验</div>
+        </div>
+      </div>
+      <button type="button" class="adm-save" id="cl-add" style="width:100%;padding:10px;border-radius:9px;border:none;cursor:pointer;font-weight:600;font-family:inherit;">➕ 添加课时</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

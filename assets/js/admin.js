@@ -215,7 +215,7 @@
   }
 
   async function refreshAll() {
-    await Promise.all([loadStats(), loadUsers(currentPage), loadLogs(), loadChatStats(), loadLeads()]);
+    await Promise.all([loadStats(), loadUsers(currentPage), loadLogs(), loadChatStats(), loadLeads(), loadCourses()]);
   }
 
   // ============ 智能体 · 留资看板 ============
@@ -305,6 +305,215 @@
     }
   }
 
+  // ============ 课程管理 ============
+
+  const COURSE_CAT = { course: '主课程', topic: '专题', practice: '实验', scenario: '场景实战' };
+  const COURSE_LEVEL = { beginner: '入门', intermediate: '进阶', advanced: '高级' };
+  const COURSE_PLAN = { free: '体验会员', standard: '标准会员', flagship: '旗舰会员' };
+
+  async function loadCourses() {
+    const tbody = document.getElementById('courses-tbody');
+    if (!tbody) return;
+    try {
+      const r = await window.api.adminCourses();
+      renderCourses(r.items || []);
+    } catch (e) {
+      console.error('loadCourses failed:', e);
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 24px; color: #EF4444;">加载失败：' + escapeHtml(e.message) + '</td></tr>';
+    }
+  }
+
+  function renderCourses(items) {
+    const tbody = document.getElementById('courses-tbody');
+    if (!tbody) return;
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 24px; color: var(--gray);">还没有课程</td></tr>';
+      return;
+    }
+    tbody.innerHTML = items.map(c => `
+      <tr${c.is_published ? '' : ' style="opacity:.55"'}>
+        <td>
+          <strong>${escapeHtml(c.icon || '')} ${escapeHtml(c.title)}</strong>
+          <div style="font-size:11.5px; color:var(--gray);">${escapeHtml(c.slug)}</div>
+        </td>
+        <td>${escapeHtml(COURSE_CAT[c.category] || c.category)}</td>
+        <td>${escapeHtml(COURSE_LEVEL[c.level] || c.level)}</td>
+        <td><span class="plan-badge" style="background:${c.min_plan === 'flagship' ? '#5B2EBF' : c.min_plan === 'standard' ? '#8B5CF6' : '#94A3B8'};">${escapeHtml(COURSE_PLAN[c.min_plan] || c.min_plan)}</span></td>
+        <td>${c.lessons_total || 0}</td>
+        <td>${c.students || 0}</td>
+        <td>${c.is_published
+          ? '<span class="status-badge" style="background:#34D399;">已发布</span>'
+          : '<span class="status-badge" style="background:#94A3B8;">已下架</span>'}</td>
+        <td class="actions">
+          <button class="btn-mini" onclick="window.MAXKB_ADMIN.editCourse('${c.id}')">编辑</button>
+          <button class="btn-mini" onclick="window.MAXKB_ADMIN.courseLessons('${c.id}')">课时</button>
+          ${c.is_published
+            ? `<button class="btn-mini btn-danger" onclick="window.MAXKB_ADMIN.unpublishCourse('${c.id}', '${escapeHtml(c.title)}')">下架</button>`
+            : ''}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // ---------- 弹窗 ----------
+  function openCourseModal(course) {
+    const modal = document.getElementById('course-modal');
+    if (!modal) return;
+    document.getElementById('cm-id').value = course ? course.id : '';
+    document.getElementById('cm-slug').value = course ? course.slug : '';
+    document.getElementById('cm-slug').disabled = !!course;   // slug 创建后不可改
+    document.getElementById('cm-icon').value = course ? (course.icon || '📘') : '📘';
+    document.getElementById('cm-title-in').value = course ? course.title : '';
+    document.getElementById('cm-subtitle').value = course ? (course.subtitle || '') : '';
+    document.getElementById('cm-description').value = course ? (course.description || '') : '';
+    document.getElementById('cm-category').value = course ? course.category : 'course';
+    document.getElementById('cm-level').value = course ? course.level : 'beginner';
+    document.getElementById('cm-min-plan').value = course ? course.min_plan : 'standard';
+    document.getElementById('cm-duration').value = course ? (course.duration || '') : '';
+    document.getElementById('cm-lessons-count').value = course ? (course.lessons_count || 0) : 0;
+    document.getElementById('cm-price').value = course ? (course.price || 0) : 0;
+    document.getElementById('cm-sort').value = course ? (course.sort_order || 0) : 0;
+    document.getElementById('cm-published').checked = course ? !!course.is_published : true;
+    document.getElementById('cm-title').textContent = course ? '编辑课程' : '新建课程';
+    document.getElementById('cm-lessons-wrap').style.display = 'none';
+    modal.classList.add('open');
+  }
+
+  function closeCourseModal() {
+    const modal = document.getElementById('course-modal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  async function saveCourse(e) {
+    e.preventDefault();
+    const id = document.getElementById('cm-id').value;
+    const data = {
+      title: document.getElementById('cm-title-in').value.trim(),
+      subtitle: document.getElementById('cm-subtitle').value.trim(),
+      description: document.getElementById('cm-description').value.trim(),
+      icon: document.getElementById('cm-icon').value.trim() || '📘',
+      category: document.getElementById('cm-category').value,
+      level: document.getElementById('cm-level').value,
+      min_plan: document.getElementById('cm-min-plan').value,
+      duration: document.getElementById('cm-duration').value.trim(),
+      lessons_count: Number(document.getElementById('cm-lessons-count').value) || 0,
+      price: Number(document.getElementById('cm-price').value) || 0,
+      sort_order: Number(document.getElementById('cm-sort').value) || 0,
+      is_published: document.getElementById('cm-published').checked,
+    };
+    const btn = document.getElementById('cm-save');
+    btn.disabled = true;
+    btn.textContent = '保存中…';
+    try {
+      if (id) {
+        await window.api.adminUpdateCourse(id, data);
+      } else {
+        data.slug = document.getElementById('cm-slug').value.trim();
+        await window.api.adminCreateCourse(data);
+      }
+      alert('✅ 已保存');
+      closeCourseModal();
+      loadCourses();
+    } catch (err) {
+      alert('保存失败：' + (err.message || err));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '保存';
+    }
+  }
+
+  async function editCourse(id) {
+    try {
+      const r = await window.api.adminCourse(id);
+      openCourseModal(r.course);
+      await renderLessons(id);
+    } catch (e) {
+      alert('加载失败：' + (e.message || e));
+    }
+  }
+
+  async function courseLessons(id) {
+    try {
+      const r = await window.api.adminCourse(id);
+      openCourseModal(r.course);
+      await renderLessons(id);
+    } catch (e) {
+      alert('加载失败：' + (e.message || e));
+    }
+  }
+
+  async function renderLessons(courseId) {
+    const wrap = document.getElementById('cm-lessons-wrap');
+    const box = document.getElementById('cm-lessons');
+    if (!wrap || !box) return;
+    wrap.style.display = '';
+    try {
+      const r = await window.api.adminCourse(courseId);
+      const ls = r.lessons || [];
+      box.innerHTML = ls.length
+        ? ls.map(l => `
+          <div class="adm-lesson-row">
+            <div class="lt">
+              <div>${escapeHtml(l.title)}</div>
+              <div class="sd">${escapeHtml(l.kind || 'doc')} · ${escapeHtml(l.duration || '—')} · ${escapeHtml(COURSE_PLAN[l.min_plan] || l.min_plan)}${l.resource_slug ? ' · 📎 ' + escapeHtml(l.resource_slug) : ''}</div>
+            </div>
+            <button class="btn-mini btn-danger" onclick="window.MAXKB_ADMIN.deleteLesson('${l.id}', '${escapeHtml(l.title)}')">删除</button>
+          </div>`).join('')
+        : '<div style="color:var(--gray);font-size:13px;padding:8px 0">还没有课时，用下方表单添加</div>';
+    } catch (e) {
+      box.innerHTML = '<div style="color:#EF4444;font-size:13px">加载失败：' + escapeHtml(e.message) + '</div>';
+    }
+  }
+
+  async function addLesson() {
+    const courseId = document.getElementById('cm-id').value;
+    if (!courseId) { alert('请先保存课程'); return; }
+    const title = document.getElementById('cl-title').value.trim();
+    if (!title) { alert('请填写课时标题'); return; }
+    const btn = document.getElementById('cl-add');
+    btn.disabled = true;
+    try {
+      await window.api.adminAddLesson(courseId, {
+        title,
+        description: document.getElementById('cl-desc').value.trim(),
+        kind: document.getElementById('cl-kind').value,
+        duration: document.getElementById('cl-duration').value.trim(),
+        min_plan: document.getElementById('cl-min-plan').value,
+        resource_slug: document.getElementById('cl-resource').value.trim(),
+      });
+      document.getElementById('cl-title').value = '';
+      document.getElementById('cl-desc').value = '';
+      document.getElementById('cl-resource').value = '';
+      await renderLessons(courseId);
+      loadCourses();
+    } catch (e) {
+      alert('添加失败：' + (e.message || e));
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function deleteLesson(id, title) {
+    if (!confirm('确认删除课时「' + title + '」？')) return;
+    try {
+      await window.api.adminDeleteLesson(id);
+      await renderLessons(document.getElementById('cm-id').value);
+      loadCourses();
+    } catch (e) {
+      alert('删除失败：' + (e.message || e));
+    }
+  }
+
+  async function unpublishCourse(id, title) {
+    if (!confirm('确认下架课程「' + title + '」？下架后学生将看不到该课程。')) return;
+    try {
+      await window.api.adminUnpublishCourse(id);
+      loadCourses();
+    } catch (e) {
+      alert('下架失败：' + (e.message || e));
+    }
+  }
+
   // ============ 工具 ============
   let currentUserList = [];
 
@@ -389,5 +598,21 @@
   window.MAXKB_ADMIN = {
     loadUsers, upgrade, downgrade, ban, unban, exportCSV, doSearch, loadStats, loadLogs, refreshAll,
     loadChatStats, loadLeads, markLead,
+    loadCourses, editCourse, courseLessons, saveCourse, addLesson, deleteLesson,
+    unpublishCourse, openCourseModal, closeCourseModal,
   };
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('course-form');
+    if (form) form.addEventListener('submit', saveCourse);
+    const nb = document.getElementById('new-course-btn');
+    if (nb) nb.addEventListener('click', function () { openCourseModal(null); });
+    const cc = document.getElementById('cm-cancel');
+    if (cc) cc.addEventListener('click', closeCourseModal);
+    const al = document.getElementById('cl-add');
+    if (al) al.addEventListener('click', addLesson);
+    const rb = document.getElementById('refresh-courses-btn');
+    if (rb) rb.addEventListener('click', loadCourses);
+    const modal = document.getElementById('course-modal');
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeCourseModal(); });
+  });
 })();

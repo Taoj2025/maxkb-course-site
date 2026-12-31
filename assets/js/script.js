@@ -86,18 +86,40 @@
     if (!grid) return;
 
     let data;
+    // 优先用新课程体系（/api/courses）—— 带付费墙；不可用时回落到旧 chapters 接口
     try {
-      const res = await window.api.chapters();
-      data = (res.items || []).map(c => ({
-        id: c.id, title: c.title, desc: c.description, icon: c.icon,
-        tag: c.tag, duration: c.duration, pages: c.pages, outputs: c.outputs || [],
-      }));
+      const res = await window.api.courses();
+      if (res && res.ok && res.items && res.items.length) {
+        data = res.items.map(c => ({
+          id: c.id, title: c.title, desc: c.description || c.subtitle || '',
+          icon: c.icon, tag: c.category === 'topic' ? 'theory' : (c.category === 'scenario' ? 'scene' : 'theory'),
+          duration: c.duration, pages: (c.lessons_count || 0) + ' 课时',
+          outputs: c.lessons ? c.lessons.slice(0, 3).map(l => l.title) : [],
+          locked: c.locked, minPlan: c.min_plan, slug: c.slug, enrolled: c.enrolled,
+        }));
+        // 付费墙：未达门槛的课程不展示课时产出，只展示标题与简介
+        grid.dataset.locked = '1';
+      } else {
+        throw new Error('empty');
+      }
     } catch (e) {
-      // fallback 到内置 chapters 数组（assets/js/data.js）
-      data = (window.chapters || []).map(c => ({
-        id: c.id, title: c.title, desc: c.desc, icon: c.icon,
-        tag: c.tag, duration: c.duration, pages: c.pages, outputs: c.outputs || [],
-      }));
+      data = null;
+    }
+
+    if (!data) {
+      try {
+        const res = await window.api.chapters();
+        data = (res.items || []).map(c => ({
+          id: c.id, title: c.title, desc: c.description, icon: c.icon,
+          tag: c.tag, duration: c.duration, pages: c.pages, outputs: c.outputs || [],
+        }));
+      } catch (e2) {
+        // fallback 到内置 chapters 数组（assets/js/data.js）
+        data = (window.chapters || []).map(c => ({
+          id: c.id, title: c.title, desc: c.desc, icon: c.icon,
+          tag: c.tag, duration: c.duration, pages: c.pages, outputs: c.outputs || [],
+        }));
+      }
     }
 
     const filtered = filter === 'all' ? data : data.filter(c => c.tag === filter);
@@ -117,12 +139,13 @@
           <span>⏱️ ${ch.duration}</span>
           <span>📄 ${ch.pages}</span>
         </div>
-        <div style="margin-bottom: 16px;">
+        ${!ch.locked ? `<div style="margin-bottom: 16px;">
           ${(ch.outputs || []).map(o => `<span style="display:inline-block; background:var(--gray-light); padding:3px 10px; border-radius:6px; font-size:11px; color:var(--gray); margin-right:6px; margin-bottom:4px;">✓ ${o}</span>`).join('')}
-        </div>
+        </div>` : `<div style="margin-bottom:16px;font-size:12px;color:var(--gray);">🔒 完整课时内容需登录并达到相应会员等级后查看</div>`}
         <div class="actions">
-          <a href="#course">查看详情</a>
-          <a href="downloads/r_e5f6g7h8.pptx" class="primary" data-need-membership="true">下载 PPT</a>
+          ${ch.locked
+            ? `<a href="login.html?next=courses.html" class="primary">🔒 登录查看</a>`
+            : `<a href="courses.html" class="primary">${ch.enrolled ? '继续学习' : '查看课程'}</a>`}
         </div>
       </div>
     `).join('');

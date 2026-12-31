@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程中心 · MaxKB FDE 教学</title>
+<meta name="description" content="MaxKB FDE 教学课程中心：9 章主课体系 + 深度学习专题 + 目标检测专题 + 5 大企业场景实战包。登录后查看完整课时并选择课程开始学习。">
+<meta property="og:title" content="课程中心 · MaxKB FDE 教学">
+<meta property="og:description" content="登录后查看完整课程目录、选择课程并开始学习。">
+<meta property="og:image" content="https://taotaoedu.ltd/assets/images/og-cover.png">
+<meta property="og:url" content="https://taotaoedu.ltd/courses.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://taotaoedu.ltd/courses.html">
+<meta name="keywords" content="MaxKB课程,企业AI落地,RAG,LangChain,Workflow,MCP,深度学习,目标检测">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235B2EBF'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+/* ═══ 课程中心 ═══ */
+.cs-hero {
+  background: linear-gradient(135deg, #5B2EBF 0%, #3B82F6 100%);
+  padding: 84px 32px 56px; position: relative; overflow: hidden;
+}
+.cs-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.12), transparent 48%),
+              radial-gradient(circle at 82% 72%, rgba(255,255,255,.09), transparent 50%);
+}
+.cs-hero > * { position: relative; z-index: 1; }
+.cs-hero .hero-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.cs-hero h1 { font-size: 38px; color: #fff; margin-bottom: 14px; letter-spacing: -.5px; }
+.cs-hero p { font-size: 16px; color: rgba(255,255,255,.92); max-width: 640px; margin: 0 auto 24px; line-height: 1.8; }
+
+.cs-userbar {
+  max-width: 1280px; margin: -32px auto 0; padding: 0 32px;
+  position: relative; z-index: 2;
+}
+.cs-userbar-inner {
+  background: #fff; border-radius: 14px; padding: 16px 22px;
+  box-shadow: 0 8px 28px rgba(15,23,42,.12); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.cs-userbar .who { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); }
+.cs-userbar .who b { color: var(--ink); }
+.cs-plan-badge {
+  display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 12px;
+  font-weight: 700; color: #fff; margin-left: 8px;
+}
+.cs-plan-free { background: #94A3B8; }
+.cs-plan-standard { background: #8B5CF6; }
+.cs-plan-flagship { background: #5B2EBF; }
+.cs-userbar .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.cs-btn {
+  padding: 9px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; border: none; font-family: inherit; transition: all .22s;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.cs-btn-primary { background: linear-gradient(135deg, #5B2EBF, #3B82F6); color: #fff; }
+.cs-btn-primary:hover { opacity: .92; transform: translateY(-1px); color: #fff; }
+.cs-btn-ghost { background: #F3F4F6; color: #334155; }
+.cs-btn-ghost:hover { background: #E8EAF0; color: #334155; }
+
+/* 筛选栏 */
+.cs-filters {
+  max-width: 1280px; margin: 32px auto 0; padding: 0 32px;
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+.cs-filter {
+  padding: 8px 18px; border-radius: 20px; font-size: 13.5px; font-weight: 600;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2);
+  cursor: pointer; transition: all .22s; font-family: inherit;
+}
+.cs-filter:hover { border-color: var(--purple); color: var(--purple-deep); }
+.cs-filter.active { background: linear-gradient(135deg, #5B2EBF, #3B82F6); color: #fff; border-color: transparent; }
+.cs-filter-sep { width: 1px; height: 22px; background: var(--line); margin: 0 6px; }
+
+/* 课程网格 */
+.cs-grid {
+  max-width: 1280px; margin: 28px auto 0; padding: 0 32px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px;
+}
+.cs-card {
+  background: #fff; border-radius: 16px; border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
+  transition: all .28s;
+}
+.cs-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.cs-card.locked { border-style: dashed; }
+.cs-card-head {
+  padding: 22px 24px 18px; border-bottom: 1px solid var(--line);
+  display: flex; gap: 14px; align-items: flex-start;
+  background: linear-gradient(180deg, rgba(91,46,191,.04), transparent);
+}
+.cs-card-icon {
+  width: 52px; height: 52px; border-radius: 13px; font-size: 25px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(91,46,191,.12), rgba(59,130,246,.12));
+  display: flex; align-items: center; justify-content: center;
+}
+.cs-card-head .tt { flex: 1; min-width: 0; }
+.cs-card-head h3 { font-size: 17px; color: var(--ink); margin-bottom: 4px; font-weight: 700; line-height: 1.4; }
+.cs-card-head .st { font-size: 12.5px; color: var(--gray); line-height: 1.6; }
+.cs-card-body { padding: 18px 24px; flex: 1; }
+.cs-card-body .desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.8; margin-bottom: 14px; }
+.cs-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.cs-meta span {
+  font-size: 11.5px; padding: 3px 10px; border-radius: 20px;
+  background: #F3F4F6; color: var(--ink-2); font-weight: 600;
+}
+.cs-meta .lvl-beginner { background: #DCFCE7; color: #15803D; }
+.cs-meta .lvl-intermediate { background: #FEF3C7; color: #B45309; }
+.cs-meta .lvl-advanced { background: #FEE2E2; color: #B91C1C; }
+.cs-meta .lock { background: #F1F5F9; color: #64748B; }
+.cs-meta .enrolled { background: #DBEAFE; color: #1D4ED8; }
+.cs-card-foot {
+  padding: 14px 24px 20px; display: flex; gap: 10px; align-items: center;
+  border-top: 1px solid var(--line); background: #FCFCFD;
+}
+.cs-progress { flex: 1; font-size: 12px; color: var(--gray); }
+.cs-progress-bar { height: 5px; background: #E8EAF0; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+.cs-progress-bar i { display: block; height: 100%; background: linear-gradient(90deg, #5B2EBF, #3B82F6); border-radius: 3px; }
+
+/* 锁定遮罩 */
+.cs-lock-tip {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px;
+  font-size: 12.5px; color: #92400E; line-height: 1.6; margin-top: 12px;
+}
+
+/* 课时列表 */
+.cs-lessons { margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.cs-lesson {
+  display: flex; align-items: flex-start; gap: 10px; padding: 9px 0;
+  font-size: 13px; color: var(--ink-2); border-bottom: 1px solid #F5F6F8;
+}
+.cs-lesson:last-child { border-bottom: none; }
+.cs-lesson .lk {
+  width: 22px; height: 22px; border-radius: 6px; font-size: 11px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+  background: #F3F4F6; color: #64748B;
+}
+.cs-lesson .lt { flex: 1; min-width: 0; }
+.cs-lesson .ld { font-size: 11.5px; color: var(--gray); margin-top: 2px; }
+
+/* 空态 / 登录引导 */
+.cs-empty { text-align: center; padding: 70px 20px; color: var(--gray); }
+.cs-empty .em-icon { font-size: 54px; margin-bottom: 16px; }
+.cs-empty h3 { font-size: 19px; color: var(--ink); margin-bottom: 8px; }
+.cs-empty p { font-size: 14px; margin-bottom: 22px; line-height: 1.8; }
+.cs-login-cta {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px;
+  border-radius: 11px; background: linear-gradient(135deg, #5B2EBF, #3B82F6);
+  color: #fff; font-size: 15px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 8px 20px rgba(91,46,191,.28);
+}
+.cs-login-cta:hover { color: #fff; transform: translateY(-2px); }
+.cs-banner {
+  max-width: 1280px; margin: 20px auto 0; padding: 0 32px;
+}
+.cs-banner-in {
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border: 1px solid #FDE68A;
+  border-radius: 12px; padding: 16px 20px; font-size: 13.5px; color: #92400E;
+  display: flex; align-items: center; gap: 12px; line-height: 1.7;
+}
+</style>
+</head>
+<body class="has-statusbar">
+
+<div id="top-status-bar" class="site-statusbar">
+  <span id="status-text">💎 未登录 · 访问全部资源需会员</span>
+  <a href="login.html">👤 登录 / 注册</a>
+</div>
+
+<nav class="navbar" id="site-nav">
+  <div class="nav-container">
+    <a class="nav-logo" href="index.html">
+      <span class="logo-dot">M</span>
+      <span>MaxKB · FDE 教学</span>
+    </a>
+    <button class="hamburger" id="nav-hamburger" aria-label="展开菜单" aria-expanded="false">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">首页</a>
+      <a href="courses.html" class="active">课程中心</a>
+      <div class="nav-item has-drop">
+        <button class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">专题模块 <span class="caret">▾</span></button>
+        <div class="nav-drop">
+          <a href="dl-course.html"><b>深度学习专题</b><span>9 章讲解 + 7 大实验</span></a>
+          <a href="object-detection.html"><b>目标检测专题</b><span>30 篇论文精读 + 9 张架构图</span></a>
+          <a href="fde-knowledge.html"><b>FDE 知识库</b><span>6 大知识域 + 精选文章</span></a>
+          <a href="fde-skills.html"><b>FDE 技能图谱</b><span>能力矩阵与自评</span></a>
+          <a href="fde-jobs.html"><b>招聘需求</b><span>岗位画像与技能要求</span></a>
+        </div>
+      </div>
+      <div class="nav-item has-drop">
+        <button class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">资源 <span class="caret">▾</span></button>
+        <div class="nav-drop">
+          <a href="latest.html"><b>最新动态</b><span>课程与文章更新</span></a>
+          <a href="index.html#news"><b>教学文章</b><span>技术长文与实践记录</span></a>
+          <a href="index.html#download"><b>资料下载</b><span>课件 / 讲义 / 源码</span></a>
+        </div>
+      </div>
+      <a href="membership.html" class="nav-cta">会员价格</a>
+      <a href="solutions.html" class="nav-cta nav-cta-primary">企业服务</a>
+    </div>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="hero-inner">
+    <h1>课程中心</h1>
+    <p>
+      9 章主课体系 · 深度学习专题 · 目标检测专题 · 5 大企业场景实战包<br>
+      登录后查看完整课时列表，选择课程开始学习。
+    </p>
+    <div class="cs-stats" id="cs-stats"></div>
+  </div>
+</section>
+
+<div class="cs-userbar" id="cs-userbar" style="display:none">
+  <div class="cs-userbar-inner">
+    <div class="who" id="cs-who"></div>
+    <div class="acts">
+      <a href="student.html" class="cs-btn cs-btn-primary">📚 我的课程</a>
+      <a href="membership.html" class="cs-btn cs-btn-ghost">升级会员</a>
+      <button class="cs-btn cs-btn-ghost" id="cs-logout" type="button">退出</button>
+    </div>
+  </div>
+</div>
+
+<div class="cs-banner" id="cs-banner" style="display:none">
+  <div class="cs-banner-in" id="cs-banner-in"></div>
+</div>
+
+<div class="cs-filters">
+  <button class="cs-filter active" data-cat="all" type="button">全部课程</button>
+  <button class="cs-filter" data-cat="course" type="button">主课程</button>
+  <button class="cs-filter" data-cat="topic" type="button">专题</button>
+  <button class="cs-filter" data-cat="scenario" type="button">场景实战</button>
+  <span class="cs-filter-sep"></span>
+  <button class="cs-filter" data-enrolled="1" type="button">我选过的</button>
+</div>
+
+<div class="cs-grid" id="cs-grid">
+  <div class="cs-empty"><div class="em-icon">⏳</div><p>加载中...</p></div>
+</div>
+
+<section class="section" style="margin-top:60px">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">常见问题</div>
+      <h2>关于课程与会员</h2>
+    </div>
+    <div class="faq-list" style="max-width:820px;margin:0 auto">
+      <div class="faq-item">
+        <div class="faq-q">看不到课时列表怎么办？<span class="caret">▾</span></div>
+        <div class="faq-a">课程分为三档可见性：体验会员可见入门课，标准会员可见主课与大部分专题，旗舰会员可见全部（含目标检测专题）。<a href="membership.html">查看会员权益</a></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">选课之后在哪里学？<span class="faq-a" style="display:none"></span><span class="caret">▾</span></div>
+        <div class="faq-a">选课后进入<a href="student.html">我的课程</a>，可以看到课时清单、学习进度，并逐个标记完成。进度会自动同步到后台。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">课程可以退吗？<span class="caret">▾</span></div>
+        <div class="faq-a">课程支持「退课」操作，退课后不再占用名额，可重新选择。若已支付单独费用，联系小陶老师处理。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="nav-logo"><span class="logo-dot">M</span><span>MaxKB · FDE 教学</span></div>
+      <p>基于 1Panel-dev/MaxKB 的开源企业级智能体平台教学课程。理论 30% + 实操 50% + 场景 20% 三段式教学，配套课件、源码与部署文档。</p>
+      <div class="footer-contact">
+        <div>📧 邮箱：<a href="mailto:2949465671@qq.com">2949465671@qq.com</a></div>
+        <div>💬 微信：2949465671</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>课程</h4>
+      <a href="courses.html">课程中心</a>
+      <a href="student.html">我的课程</a>
+      <a href="index.html#course">课程总览</a>
+      <a href="syllabus.html">完整课程大纲</a>
+      <a href="membership.html">会员价格与权益</a>
+    </div>
+    <div class="footer-col">
+      <h4>专题与资源</h4>
+      <a href="dl-course.html">深度学习专题</a>
+      <a href="object-detection.html">目标检测专题</a>
+      <a href="latest.html">最新动态</a>
+      <a href="index.html#news">教学文章</a>
+      <a href="index.html#download">资料下载</a>
+    </div>
+    <div class="footer-col">
+      <h4>支持与合作</h4>
+      <a href="solutions.html">企业 AI 落地方案</a>
+      <a href="enterprise.html">企业服务</a>
+      <a href="cases.html">客户案例</a>
+      <a href="trial.html">预约演示</a>
+      <a href="faq.html">常见问题</a>
+    </div>
+  </div>
+  <div class="footer-trust">
+    <span class="ft-item">🛡 <b>7 天无理由退款</b></span>
+    <span class="ft-item">💬 <b>工作日 24h 答疑</b></span>
+    <span class="ft-item">🔒 <b>数据本地存储</b></span>
+  </div>
+  <div class="footer-legal">
+    <span>© 2026 小陶老师 · 由 AI 小 Q 辅助设计</span>
+    <span class="dot">·</span>
+    <a href="faq.html">购买须知</a>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/membership.js"></script>
+<script src="assets/js/script.js"></script>
+<script src="assets/js/chat-widget.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CAT_LABEL = { course: '主课程', topic: '专题', practice: '实验', scenario: '场景实战' };
+  var PLAN_LABEL = { free: '体验会员', standard: '标准会员', flagship: '旗舰会员' };
+  var LEVEL_LABEL = { beginner: '入门', intermediate: '进阶', advanced: '高级' };
+  var KIND_ICON = { video: '🎬', doc: '📄', code: '💻', practice: '🛠️', quiz: '📝' };
+
+  var state = { cat: 'all', enrolled: false, data: null };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function apiBase() {
+    var cfg = window.MAXKB_CONFIG || {};
+    return cfg.API_BASE || '';
+  }
+
+  async function loadCourses() {
+    var grid = document.getElementById('cs-grid');
+    grid.innerHTML = '<div class="cs-empty"><div class="em-icon">⏳</div><p>加载中...</p></div>';
+    try {
+      var base = apiBase();
+      var url = base + '/api/courses' + (state.enrolled ? '?enrolled=1' : '');
+      var res = await fetch(url, { headers: { Authorization: 'Bearer ' + (window.MAXKB_API_TOKEN.get() || '') } });
+      var data = await res.json();
+      if (!data.ok) throw new Error(data.error || '加载失败');
+      state.data = data;
+      renderUserBar(data);
+      renderStats(data);
+      renderCards(data);
+    } catch (e) {
+      grid.innerHTML = '<div class="cs-empty"><div class="em-icon">⚠️</div><h3>加载失败</h3><p>' + esc(e.message) + '</p></div>';
+    }
+  }
+
+  function renderUserBar(data) {
+    var bar = document.getElementById('cs-userbar');
+    if (!data.loggedIn) { bar.style.display = 'none'; return; }
+    bar.style.display = '';
+    var who = document.getElementById('cs-who');
+    who.innerHTML = '👤 <b>' + esc(data.userEmail || '已登录') + '</b>' +
+      (data.isAdmin ? ' <span class="cs-plan-badge cs-plan-flagship">管理员</span>' : '') +
+      '<span class="cs-plan-badge cs-plan-' + esc(data.plan) + '">' + esc(PLAN_LABEL[data.plan] || data.plan) + '</span>';
+
+    // 未登录时给登录引导横幅
+    var banner = document.getElementById('cs-banner');
+    var bin = document.getElementById('cs-banner-in');
+    if (!data.loggedIn) {
+      banner.style.display = '';
+      bin.innerHTML = '🔒 <div><b>登录后查看完整课程目录</b> —— 课程标题、课时列表与学习进度均需登录后查看。未登录仅显示课程概览。</div>';
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function renderStats(data) {
+    var el = document.getElementById('cs-stats');
+    if (!el) return;
+    var total = data.items.length;
+    var lessons = data.items.reduce(function (s, c) { return s + (c.lessons_count || 0); }, 0);
+    el.innerHTML =
+      '<div class="sol-stat"><b>' + total + '</b><span>门课程</span></div>' +
+      '<div class="sol-stat"><b>' + lessons + '</b><span>个课时</span></div>' +
+      '<div class="sol-stat"><b>3</b><span>档会员权限</span></div>';
+  }
+
+  function renderCards(data) {
+    var grid = document.getElementById('cs-grid');
+    var items = data.items.filter(function (c) {
+      if (state.cat !== 'all' && c.category !== state.cat) return false;
+      if (state.enrolled && !c.enrolled) return false;
+      return true;
+    });
+
+    if (!items.length) {
+      grid.innerHTML = '<div class="cs-empty"><div class="em-icon">📭</div><h3>没有符合条件的课程</h3>' +
+        '<p>' + (state.enrolled ? '你还没有选择课程，去「全部课程」里挑一门吧。' : '换个筛选条件试试。') + '</p></div>';
+      return;
+    }
+
+    grid.innerHTML = items.map(function (c) {
+      var locked = c.locked;
+      var canEnroll = !locked;
+      var meta = [];
+      meta.push('<span>' + esc(CAT_LABEL[c.category] || c.category) + '</span>');
+      meta.push('<span class="lvl-' + esc(c.level) + '">' + esc(LEVEL_LABEL[c.level] || c.level) + '</span>');
+      meta.push('<span>' + esc(c.lessons_count || 0) + ' 课时</span>');
+      if (c.duration) meta.push('<span>' + esc(c.duration) + '</span>');
+      if (locked) meta.push('<span class="lock">🔒 ' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '可见</span>');
+      if (c.enrolled) meta.push('<span class="enrolled">✓ 已选</span>');
+
+      var lessonsHtml = '';
+      if (locked) {
+        lessonsHtml = '<div class="cs-lock-tip">🔒 <div>该课程需 <b>' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) +
+          '</b> 权限才能查看课时内容。<a href="membership.html">查看会员权益 →</a></div></div>';
+      } else if (c.lessons && c.lessons.length) {
+        lessonsHtml = '<div class="cs-lessons">' + c.lessons.map(function (l, i) {
+          return '<div class="cs-lesson">' +
+            '<span class="lk">' + (i + 1) + '</span>' +
+            '<span class="lt">' + esc(l.title) +
+            (l.description ? '<span class="ld">' + esc(l.description) + '</span>' : '') +
+            '</span>' +
+            '<span class="ld">' + esc(KIND_ICON[l.kind] || '📄') + (l.duration ? ' ' + esc(l.duration) : '') + '</span>' +
+            '</div>';
+        }).join('') + '</div>';
+      }
+
+      var footHtml;
+      if (c.enrolled) {
+        footHtml = '<div class="cs-progress">进度 ' + (c.progress || 0) + '%' +
+          '<div class="cs-progress-bar"><i style="width:' + (c.progress || 0) + '%"></i></div></div>' +
+          '<a class="cs-btn cs-btn-primary" href="student.html">继续学习</a>';
+      } else if (locked) {
+        footHtml = '<a class="cs-btn cs-btn-primary" href="login.html?next=courses.html">' +
+          (data.loggedIn ? '升级解锁' : '登录查看') + '</a>';
+      } else {
+        footHtml = '<button class="cs-btn cs-btn-primary" data-enroll="' + esc(c.id) + '" type="button">选择课程</button>' +
+          (c.price > 0 ? '<span class="cs-progress">需单独购买 ¥' + c.price + '</span>' : '');
+      }
+
+      return '<div class="cs-card' + (locked ? ' locked' : '') + '">' +
+        '<div class="cs-card-head">' +
+          '<div class="cs-card-icon">' + esc(c.icon || '📘') + '</div>' +
+          '<div class="tt"><h3>' + esc(c.title) + '</h3>' +
+          (c.subtitle ? '<div class="st">' + esc(c.subtitle) + '</div>' : '') + '</div>' +
+        '</div>' +
+        '<div class="cs-card-body">' +
+          (c.description ? '<p class="desc">' + esc(c.description) + '</p>' : '') +
+          '<div class="cs-meta">' + meta.join('') + '</div>' +
+          lessonsHtml +
+        '</div>' +
+        '<div class="cs-card-foot">' + footHtml + '</div>' +
+      '</div>';
+    }).join('');
+
+    // 绑定选课按钮
+    grid.querySelectorAll('[data-enroll]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        b.disabled = true;
+        b.textContent = '提交中…';
+        try {
+          var res = await fetch(apiBase() + '/api/courses/' + b.getAttribute('data-enroll') + '/enroll', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + (window.MAXKB_API_TOKEN.get() || ''),
+            },
+          });
+          var data = await res.json();
+          if (!res.ok) {
+            if (res.status === 401) { location.href = 'login.html?next=courses.html'; return; }
+            if (res.status === 402) { alert(data.error + '\n\n需要：' + (data.required_plan || '') + '\n当前：' + (data.current_plan || '')); }
+            else alert(data.error || '选课失败');
+            b.disabled = false; b.textContent = '选择课程';
+            return;
+          }
+          alert('✅ 已选择《' + data.courseTitle + '》\n可到「我的课程」开始学习。');
+          loadCourses();
+        } catch (e) {
+          alert('选课失败：' + (e.message || '网络异常'));
+          b.disabled = false; b.textContent = '选择课程';
+        }
+      });
+    });
+  }
+
+  // 筛选
+  document.querySelectorAll('.cs-filter').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.hasAttribute('data-enrolled')) {
+        state.enrolled = !state.enrolled;
+        b.classList.toggle('active', state.enrolled);
+      } else {
+        state.cat = b.getAttribute('data-cat');
+        document.querySelectorAll('.cs-filter[data-cat]').forEach(function (x) {
+          x.classList.toggle('active', x.getAttribute('data-cat') === state.cat);
+        });
+      }
+      loadCourses();
+    });
+  });
+
+  document.getElementById('cs-logout').addEventListener('click', function () {
+    window.api.logout();
+    location.reload();
+  });
+
+  loadCourses();
+})();
+</script>
+</body>
+</html>

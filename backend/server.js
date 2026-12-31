@@ -18,6 +18,8 @@ import downloadRouter  from './routes/download.js';
 import dlCourseRouter from './routes/dl-course.js';
 import adminRouter     from './routes/admin.js';
 import chatRouter     from './routes/chat.js';
+import coursesRouter  from './routes/courses.js';
+import adminCoursesRouter from './routes/admin-courses.js';
 
 const app = express();
 
@@ -50,8 +52,11 @@ app.use('/api/aihot',     aihotRouter);
 app.use('/api/resources', resourcesRouter);
 app.use('/api/download',  downloadRouter);
 app.use('/api/dl-course', dlCourseRouter);
-app.use('/api/admin',     adminRouter);
 app.use('/api/chat',      chatRouter);
+app.use('/api/courses',   coursesRouter);
+app.use('/api/admin', adminCoursesRouter);  // ⚠️ 必须早于下方 adminRouter
+// 路由内部路径已是 /courses、/lessons，故挂载点用 /api/admin
+app.use('/api/admin',     adminRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
