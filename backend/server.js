@@ -17,6 +17,7 @@ import resourcesRouter from './routes/resources.js';
 import downloadRouter  from './routes/download.js';
 import dlCourseRouter from './routes/dl-course.js';
 import adminRouter     from './routes/admin.js';
+import chatRouter     from './routes/chat.js';
 
 const app = express();
 
@@ -50,6 +51,7 @@ app.use('/api/resources', resourcesRouter);
 app.use('/api/download',  downloadRouter);
 app.use('/api/dl-course', dlCourseRouter);
 app.use('/api/admin',     adminRouter);
+app.use('/api/chat',      chatRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
