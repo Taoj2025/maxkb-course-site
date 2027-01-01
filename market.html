@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程市场 · MaxKB FDE 教学</title>
+<meta name="description" content="课程市场：深度学习、目标检测、MaxKB FDE 实战等课程在线选学。免费课登录即学，旗舰专题支持单课购买。未登录可浏览课程概览与评价，登录后解锁完整课时与学习进度。">
+<meta property="og:title" content="课程市场 · MaxKB FDE 教学">
+<meta property="og:description" content="免费课登录即学，旗舰专题支持单课购买。登录后解锁完整课时与学习进度。">
+<meta property="og:image" content="https://taotaoedu.ltd/assets/images/courses/deep-learning.jpg">
+<meta property="og:url" content="https://taotaoedu.ltd/market.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://taotaoedu.ltd/market.html">
+<meta name="keywords" content="课程市场,深度学习课程,目标检测,MaxKB课程,PyTorch,在线学习,AI课程">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235B2EBF'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   课程市场 · Marketplace
+   设计参考 edu.tksai.com/market 的市场机制：
+     发现层（公开）→ 筛选 / 排序 / 社交证明 / 封面
+     交易层（登录）→ 课时 / 购买 / 进度
+   ═══════════════════════════════════════════════════════════ */
+
+.mk-hero {
+  background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 48%, #5B2EBF 100%);
+  padding: 72px 32px 88px; position: relative; overflow: hidden;
+}
+.mk-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,.13), transparent 46%),
+    radial-gradient(circle at 78% 68%, rgba(99,102,241,.22), transparent 52%),
+    radial-gradient(circle at 52% 108%, rgba(56,189,248,.14), transparent 46%);
+}
+.mk-hero > * { position: relative; z-index: 1; }
+.mk-hero-inner { max-width: 1280px; margin: 0 auto; }
+.mk-hero h1 { font-size: 40px; color: #fff; margin-bottom: 12px; letter-spacing: -.6px; font-weight: 800; }
+.mk-hero .sub { font-size: 16px; color: rgba(255,255,255,.9); max-width: 680px; line-height: 1.85; }
+
+/* 市场统计条 */
+.mk-stats {
+  max-width: 1280px; margin: -56px auto 0; padding: 0 32px;
+  position: relative; z-index: 2;
+}
+.mk-stats-inner {
+  background: #fff; border-radius: 16px; padding: 22px 26px;
+  box-shadow: 0 12px 36px rgba(15,23,42,.14); border: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;
+}
+.mk-stat { text-align: center; padding: 6px 10px; position: relative; }
+.mk-stat + .mk-stat::before {
+  content: ''; position: absolute; left: 0; top: 18%; height: 64%;
+  width: 1px; background: var(--line);
+}
+.mk-stat b { display: block; font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.25; letter-spacing: -.5px; }
+.mk-stat b .u { font-size: 14px; font-weight: 600; color: var(--gray); margin-left: 2px; }
+.mk-stat span { font-size: 12.5px; color: var(--gray); }
+
+/* 主体布局 */
+.mk-body { max-width: 1280px; margin: 0 auto; padding: 34px 32px 80px; display: grid; grid-template-columns: 250px 1fr; gap: 30px; align-items: start; }
+
+/* 侧栏筛选 */
+.mk-side { position: sticky; top: 84px; }
+.mk-filter-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.mk-filter-title {
+  font-size: 12px; font-weight: 800; color: var(--ink); text-transform: uppercase;
+  letter-spacing: .8px; margin-bottom: 12px; display: flex; align-items: center; gap: 7px;
+}
+.mk-filter-title::before { content: ''; width: 3px; height: 13px; background: linear-gradient(180deg,#5B2EBF,#3B82F6); border-radius: 2px; }
+.mk-opts { display: flex; flex-direction: column; gap: 3px; }
+.mk-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 8px; font-size: 13.5px; color: var(--ink-2);
+  cursor: pointer; transition: all .18s; border: none; background: none; width: 100%;
+  text-align: left; font-family: inherit;
+}
+.mk-opt:hover { background: #F4F2FF; color: var(--purple-deep); }
+.mk-opt.active { background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; font-weight: 600; }
+.mk-opt .c { font-size: 11.5px; opacity: .72; font-variant-numeric: tabular-nums; }
+.mk-opt.active .c { opacity: .9; }
+
+.mk-tagcloud { display: flex; flex-wrap: wrap; gap: 6px; }
+.mk-tag {
+  padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  background: #F3F4F6; color: var(--ink-2); cursor: pointer; border: 1px solid transparent;
+  transition: all .18s; font-family: inherit;
+}
+.mk-tag:hover { border-color: var(--purple); color: var(--purple-deep); }
+.mk-tag.active { background: #5B2EBF; color: #fff; border-color: #5B2EBF; }
+
+.mk-search {
+  width: 100%; padding: 9px 13px; border-radius: 9px; border: 1px solid var(--line);
+  font-size: 13.5px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.mk-search:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,46,191,.1); }
+
+/* 顶部工具条 */
+.mk-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.mk-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.mk-tab {
+  padding: 7px 15px; border-radius: 20px; font-size: 13.5px; font-weight: 600;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2);
+  cursor: pointer; transition: all .2s; font-family: inherit;
+}
+.mk-tab:hover { border-color: var(--purple); color: var(--purple-deep); }
+.mk-tab.active { background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; border-color: transparent; }
+.mk-sorts { display: flex; gap: 4px; background: #F3F4F6; padding: 4px; border-radius: 22px; }
+.mk-sort {
+  padding: 6px 13px; border-radius: 18px; font-size: 13px; font-weight: 600;
+  background: none; border: none; color: var(--ink-2); cursor: pointer; font-family: inherit;
+  transition: all .18s; white-space: nowrap;
+}
+.mk-sort.active { background: #fff; color: var(--purple-deep); box-shadow: 0 1px 4px rgba(15,23,42,.1); }
+
+/* 登录横幅 */
+.mk-banner {
+  border-radius: 14px; padding: 16px 20px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  font-size: 14px; line-height: 1.7;
+}
+.mk-banner-guest { background: linear-gradient(120deg,#FEF3C7,#FDE68A); border: 1px solid #FCD34D; color: #78350F; }
+.mk-banner-user  { background: linear-gradient(120deg,#E0E7FF,#C7D2FE); border: 1px solid #A5B4FC; color: #312E81; }
+.mk-banner .bd { flex: 1; min-width: 220px; }
+.mk-banner b { font-weight: 800; }
+
+/* 卡片网格 */
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+
+.mk-card {
+  background: #fff; border-radius: 16px; border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column;
+  transition: all .28s; cursor: pointer;
+}
+.mk-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #D8CCF5; }
+
+.mk-cover { position: relative; aspect-ratio: 16/9; overflow: hidden; background: linear-gradient(135deg,#312E81,#5B2EBF); }
+.mk-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+.mk-card:hover .mk-cover img { transform: scale(1.045); }
+.mk-cover .ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.04) 40%, rgba(0,0,0,.55)); }
+
+.mk-price-tag {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  padding: 5px 13px; border-radius: 20px; font-size: 13px; font-weight: 800;
+  backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(0,0,0,.2);
+}
+.mk-price-free { background: rgba(255,255,255,.94); color: #15803D; }
+.mk-price-paid { background: linear-gradient(135deg,#F97316,#EF4444); color: #fff; }
+
+.mk-flags { position: absolute; top: 12px; left: 12px; z-index: 2; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.mk-flag {
+  padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  background: rgba(15,23,42,.72); color: #fff; backdrop-filter: blur(6px);
+}
+.mk-flag-owned { background: linear-gradient(135deg,#10B981,#059669); }
+.mk-flag-lock  { background: rgba(15,23,42,.72); }
+
+.mk-statsbar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 9px 14px; display: flex; gap: 14px; align-items: center;
+  color: rgba(255,255,255,.94); font-size: 11.5px; font-weight: 600;
+}
+.mk-statsbar span { display: inline-flex; align-items: center; gap: 4px; }
+.mk-statsbar .rating { color: #FCD34D; }
+
+.mk-body-area { padding: 16px 18px 14px; flex: 1; display: flex; flex-direction: column; }
+.mk-cat {
+  font-size: 11px; font-weight: 700; color: var(--purple); text-transform: uppercase;
+  letter-spacing: .6px; margin-bottom: 5px;
+}
+.mk-body-area h3 { font-size: 16.5px; color: var(--ink); font-weight: 700; line-height: 1.42; margin-bottom: 6px; }
+.mk-desc {
+  font-size: 13px; color: var(--ink-2); line-height: 1.7; margin-bottom: 11px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.mk-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.mk-meta span {
+  font-size: 11.5px; padding: 3px 9px; border-radius: 6px;
+  background: #F3F4F6; color: var(--ink-2); font-weight: 600;
+}
+.mk-meta .lv-beginner { background: #DCFCE7; color: #15803D; }
+.mk-meta .lv-intermediate { background: #FEF3C7; color: #B45309; }
+.mk-meta .lv-advanced { background: #FEE2E2; color: #B91C1C; }
+.mk-meta .plan { background: #EDE9FE; color: #6D28D9; }
+.mk-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+.mk-tagline { font-size: 11px; color: var(--gray); background: #F8FAFC; border: 1px solid var(--line); padding: 2px 8px; border-radius: 5px; }
+
+.mk-foot {
+  padding: 12px 18px 16px; border-top: 1px solid var(--line); background: #FCFCFD;
+  display: flex; gap: 9px; align-items: center;
+}
+.mk-btn {
+  padding: 9px 17px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; border: none; font-family: inherit; transition: all .22s;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap;
+}
+.mk-btn-primary { background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; }
+.mk-btn-primary:hover { opacity: .92; transform: translateY(-1px); color: #fff; box-shadow: 0 4px 12px rgba(91,46,191,.3); }
+.mk-btn-buy { background: linear-gradient(135deg,#F97316,#EF4444); color: #fff; }
+.mk-btn-buy:hover { opacity: .92; transform: translateY(-1px); color: #fff; box-shadow: 0 4px 12px rgba(239,68,68,.3); }
+.mk-btn-ghost { background: #F3F4F6; color: #334155; }
+.mk-btn-ghost:hover { background: #E8EAF0; }
+.mk-btn-owned { background: #DCFCE7; color: #15803D; cursor: default; }
+.mk-foot .note { font-size: 11.5px; color: var(--gray); flex: 1; text-align: right; line-height: 1.5; }
+
+/* 空状态 */
+.mk-empty { grid-column: 1/-1; text-align: center; padding: 70px 20px; }
+.mk-empty .em { font-size: 46px; margin-bottom: 14px; opacity: .5; }
+.mk-empty h3 { font-size: 17px; color: var(--ink); margin-bottom: 8px; }
+.mk-empty p { color: var(--gray); font-size: 14px; }
+.mk-skel { grid-column: 1/-1; text-align: center; padding: 60px; color: var(--gray); }
+
+/* ── 课程详情抽屉 ── */
+.mk-drawer-mask {
+  position: fixed; inset: 0; background: rgba(15,23,42,.55); backdrop-filter: blur(3px);
+  z-index: 900; opacity: 0; pointer-events: none; transition: opacity .28s;
+}
+.mk-drawer-mask.open { opacity: 1; pointer-events: auto; }
+.mk-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(680px, 100%);
+  background: #fff; z-index: 901; transform: translateX(100%); transition: transform .32s cubic-bezier(.4,0,.2,1);
+  display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(0,0,0,.18);
+}
+.mk-drawer.open { transform: translateX(0); }
+.mk-drawer-head {
+  padding: 18px 24px; border-bottom: 1px solid var(--line); display: flex;
+  justify-content: space-between; align-items: flex-start; gap: 14px; flex-shrink: 0;
+}
+.mk-drawer-head h2 { font-size: 20px; color: var(--ink); font-weight: 800; line-height: 1.4; }
+.mk-drawer-head .sub { font-size: 13.5px; color: var(--gray); margin-top: 4px; line-height: 1.6; }
+.mk-x {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
+  background: #fff; cursor: pointer; font-size: 17px; color: var(--ink-2);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s;
+}
+.mk-x:hover { background: #F3F4F6; }
+.mk-drawer-body { flex: 1; overflow-y: auto; padding: 22px 24px; }
+.mk-drawer-foot {
+  padding: 15px 24px; border-top: 1px solid var(--line); background: #FCFCFD;
+  display: flex; gap: 10px; align-items: center; flex-shrink: 0;
+}
+
+.mk-cover-lg { border-radius: 12px; overflow: hidden; margin-bottom: 18px; aspect-ratio: 16/9; background: #312E81; }
+.mk-cover-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.mk-sec-title {
+  font-size: 13px; font-weight: 800; color: var(--ink); margin: 22px 0 11px;
+  display: flex; align-items: center; gap: 8px; letter-spacing: .3px;
+}
+.mk-sec-title::before { content: ''; width: 3px; height: 13px; background: linear-gradient(180deg,#5B2EBF,#3B82F6); border-radius: 2px; }
+.mk-rich { font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+.mk-rich strong { color: var(--ink); }
+
+.mk-lesson { display: flex; gap: 11px; padding: 11px 13px; border-radius: 9px; align-items: flex-start; transition: background .18s; }
+.mk-lesson:hover { background: #F8FAFC; }
+.mk-lesson .num {
+  width: 23px; height: 23px; border-radius: 6px; background: #EDE9FE; color: #6D28D9;
+  font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.mk-lesson.done .num { background: #DCFCE7; color: #15803D; }
+.mk-lesson .lt { flex: 1; min-width: 0; }
+.mk-lesson .lt b { font-size: 13.5px; color: var(--ink); font-weight: 600; display: block; line-height: 1.5; }
+.mk-lesson .lt .ld { font-size: 12px; color: var(--gray); line-height: 1.6; margin-top: 2px; }
+.mk-lesson .lr { font-size: 11.5px; color: var(--gray); flex-shrink: 0; white-space: nowrap; }
+
+.mk-lockbox {
+  background: linear-gradient(135deg,#FEF3C7,#FDE68A); border: 1px solid #FCD34D;
+  border-radius: 12px; padding: 20px 22px; text-align: center;
+}
+.mk-lockbox .ic { font-size: 30px; margin-bottom: 9px; }
+.mk-lockbox h4 { font-size: 15.5px; color: #78350F; font-weight: 800; margin-bottom: 7px; }
+.mk-lockbox p { font-size: 13px; color: #92400E; line-height: 1.75; margin-bottom: 15px; }
+.mk-lockbox .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.mk-notice {
+  background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px;
+  padding: 13px 15px; font-size: 13px; color: #1E40AF; line-height: 1.7; margin-bottom: 16px;
+}
+.mk-notice.warn { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+
+/* 订单弹窗 */
+.mk-modal-mask {
+  position: fixed; inset: 0; background: rgba(15,23,42,.6); z-index: 950;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.mk-modal-mask.open { opacity: 1; pointer-events: auto; }
+.mk-modal {
+  background: #fff; border-radius: 16px; max-width: 420px; width: 100%;
+  padding: 28px; text-align: center; transform: scale(.94); transition: transform .25s;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+.mk-modal-mask.open .mk-modal { transform: scale(1); }
+.mk-modal .ic { font-size: 40px; margin-bottom: 12px; }
+.mk-modal h3 { font-size: 19px; color: var(--ink); font-weight: 800; margin-bottom: 9px; }
+.mk-modal p { font-size: 13.5px; color: var(--ink-2); line-height: 1.75; margin-bottom: 8px; }
+.mk-modal .ordno {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+  background: #F8FAFC; border: 1px dashed var(--line); border-radius: 8px;
+  padding: 9px 12px; margin: 13px 0; color: var(--ink-2); word-break: break-all;
+}
+.mk-modal .price-big { font-size: 30px; font-weight: 800; color: #EF4444; margin: 10px 0; }
+.mk-modal .acts { display: flex; gap: 10px; margin-top: 18px; }
+.mk-modal .acts .mk-btn { flex: 1; }
+
+/* toast */
+.mk-toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(24px);
+  background: #1E293B; color: #fff; padding: 12px 22px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; z-index: 999; opacity: 0; pointer-events: none;
+  transition: all .28s; box-shadow: 0 10px 30px rgba(0,0,0,.3); max-width: 90vw; text-align: center;
+}
+.mk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.mk-toast.ok { background: #059669; }
+.mk-toast.err { background: #DC2626; }
+
+/* 响应式 */
+@media (max-width: 980px) {
+  .mk-body { grid-template-columns: 1fr; }
+  .mk-side { position: static; }
+  .mk-filter-box { margin-bottom: 12px; }
+  .mk-hero { padding: 54px 20px 74px; }
+  .mk-hero h1 { font-size: 30px; }
+  .mk-stats, .mk-body { padding-left: 20px; padding-right: 20px; }
+  .mk-stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .mk-stat:nth-child(3)::before { display: none; }
+}
+@media (max-width: 560px) {
+  .mk-grid { grid-template-columns: 1fr; }
+  .mk-stats-inner { grid-template-columns: 1fr 1fr; }
+  .mk-banner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="site-nav">
+  <div class="nav-container">
+    <a class="nav-logo" href="index.html">
+      <span class="logo-dot">M</span>
+      <span>MaxKB · FDE 教学</span>
+    </a>
+    <button class="hamburger" id="nav-hamburger" aria-label="展开菜单">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">首页</a>
+      <a href="market.html" class="active">课程市场</a>
+      <a href="courses.html">课程中心</a>
+      <a href="student.html">我的课程</a>
+      <a href="membership.html">会员</a>
+      <a href="login.html" id="nav-login">登录</a>
+    </div>
+  </div>
+</nav>
+
+<section class="mk-hero">
+  <div class="mk-hero-inner">
+    <h1>课程市场</h1>
+    <p class="sub">免费课登录即学，旗舰专题支持单课购买。全部课程配套可复现实验与源码包，学完即可在真实产线上复用。</p>
+  </div>
+</section>
+
+<div class="mk-stats">
+  <div class="mk-stats-inner" id="mk-stats">
+    <div class="mk-stat"><b>—</b><span>在售课程</span></div>
+  </div>
+</div>
+
+<main class="mk-body">
+  <!-- ── 侧栏筛选 ── -->
+  <aside class="mk-side">
+    <div class="mk-filter-box">
+      <div class="mk-filter-title">搜索</div>
+      <input type="search" class="mk-search" id="mk-q" placeholder="搜索课程名称或标签…">
+    </div>
+
+    <div class="mk-filter-box">
+      <div class="mk-filter-title">课程分类</div>
+      <div class="mk-opts" id="f-category"></div>
+    </div>
+
+    <div class="mk-filter-box">
+      <div class="mk-filter-title">难度层级</div>
+      <div class="mk-opts" id="f-level"></div>
+    </div>
+
+    <div class="mk-filter-box">
+      <div class="mk-filter-title">价格</div>
+      <div class="mk-opts" id="f-price"></div>
+    </div>
+
+    <div class="mk-filter-box">
+      <div class="mk-filter-title">标签</div>
+      <div class="mk-tagcloud" id="f-tags"></div>
+    </div>
+  </aside>
+
+  <!-- ── 右侧主区 ── -->
+  <section>
+    <div id="mk-banner"></div>
+
+    <div class="mk-toolbar">
+      <div class="mk-tabs">
+        <button class="mk-tab active" data-scope="all">全部课程</button>
+        <button class="mk-tab" data-scope="free">免费课</button>
+        <button class="mk-tab" data-scope="paid">付费专题</button>
+        <button class="mk-tab" data-scope="owned" id="tab-owned" style="display:none">我的课程</button>
+      </div>
+      <div class="mk-sorts" id="mk-sorts">
+        <button class="mk-sort active" data-sort="latest">最新</button>
+        <button class="mk-sort" data-sort="sales">销量</button>
+        <button class="mk-sort" data-sort="views">浏览量</button>
+        <button class="mk-sort" data-sort="popular">热门</button>
+      </div>
+    </div>
+
+    <div class="mk-grid" id="mk-grid">
+      <div class="mk-skel">加载中…</div>
+    </div>
+  </section>
+</main>
+
+<!-- ── 详情抽屉 ── -->
+<div class="mk-drawer-mask" id="mk-mask"></div>
+<aside class="mk-drawer" id="mk-drawer" aria-hidden="true">
+  <div class="mk-drawer-head">
+    <div style="flex:1;min-width:0">
+      <h2 id="dk-title">课程详情</h2>
+      <div class="sub" id="dk-sub"></div>
+    </div>
+    <button class="mk-x" id="dk-close" aria-label="关闭">✕</button>
+  </div>
+  <div class="mk-drawer-body" id="dk-body"></div>
+  <div class="mk-drawer-foot" id="dk-foot"></div>
+</aside>
+
+<!-- ── 订单弹窗 ── -->
+<div class="mk-modal-mask" id="mk-modal-mask">
+  <div class="mk-modal" id="mk-modal"></div>
+</div>
+
+<div class="mk-toast" id="mk-toast"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var CAT_LABEL = { course: '主课程', topic: '专题', practice: '实验', scenario: '场景实战' };
+  var PLAN_LABEL = { free: '体验会员', standard: '标准会员', flagship: '旗舰会员' };
+  var LEVEL_LABEL = { beginner: '入门', intermediate: '进阶', advanced: '高级' };
+  var KIND_ICON = { video: '🎬', doc: '📄', code: '💻', practice: '🛠️', quiz: '📝' };
+
+  var state = {
+    scope: 'all', category: 'all', level: 'all', price: 'all',
+    tag: 'all', sort: 'latest', q: ''
+  };
+  var meta = null;
+  var data = null;
+  var detail = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() { return (window.MAXKB_CONFIG || {}).API_BASE || ''; }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+
+  function toast(msg, kind) {
+    var el = document.getElementById('mk-toast');
+    el.textContent = msg;
+    el.className = 'mk-toast show' + (kind ? ' ' + kind : '');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.className = 'mk-toast'; }, 2800);
+  }
+
+  function fmtNum(n) {
+    n = Number(n) || 0;
+    if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + ' 万';
+    return String(n);
+  }
+
+  // ══════════════════════════════════════════════
+  // 加载筛选维度
+  // ══════════════════════════════════════════════
+  async function loadMeta() {
+    try {
+      var res = await fetch(apiBase() + '/api/market/meta');
+      meta = await res.json();
+      renderMeta();
+    } catch (e) { /* 元数据失败不阻塞列表 */ }
+  }
+
+  function optBtn(id, label, count, active) {
+    return '<button class="mk-opt' + (active ? ' active' : '') + '" data-f="' + esc(id) + '" data-v="' + esc(label) + '">' +
+      '<span>' + esc(label) + '</span>' +
+      (count != null ? '<span class="c">' + esc(count) + '</span>' : '') +
+      '</button>';
+  }
+
+  function renderMeta() {
+    if (!meta) return;
+
+    // 统计条
+    var st = meta.stats || {};
+    document.getElementById('mk-stats').innerHTML =
+      mkStat(st.total_courses, '在售课程') +
+      mkStat(st.total_lessons, '课时总量') +
+      mkStat(st.total_sales, '累计销量') +
+      mkStat(fmtNum(st.total_views), '累计浏览') +
+      mkStat(st.free_courses, '免费课程') +
+      mkStat(st.paid_courses, '付费专题');
+
+    // 分类
+    var cats = [{ id: 'all', count: (meta.stats.total_courses || 0) }].concat(meta.categories || []);
+    document.getElementById('f-category').innerHTML = cats.map(function (c) {
+      var label = c.id === 'all' ? '全部分类' : (CAT_LABEL[c.id] || c.id);
+      return optBtn('category', label, c.count, state.category === c.id);
+    }).join('');
+
+    // 难度
+    var levels = [{ id: 'all', name: '全部难度' }].concat(meta.levels || []);
+    document.getElementById('f-level').innerHTML = levels.map(function (l) {
+      return optBtn('level', l.name, null, state.level === l.id);
+    }).join('');
+
+    // 价格
+    document.getElementById('f-price').innerHTML =
+      optBtn('price', '全部价格', null, state.price === 'all') +
+      optBtn('price', '免费（会员权益内）', meta.stats.free_courses, state.price === 'free') +
+      optBtn('price', '需单独购买', meta.stats.paid_courses, state.price === 'paid');
+
+    // 标签
+    var tagWrap = document.getElementById('f-tags');
+    tagWrap.innerHTML = '<button class="mk-tag' + (state.tag === 'all' ? ' active' : '') + '" data-f="tag" data-v="all">全部</button>' +
+      (meta.tags || []).map(function (t) {
+        return '<button class="mk-tag' + (state.tag === t.tag ? ' active' : '') + '" data-f="tag" data-v="' + esc(t.tag) + '">' +
+          esc(t.tag) + ' <span style="opacity:.6">' + t.count + '</span></button>';
+      }).join('');
+
+    bindFilterEvents();
+  }
+
+  function mkStat(v, label) {
+    return '<div class="mk-stat"><b>' + esc(v == null ? 0 : v) + '</b><span>' + esc(label) + '</span></div>';
+  }
+
+  function bindFilterEvents() {
+    document.querySelectorAll('[data-f]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        var v = b.getAttribute('data-v');
+        if (f === 'category' || f === 'level' || f === 'price' || f === 'tag') {
+          state[f] = v;
+        }
+        renderMeta();
+        loadCourses();
+      });
+    });
+  }
+
+  // ══════════════════════════════════════════════
+  // 加载课程
+  // ══════════════════════════════════════════════
+  async function loadCourses() {
+    var grid = document.getElementById('mk-grid');
+    grid.innerHTML = '<div class="mk-skel">加载中…</div>';
+    try {
+      var params = new URLSearchParams();
+      if (state.scope === 'free') params.set('price', 'free');
+      if (state.scope === 'paid') params.set('price', 'paid');
+      if (state.scope === 'owned') params.set('enrolled', '1');
+      if (state.category !== 'all') params.set('category', state.category);
+      if (state.level !== 'all') params.set('level', state.level);
+      if (state.tag !== 'all') params.set('tag', state.tag);
+      if (state.q) params.set('q', state.q);
+      params.set('sort', state.sort);
+
+      var res = await fetch(apiBase() + '/api/market/courses?' + params.toString(), { headers: authHeaders() });
+      var d = await res.json();
+      if (!d.ok) throw new Error(d.error || '加载失败');
+      data = d;
+      renderBanner(d);
+      renderCards(d);
+    } catch (e) {
+      grid.innerHTML = '<div class="mk-empty"><div class="em">⚠️</div><h3>加载失败</h3><p>' + esc(e.message) + '</p></div>';
+    }
+  }
+
+  function renderBanner(d) {
+    var el = document.getElementById('mk-banner');
+    var ownedTab = document.getElementById('tab-owned');
+    if (d.loggedIn) {
+      ownedTab.style.display = '';
+      el.className = 'mk-banner mk-banner-user';
+      el.innerHTML =
+        '<div class="bd">👤 已登录：<b>' + esc(d.userEmail || '用户') + '</b> · 会员等级 <b>' +
+        esc(PLAN_LABEL[d.plan] || d.plan || '体验会员') + '</b> —— 可解锁对应权限的完整课时与源码包。</div>' +
+        '<a class="mk-btn mk-btn-ghost" href="student.html">我的学习中心 →</a>';
+    } else {
+      el.className = 'mk-banner mk-banner-guest';
+      el.innerHTML =
+        '<div class="bd">🔒 <b>登录后可见完整内容</b> —— 当前为访客浏览：可查看课程封面、目录概览、评价与销量；课时列表、源码包与学习进度需登录后查看。</div>' +
+        '<a class="mk-btn mk-btn-primary" href="login.html?next=market.html">登录 / 注册</a>';
+    }
+  }
+
+  function renderCards(d) {
+    var grid = document.getElementById('mk-grid');
+    var items = d.items || [];
+    if (!items.length) {
+      grid.innerHTML = '<div class="mk-empty"><div class="em">📭</div><h3>没有符合条件的课程</h3>' +
+        '<p>' + (state.scope === 'owned' ? '你还没有选择任何课程，去「全部课程」逛逛吧。' : '换个筛选条件试试。') + '</p></div>';
+      return;
+    }
+
+    grid.innerHTML = items.map(function (c) {
+      var cover = c.cover_url
+        ? '<img src="' + esc(c.cover_url) + '" alt="' + esc(c.title) + '" loading="lazy" onerror="this.style.display=\'none\'">'
+        : '';
+
+      var priceTag = c.price > 0
+        ? '<div class="mk-price-tag mk-price-paid">¥' + c.price + '</div>'
+        : '<div class="mk-price-tag mk-price-free">免费</div>';
+
+      var flags = '';
+      if (c.owned || c.paid) flags += '<div class="mk-flag mk-flag-owned">✓ 已拥有</div>';
+      else if (c.locked) flags += '<div class="mk-flag mk-flag-lock">🔒 ' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '</div>';
+
+      var meta = [];
+      meta.push('<span class="lv-' + esc(c.level) + '">' + esc(LEVEL_LABEL[c.level] || c.level) + '</span>');
+      meta.push('<span>' + esc(c.lessons_count || 0) + ' 课时</span>');
+      if (c.duration) meta.push('<span>' + esc(c.duration) + '</span>');
+      if (c.price === 0 && c.min_plan === 'free') meta.push('<span class="plan">永久免费</span>');
+      else if (c.price === 0) meta.push('<span class="plan">' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '权益内</span>');
+
+      var tags = (c.tags || []).slice(0, 3).map(function (t) {
+        return '<span class="mk-tagline">' + esc(t) + '</span>';
+      }).join('');
+
+      var foot;
+      if (c.owned || c.paid) {
+        foot = '<a class="mk-btn mk-btn-owned" href="student.html">继续学习</a>' +
+          '<span class="note">进度 ' + esc(c.progress || 0) + '%</span>';
+      } else if (c.price > 0) {
+        // 付费课：登录引导 + 购买引导（无论登录与否都先引导登录，简化路径）
+        foot = (d.loggedIn
+          ? '<button class="mk-btn mk-btn-buy" data-buy="' + esc(c.id) + '">立即购买 ¥' + esc(c.price) + '</button>'
+          : '<a class="mk-btn mk-btn-buy" href="login.html?next=market.html">登录后购买 ¥' + esc(c.price) + '</a>') +
+          '<span class="note">' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '可直接解锁</span>';
+      } else if (c.min_plan === 'free') {
+        // 真正免费（free 门槛）：登录即学 —— 这是漏斗入口，必须突出「注册即学」
+        foot = (d.loggedIn
+          ? '<button class="mk-btn mk-btn-primary" data-enroll="' + esc(c.id) + '">加入我的课程</button>'
+          : '<a class="mk-btn mk-btn-primary" href="login.html?next=market.html">免费学习</a>') +
+          '<span class="note">注册即学 · 永久免费</span>';
+      } else if (!d.loggedIn) {
+        // 会员权益内：登录后按等级解锁
+        foot = '<a class="mk-btn mk-btn-primary" href="login.html?next=market.html">登录查看</a>' +
+          '<span class="note">需 ' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '</span>';
+      } else {
+        // 已登录但等级不足
+        foot = '<a class="mk-btn mk-btn-primary" href="membership.html">升级解锁</a>' +
+          '<span class="note">需 ' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '</span>';
+      }
+
+      return '<article class="mk-card" data-slug="' + esc(c.slug) + '">' +
+        '<div class="mk-cover">' + cover + '<div class="ov"></div>' + priceTag +
+          '<div class="mk-flags">' + flags + '</div>' +
+          '<div class="mk-statsbar">' +
+            '<span>🔥 已售 ' + fmtNum(c.sales) + '</span>' +
+            '<span>👁 ' + fmtNum(c.views) + '</span>' +
+            '<span class="rating">★ ' + Number(c.rating || 5).toFixed(1) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mk-body-area">' +
+          '<div class="mk-cat">' + esc(CAT_LABEL[c.category] || c.category) + '</div>' +
+          '<h3>' + esc(c.title) + '</h3>' +
+          (c.description ? '<p class="mk-desc">' + esc(c.description) + '</p>' : '') +
+          '<div class="mk-meta">' + meta.join('') + '</div>' +
+          (tags ? '<div class="mk-tags">' + tags + '</div>' : '') +
+        '</div>' +
+        '<div class="mk-foot">' + foot + '</div>' +
+      '</article>';
+    }).join('');
+
+    // 卡片点击 → 详情抽屉
+    grid.querySelectorAll('.mk-card').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('button, a')) return;
+        openDetail(card.getAttribute('data-slug'));
+      });
+    });
+
+    // 免费课选课
+    grid.querySelectorAll('[data-enroll]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        enroll(b.getAttribute('data-enroll'), b);
+      });
+    });
+
+    // 付费课购买
+    grid.querySelectorAll('[data-buy]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        createOrder(b.getAttribute('data-buy'));
+      });
+    });
+  }
+
+  // ══════════════════════════════════════════════
+  // 选课（免费）
+  // ══════════════════════════════════════════════
+  async function enroll(courseId, btn) {
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = '提交中…';
+    try {
+      var res = await fetch(apiBase() + '/api/market/orders', {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+        body: JSON.stringify({ courseId: courseId }),
+      });
+      var d = await res.json();
+      if (!res.ok) {
+        if (res.status === 401) { location.href = 'login.html?next=market.html'; return; }
+        if (res.status === 402) {
+          toast('会员等级不足：需要 ' + (PLAN_LABEL[d.required_plan] || d.required_plan), 'err');
+          btn.disabled = false; btn.textContent = old;
+          return;
+        }
+        throw new Error(d.error || '操作失败');
+      }
+      toast('✅ 已加入《' + d.courseTitle + '》，可在「我的课程」开始学习', 'ok');
+      loadCourses();
+    } catch (e) {
+      toast(e.message || '网络异常', 'err');
+      btn.disabled = false; btn.textContent = old;
+    }
+  }
+
+  // ══════════════════════════════════════════════
+  // 下单 + 支付
+  // ══════════════════════════════════════════════
+  async function createOrder(courseId) {
+    var res = await fetch(apiBase() + '/api/market/orders', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify({ courseId: courseId }),
+    });
+    var d = await res.json();
+    if (!res.ok) {
+      if (res.status === 401) { location.href = 'login.html?next=market.html'; return; }
+      toast(d.error || '下单失败', 'err');
+      return;
+    }
+    if (d.alreadyOwned || d.enrolled) {
+      toast('✅ 你已拥有该课程', 'ok');
+      loadCourses();
+      return;
+    }
+    if (d.alreadyPaid) {
+      toast('✅ 该课程已支付，订单号 ' + d.orderNo, 'ok');
+      return;
+    }
+    showPayModal(d);
+  }
+
+  function showPayModal(d) {
+    var mask = document.getElementById('mk-modal-mask');
+    var modal = document.getElementById('mk-modal');
+    modal.innerHTML =
+      '<div class="ic">🛒</div>' +
+      '<h3>确认订单</h3>' +
+      '<p>' + esc(d.courseTitle) + '</p>' +
+      '<div class="price-big">¥' + esc(d.price) + '</div>' +
+      '<div class="ordno">订单号 ' + esc(d.order.order_no) + '</div>' +
+      '<p style="font-size:12.5px;color:#64748B">点击「确认支付」即模拟完成支付并自动开通课程。接入真实支付网关后，此处将由网关回调完成开通。</p>' +
+      '<div class="acts">' +
+        '<button class="mk-btn mk-btn-ghost" id="pay-cancel">稍后再说</button>' +
+        '<button class="mk-btn mk-btn-buy" id="pay-confirm">确认支付</button>' +
+      '</div>';
+    mask.classList.add('open');
+
+    document.getElementById('pay-cancel').addEventListener('click', function () {
+      mask.classList.remove('open');
+    });
+    document.getElementById('pay-confirm').addEventListener('click', async function () {
+      var btn = this;
+      btn.disabled = true; btn.textContent = '支付中…';
+      try {
+        var res = await fetch(apiBase() + '/api/market/orders/' + encodeURIComponent(d.order.order_no) + '/pay', {
+          method: 'POST', headers: authHeaders(),
+        });
+        var r = await res.json();
+        if (!res.ok) throw new Error(r.error || '支付失败');
+        modal.innerHTML =
+          '<div class="ic">✅</div>' +
+          '<h3>支付成功</h3>' +
+          '<p>《' + esc(r.courseTitle) + '》已开通并加入你的课程。</p>' +
+          '<div class="ordno">订单号 ' + esc(r.orderNo) + '</div>' +
+          '<div class="acts"><a class="mk-btn mk-btn-primary" href="student.html">去学习 →</a></div>';
+        loadCourses();
+      } catch (e) {
+        modal.innerHTML =
+          '<div class="ic">⚠️</div><h3>支付失败</h3><p>' + esc(e.message) + '</p>' +
+          '<div class="acts"><button class="mk-btn mk-btn-ghost" id="pay-close">关闭</button></div>';
+        document.getElementById('pay-close').addEventListener('click', function () { mask.classList.remove('open'); });
+      }
+    });
+  }
+
+  // ══════════════════════════════════════════════
+  // 详情抽屉
+  // ══════════════════════════════════════════════
+  async function openDetail(slug) {
+    var drawer = document.getElementById('mk-drawer');
+    var mask = document.getElementById('mk-mask');
+    document.getElementById('dk-body').innerHTML = '<div class="mk-skel">加载中…</div>';
+    document.getElementById('dk-foot').innerHTML = '';
+    drawer.classList.add('open');
+    mask.classList.add('open');
+
+    try {
+      var res = await fetch(apiBase() + '/api/market/courses/' + encodeURIComponent(slug), { headers: authHeaders() });
+      detail = await res.json();
+      if (!detail.ok) throw new Error(detail.error || '加载失败');
+      renderDetail(detail);
+    } catch (e) {
+      document.getElementById('dk-body').innerHTML = '<div class="mk-empty"><div class="em">⚠️</div><p>' + esc(e.message) + '</p></div>';
+    }
+  }
+
+  function renderDetail(d) {
+    var c = d.course;
+    document.getElementById('dk-title').textContent = c.title;
+    document.getElementById('dk-sub').textContent = c.subtitle || '';
+
+    var body = document.getElementById('dk-body');
+    var html = '';
+
+    if (c.cover_url) {
+      html += '<div class="mk-cover-lg"><img src="' + esc(c.cover_url) + '" alt="' + esc(c.title) + '"></div>';
+    }
+
+    // 指标条
+    html += '<div class="mk-meta" style="margin-bottom:16px">' +
+      '<span class="lv-' + esc(c.level) + '">' + esc(LEVEL_LABEL[c.level] || c.level) + '</span>' +
+      '<span>' + esc(CAT_LABEL[c.category] || c.category) + '</span>' +
+      '<span>' + esc(c.lessons_count || 0) + ' 课时</span>' +
+      (c.duration ? '<span>' + esc(c.duration) + '</span>' : '') +
+      '<span>🔥 已售 ' + fmtNum(c.sales) + '</span>' +
+      '<span>👁 ' + fmtNum(c.views) + '</span>' +
+      '<span>★ ' + Number(c.rating || 5).toFixed(1) + ' (' + esc(c.ratingCount || 0) + ')</span>' +
+      '</div>';
+
+    if (c.tags && c.tags.length) {
+      html += '<div class="mk-tags" style="margin-bottom:18px">' +
+        c.tags.map(function (t) { return '<span class="mk-tagline">' + esc(t) + '</span>'; }).join('') + '</div>';
+    }
+
+    // 商业化案例链接（深度学习专题为样板课）
+    if (c.slug === 'deep-learning-special') {
+      html += '<div class="mk-notice" style="margin-bottom:16px">💼 <b>商业化案例：</b>这门课如何定价、如何设计付费墙、如何走完成交闭环 —— ' +
+        '<a href="case-deep-learning.html" style="color:#1D4ED8;font-weight:700;text-decoration:underline">查看完整拆解 →</a></div>';
+    }
+
+    // 付费墙
+    if (d.locked) {
+      html += '<div class="mk-lockbox">' +
+        '<div class="ic">🔒</div>' +
+        '<h4>' + (d.loggedIn ? '该课程需「' + esc(d.requiredPlanLabel) + '」权限' : '登录后查看完整课程内容') + '</h4>' +
+        '<p>' + (d.loggedIn
+          ? '你当前是「' + esc(PLAN_LABEL[d.plan] || d.plan) + '」。升级会员，或单独购买本课程（¥' + esc(c.price) + '）即可解锁全部 ' + esc(c.lessons_count) + ' 个课时。'
+          : '访客只能看到课程概览。登录后可查看完整课时列表、配套源码包与学习进度。') + '</p>' +
+        '<div class="acts">' +
+        (d.loggedIn
+          ? '<a class="mk-btn mk-btn-primary" href="membership.html">升级会员</a>' +
+            (c.price > 0 ? '<button class="mk-btn mk-btn-buy" data-buy="' + esc(c.id) + '">单独购买 ¥' + esc(c.price) + '</button>' : '')
+          : '<a class="mk-btn mk-btn-primary" href="login.html?next=market.html">登录 / 注册</a>') +
+        '</div></div>';
+    } else {
+      // 已解锁
+      if (c.description) {
+        html += '<div class="mk-sec-title">课程介绍</div>' +
+          '<div class="mk-rich">' + esc(c.description).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>') + '</div>';
+      }
+
+      if (d.lessons && d.lessons.length) {
+        html += '<div class="mk-sec-title">课程目录（' + d.lessons.length + ' 课时）</div>';
+        html += d.lessons.map(function (l, i) {
+          return '<div class="mk-lesson' + (l.completed ? ' done' : '') + '">' +
+            '<div class="num">' + (l.completed ? '✓' : (i + 1)) + '</div>' +
+            '<div class="lt"><b>' + esc(l.title) + '</b>' +
+            (l.description ? '<span class="ld">' + esc(l.description) + '</span>' : '') + '</div>' +
+            '<div class="lr">' + esc(KIND_ICON[l.kind] || '📄') + (l.duration ? ' ' + esc(l.duration) : '') + '</div>' +
+            '</div>';
+        }).join('');
+      }
+    }
+
+    body.innerHTML = html;
+
+    // 底部操作
+    var foot = document.getElementById('dk-foot');
+    var priceHtml = c.price > 0
+      ? '<div class="price-big" style="font-size:24px;margin:0">¥' + esc(c.price) + '</div>'
+      : '<div style="font-size:20px;font-weight:800;color:#15803D">免费</div>';
+
+    if (d.owned || d.paid) {
+      foot.innerHTML = priceHtml + '<a class="mk-btn mk-btn-primary" href="student.html">继续学习 →</a>';
+    } else if (!d.loggedIn) {
+      foot.innerHTML = priceHtml + '<a class="mk-btn mk-btn-primary" href="login.html?next=market.html">登录后查看 →</a>';
+    } else if (c.price > 0) {
+      foot.innerHTML = priceHtml + '<button class="mk-btn mk-btn-buy" id="dk-buy">立即购买</button>';
+    } else {
+      foot.innerHTML = priceHtml + '<button class="mk-btn mk-btn-primary" id="dk-enroll">加入我的课程</button>';
+    }
+
+    var buyBtn = document.getElementById('dk-buy');
+    if (buyBtn) buyBtn.addEventListener('click', function () { createOrder(c.id); });
+    var enBtn = document.getElementById('dk-enroll');
+    if (enBtn) enBtn.addEventListener('click', function () { enroll(c.id, enBtn); });
+
+    body.querySelectorAll('[data-buy]').forEach(function (b) {
+      b.addEventListener('click', function () { createOrder(b.getAttribute('data-buy')); });
+    });
+  }
+
+  function closeDetail() {
+    document.getElementById('mk-drawer').classList.remove('open');
+    document.getElementById('mk-mask').classList.remove('open');
+  }
+
+  // ══════════════════════════════════════════════
+  // 事件绑定
+  // ══════════════════════════════════════════════
+  document.getElementById('dk-close').addEventListener('click', closeDetail);
+  document.getElementById('mk-mask').addEventListener('click', closeDetail);
+  document.getElementById('mk-modal-mask').addEventListener('click', function (e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+
+  document.querySelectorAll('.mk-tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.mk-tab').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      state.scope = b.getAttribute('data-scope');
+      loadCourses();
+    });
+  });
+
+  document.querySelectorAll('.mk-sort').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.mk-sort').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      state.sort = b.getAttribute('data-sort');
+      loadCourses();
+    });
+  });
+
+  var qTimer;
+  document.getElementById('mk-q').addEventListener('input', function (e) {
+    clearTimeout(qTimer);
+    var v = e.target.value.trim();
+    qTimer = setTimeout(function () { state.q = v; loadCourses(); }, 320);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeDetail();
+      document.getElementById('mk-modal-mask').classList.remove('open');
+    }
+  });
+
+  // 登录态导航
+  try {
+    if (token()) {
+      var el = document.getElementById('nav-login');
+      if (el) { el.textContent = '退出'; el.href = '#'; el.addEventListener('click', function (e) { e.preventDefault(); window.api && window.api.logout(); location.href = 'index.html'; }); }
+    }
+  } catch (e) {}
+
+  loadMeta();
+  loadCourses();
+})();
+</script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

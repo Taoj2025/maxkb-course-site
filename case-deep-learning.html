@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深度学习课程商业化案例 · MaxKB FDE 教学</title>
+<meta name="description" content="深度学习专题商业化完整案例：从课程产品设计、定价策略、三档会员付费墙到市场漏斗与成交闭环的全链路拆解。含 ¥299 单课购买与免费引流课并行的双轨模型。">
+<meta property="og:title" content="深度学习课程商业化案例 · MaxKB FDE 教学">
+<meta property="og:description" content="深度学习专题商业化完整案例：产品设计、定价策略、付费墙、市场漏斗与成交闭环全链路拆解。">
+<meta property="og:image" content="https://taotaoedu.ltd/assets/images/courses/deep-learning.jpg">
+<meta property="og:url" content="https://taotaoedu.ltd/case-deep-learning.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://taotaoedu.ltd/case-deep-learning.html">
+<meta name="keywords" content="课程商业化,深度学习课程,定价策略,付费墙,转化漏斗,在线教育,知识付费">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235B2EBF'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+/* ═══ 商业化案例页 ═══ */
+.cs-hero {
+  background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 55%, #6D28D9 100%);
+  padding: 76px 32px 64px; position: relative; overflow: hidden;
+}
+.cs-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 24%, rgba(255,255,255,.13), transparent 46%),
+              radial-gradient(circle at 80% 72%, rgba(59,130,246,.2), transparent 50%);
+}
+.cs-hero > * { position: relative; z-index: 1; }
+.cs-hero-inner { max-width: 1000px; margin: 0 auto; }
+.cs-hero .tag {
+  display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3);
+  padding: 5px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 700;
+  color: #fff; margin-bottom: 16px; letter-spacing: .5px;
+}
+.cs-hero h1 { font-size: 36px; color: #fff; margin-bottom: 14px; font-weight: 800; letter-spacing: -.5px; line-height: 1.3; }
+.cs-hero p { font-size: 16px; color: rgba(255,255,255,.92); max-width: 720px; line-height: 1.85; }
+.cs-hero .cta-row { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+.cs-hero .cta {
+  padding: 11px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 700;
+  text-decoration: none; transition: all .22s; display: inline-flex; align-items: center; gap: 7px;
+}
+.cs-hero .cta-main { background: #fff; color: #4C1D95; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+.cs-hero .cta-main:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.26); }
+.cs-hero .cta-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.34); }
+.cs-hero .cta-ghost:hover { background: rgba(255,255,255,.24); }
+
+.cs-wrap { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
+
+/* KPI 条 */
+.cs-kpis {
+  margin: -34px auto 0; position: relative; z-index: 2;
+  background: #fff; border-radius: 16px; padding: 24px 28px;
+  box-shadow: 0 14px 40px rgba(15,23,42,.14); border: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+}
+.cs-kpi { text-align: center; padding: 6px; position: relative; }
+.cs-kpi + .cs-kpi::before { content: ''; position: absolute; left: 0; top: 16%; height: 68%; width: 1px; background: var(--line); }
+.cs-kpi b { display: block; font-size: 27px; font-weight: 800; color: var(--purple-deep); letter-spacing: -.5px; line-height: 1.2; }
+.cs-kpi span { font-size: 12.5px; color: var(--gray); }
+.cs-kpi em { font-style: normal; font-size: 11px; color: #94A3B8; display: block; margin-top: 3px; }
+
+.cs-section { padding: 54px 0; }
+.cs-section + .cs-section { border-top: 1px solid var(--line); }
+.cs-label {
+  display: inline-block; font-size: 12px; font-weight: 800; color: var(--purple);
+  letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px;
+}
+.cs-h2 { font-size: 27px; color: var(--ink); font-weight: 800; margin-bottom: 14px; letter-spacing: -.3px; line-height: 1.4; }
+.cs-h2 .hl { color: var(--purple-deep); }
+.cs-lead { font-size: 15.5px; color: var(--ink-2); line-height: 1.9; margin-bottom: 26px; max-width: 820px; }
+
+/* 产品定义 */
+.cs-product {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  overflow: hidden; display: grid; grid-template-columns: 300px 1fr; box-shadow: var(--shadow-sm);
+}
+.cs-product-cover { background: #312E81; }
+.cs-product-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-product-info { padding: 26px 28px; }
+.cs-product-info h3 { font-size: 22px; color: var(--ink); font-weight: 800; margin-bottom: 8px; }
+.cs-product-info .sub { font-size: 13.5px; color: var(--gray); margin-bottom: 16px; }
+.cs-product-info ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.cs-product-info li { font-size: 13.5px; color: var(--ink-2); padding-left: 24px; position: relative; line-height: 1.65; }
+.cs-product-info li::before { content: '✓'; position: absolute; left: 0; color: #10B981; font-weight: 800; }
+
+/* 三层定价 */
+.cs-price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cs-price {
+  background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 24px 22px;
+  position: relative; transition: all .25s;
+}
+.cs-price:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.cs-price.featured { border: 2px solid var(--purple); box-shadow: 0 10px 30px rgba(91,46,191,.16); }
+.cs-price .badge {
+  position: absolute; top: -11px; left: 22px; background: linear-gradient(135deg,#5B2EBF,#3B82F6);
+  color: #fff; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 20px;
+}
+.cs-price .role { font-size: 13px; font-weight: 800; color: var(--purple); margin-bottom: 6px; letter-spacing: .4px; }
+.cs-price .amt { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: -1px; line-height: 1.2; }
+.cs-price .amt small { font-size: 13px; font-weight: 500; color: var(--gray); letter-spacing: 0; }
+.cs-price .what { font-size: 13px; color: var(--gray); margin: 10px 0 16px; line-height: 1.6; }
+.cs-price ul { list-style: none; }
+.cs-price li { font-size: 13px; color: var(--ink-2); padding: 6px 0 6px 21px; position: relative; border-top: 1px dashed var(--line); line-height: 1.6; }
+.cs-price li:first-child { border-top: none; }
+.cs-price li::before { content: '·'; position: absolute; left: 7px; font-weight: 800; color: var(--purple); }
+.cs-price .gate {
+  margin-top: 16px; padding: 9px 12px; border-radius: 8px; font-size: 12px;
+  font-weight: 600; text-align: center; line-height: 1.5;
+}
+.gate-open { background: #DCFCE7; color: #15803D; }
+.gate-member { background: #EDE9FE; color: #6D28D9; }
+.gate-pay { background: #FEF3C7; color: #92400E; }
+
+/* 漏斗 */
+.cs-funnel { display: flex; flex-direction: column; gap: 10px; }
+.cs-funnel-row { display: grid; grid-template-columns: 130px 1fr 200px; gap: 14px; align-items: center; }
+.cs-funnel-row .fn { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.cs-funnel-bar { height: 42px; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; color: #fff; font-size: 13px; font-weight: 700; }
+.cs-funnel-row .desc { font-size: 12.5px; color: var(--gray); line-height: 1.6; }
+.cs-funnel-row:nth-child(1) .cs-funnel-bar { background: linear-gradient(90deg,#818CF8,#6366F1); }
+.cs-funnel-row:nth-child(2) .cs-funnel-bar { background: linear-gradient(90deg,#A78BFA,#8B5CF6); }
+.cs-funnel-row:nth-child(3) .cs-funnel-bar { background: linear-gradient(90deg,#C084FC,#A855F7); }
+.cs-funnel-row:nth-child(4) .cs-funnel-bar { background: linear-gradient(90deg,#F472B6,#DB2777); }
+.cs-funnel-row:nth-child(5) .cs-funnel-bar { background: linear-gradient(90deg,#FB923C,#EA580C); }
+
+/* 对比表 */
+.cs-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); font-size: 13.5px; }
+.cs-table th, .cs-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.cs-table thead th { background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; font-weight: 700; font-size: 13px; }
+.cs-table tbody tr:last-child td { border-bottom: none; }
+.cs-table tbody tr:hover { background: #FAFAFC; }
+.cs-table td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.cs-table .yes { color: #10B981; font-weight: 800; }
+.cs-table .no { color: #CBD5E1; font-weight: 800; }
+.cs-table .partial { color: #F59E0B; font-weight: 800; }
+.cs-table .hl-cell { background: #F5F3FF; font-weight: 700; color: var(--purple-deep); }
+
+/* 登录态决策树 */
+.cs-tree { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cs-tree-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; }
+.cs-tree-card .who { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.cs-tree-card .who .ic { font-size: 24px; }
+.cs-tree-card .who b { font-size: 15px; color: var(--ink); font-weight: 800; }
+.cs-tree-card .who .tier { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 700; }
+.tier-guest { background: #F1F5F9; color: #64748B; }
+.tier-free { background: #DCFCE7; color: #15803D; }
+.tier-vip { background: #EDE9FE; color: #6D28D9; }
+.cs-tree-card ul { list-style: none; }
+.cs-tree-card li { font-size: 13px; color: var(--ink-2); padding: 6px 0 6px 20px; position: relative; line-height: 1.65; }
+.cs-tree-card li::before { content: '▸'; position: absolute; left: 3px; color: var(--purple); font-weight: 800; }
+.cs-tree-card li.locked::before { content: '🔒'; font-size: 10px; }
+.cs-tree-card li.open::before { content: '✓'; color: #10B981; }
+.cs-tree-card .cta-btn {
+  margin-top: 14px; display: block; text-align: center; padding: 9px;
+  border-radius: 9px; font-size: 13px; font-weight: 700; text-decoration: none;
+  background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff;
+}
+.cs-tree-card .cta-btn:hover { opacity: .92; }
+
+/* 收益测算 */
+.cs-revenue { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 16px; }
+.cs-rev-card { background: linear-gradient(135deg,#1E1B4B,#4C1D95); border-radius: 14px; padding: 22px 20px; color: #fff; }
+.cs-rev-card .lb { font-size: 12.5px; color: rgba(255,255,255,.78); margin-bottom: 8px; }
+.cs-rev-card .v { font-size: 29px; font-weight: 800; letter-spacing: -.5px; }
+.cs-rev-card .s { font-size: 11.5px; color: rgba(255,255,255,.62); margin-top: 6px; line-height: 1.5; }
+.cs-note {
+  background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 11px;
+  padding: 14px 17px; font-size: 13px; color: #92400E; line-height: 1.8; margin-top: 20px;
+}
+.cs-note b { font-weight: 800; }
+
+/* 落地清单 */
+.cs-check { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.cs-check-item {
+  background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 15px 17px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.cs-check-item .ck {
+  width: 22px; height: 22px; border-radius: 6px; background: #DCFCE7; color: #15803D;
+  font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.cs-check-item b { font-size: 13.5px; color: var(--ink); font-weight: 700; display: block; margin-bottom: 3px; }
+.cs-check-item span { font-size: 12.5px; color: var(--gray); line-height: 1.6; }
+
+.cs-cta {
+  background: linear-gradient(135deg,#1E1B4B,#5B2EBF); border-radius: 18px;
+  padding: 44px 34px; text-align: center; color: #fff; margin: 10px 0 60px;
+}
+.cs-cta h2 { font-size: 25px; margin-bottom: 12px; font-weight: 800; }
+.cs-cta p { font-size: 15px; color: rgba(255,255,255,.88); max-width: 620px; margin: 0 auto 24px; line-height: 1.8; }
+.cs-cta .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cs-cta a { padding: 12px 26px; border-radius: 10px; font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.cs-cta .main { background: #fff; color: #4C1D95; }
+.cs-cta .ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.34); }
+
+@media (max-width: 900px) {
+  .cs-product { grid-template-columns: 1fr; }
+  .cs-product-cover { aspect-ratio: 16/9; }
+  .cs-price-grid, .cs-tree, .cs-check { grid-template-columns: 1fr; }
+  .cs-funnel-row { grid-template-columns: 1fr; gap: 6px; }
+  .cs-funnel-row .fn { font-size: 14px; }
+  .cs-kpis { grid-template-columns: repeat(2, 1fr); }
+  .cs-kpi:nth-child(3)::before { display: none; }
+  .cs-wrap, .cs-hero { padding-left: 20px; padding-right: 20px; }
+  .cs-hero h1 { font-size: 27px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="site-nav">
+  <div class="nav-container">
+    <a class="nav-logo" href="index.html">
+      <span class="logo-dot">M</span>
+      <span>MaxKB · FDE 教学</span>
+    </a>
+    <button class="hamburger" id="nav-hamburger" aria-label="展开菜单">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">首页</a>
+      <a href="market.html">课程市场</a>
+      <a href="courses.html">课程中心</a>
+      <a href="cases.html">客户案例</a>
+      <a href="enterprise.html">企业服务</a>
+      <a href="login.html" id="nav-login">登录</a>
+    </div>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="tag">💼 商业化案例 · 完整拆解</div>
+    <h1>深度学习专题<br>如何做成一门<span style="color:#C4B5FD;">能卖 ¥299</span> 的课</h1>
+    <p>这不是一份课程简介，而是一条可复用的知识产品商业链路：从产品定义、三档定价、双轨付费墙，到市场漏斗与成交闭环，逐层拆开讲清楚。</p>
+    <div class="cta-row">
+      <a href="market.html" class="cta cta-main">🛒 去课程市场看实物 →</a>
+      <a href="dl-course.html" class="cta cta-ghost">📚 查看课程内容</a>
+    </div>
+  </div>
+</section>
+
+<div class="cs-wrap">
+  <div class="cs-kpis">
+    <div class="cs-kpi"><b>9</b><span>课时</span><em>真实章目，非占位</em></div>
+    <div class="cs-kpi"><b>¥299</b><span>单课价格</span><em>标准会员同享</em></div>
+    <div class="cs-kpi"><b>3</b><span>档付费墙</span><em>访客 / 体验 / 会员</em></div>
+    <div class="cs-kpi"><b>5</b><span>个转化触点</span><em>漏斗全程可复算</em></div>
+  </div>
+</div>
+
+<!-- 1. 产品定义 -->
+<section class="cs-section">
+  <div class="cs-wrap">
+    <div class="cs-label">Step 01 · 产品定义</div>
+    <h2 class="cs-h2">先讲清楚<span class="hl">「这门课到底是什么」</span></h2>
+    <p class="cs-lead">商业化的第一步不是定价，是把产品边界钉死。深度学习专题的产品定义只有一句话：<strong>面向已有 Python 基础的学习者，给出一条从原理到工业视觉落地可复现的完整路径。</strong> 这句话决定了后面的定价、筛选维度与内容取舍。</p>
+
+    <div class="cs-product">
+      <div class="cs-product-cover">
+        <img src="assets/images/courses/deep-learning.jpg" alt="深度学习专题封面">
+      </div>
+      <div class="cs-product-info">
+        <h3>深度学习专题</h3>
+        <div class="sub">9 章讲解 + 7 大实验 · 从原理到工程落地的完整路径</div>
+        <ul>
+          <li>9 章真实章目（非占位标题）</li>
+          <li>7 大可复现实验 + 源码包</li>
+          <li>3 个工业产线真实案例</li>
+          <li>配套数据集与部署脚本</li>
+          <li>ONNX 导出与服务化部署</li>
+          <li>论文级损失函数推导</li>
+          <li>PyTorch 全流程代码</li>
+          <li>算力与显存优化建议</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 定价模型 -->
+<section class="cs-section">
+  <div class="cs-wrap">
+    <div class="cs-label">Step 02 · 定价模型</div>
+    <h2 class="cs-h2">不是一档价格，是<span class="hl">三档角色</span></h2>
+    <p class="cs-lead">同一门内容，在市场里承担三种商业角色：<strong>引流款负责拉新，权益款负责留存，旗舰款负责赚钱。</strong> 深度学习专题作为旗舰款，¥299 单价不靠「内容多」说服，而靠「这是唯一能替代两门线下课的东西」说服。</p>
+
+    <div class="cs-price-grid">
+      <div class="cs-price">
+        <div class="role">引流款 · 永久免费</div>
+        <div class="amt">¥0</div>
+        <div class="what">MaxKB FDE 教学实战课 · 8 课时</div>
+        <ul>
+          <li>注册即学，无需付费</li>
+          <li>建立「这站靠谱」的第一印象</li>
+          <li>9 章体系中的 RAG / Agent 基础</li>
+          <li>承载自然流量与口碑传播</li>
+        </ul>
+        <div class="gate gate-open">🔓 登录即学 · 永久免费</div>
+      </div>
+
+      <div class="cs-price featured">
+        <div class="badge">本案例主角</div>
+        <div class="role">旗舰款 · 单课购买</div>
+        <div class="amt">¥299<small> / 单课</small></div>
+        <div class="what">深度学习专题 · 9 课时</div>
+        <ul>
+          <li>标准会员 ¥99/年 亦可直接解锁</li>
+          <li>买断 = 永久访问，不受会员到期影响</li>
+          <li>包含 7 大实验源码包与数据集</li>
+          <li>订单付费后自动开通，无人工等待</li>
+        </ul>
+        <div class="gate gate-pay">💳 订单流程 · 支付即开通</div>
+      </div>
+
+      <div class="cs-price">
+        <div class="role">权益款 · 会员包含</div>
+        <div class="amt">¥99<small> / 年起</small></div>
+        <div class="what">标准会员 · 覆盖全部 standard 门槛课程</div>
+        <ul>
+          <li>主课 + 深度学习 + 5 大场景包</li>
+          <li>旗舰门槛课程需升 ¥299/年 会员</li>
+          <li>会员期内所有课程持续可学</li>
+          <li>新上架课程自动包含</li>
+        </ul>
+        <div class="gate gate-member">👑 会员权益内</div>
+      </div>
+    </div>
+
+    <div class="cs-note">
+      <b>定价决策说明：</b>为什么旗舰款 ¥299 不再往上加？因为它已经高于年费会员价两倍，学员的最优解变成「买旗舰课 + 买年费」的组合，此时旗舰课承担的是<b>高客单锚点</b>而非主要营收 —— 它把年费会员的性价比对比凸显出来，让 ¥99 显得划算。同时 ¥299 落在「一顿饭到一次培训」的心理区间，决策成本低。
+    </div>
+  </div>
+</section>
+
+<!-- 3. 付费墙 -->
+<section class="cs-section">
+  <div class="cs-wrap">
+    <div class="cs-label">Step 03 · 付费墙设计</div>
+    <h2 class="cs-h2">未登录与已登录，<span class="hl">看到的东西必须不同</span></h2>
+    <p class="cs-lead">这是本案例最关键的一环。原则是：<strong>发现层对所有人开放，内容层对登录者按等级开放。</strong> 未登录访客能看见课程存在、卖多少钱、评价如何、别人买了多少 —— 这些是产生购买意图的原料；但看不到课时列表、看不到章节标题、拿不到源码包。</p>
+
+    <table class="cs-table">
+      <thead>
+        <tr>
+          <th>能力</th>
+          <th>访客（未登录）</th>
+          <th>体验会员（free）</th>
+          <th>标准会员（¥99/年）</th>
+          <th>已购该课</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>课程卡片 / 封面 / 标签</td>
+          <td class="yes">可见</td><td class="yes">可见</td><td class="yes">可见</td><td class="yes">可见</td>
+        </tr>
+        <tr>
+          <td>价格 / 销量 / 评分</td>
+          <td class="yes">可见</td><td class="yes">可见</td><td class="yes">可见</td><td class="yes">可见</td>
+        </tr>
+        <tr>
+          <td>课程完整介绍</td>
+          <td class="no">仅摘要</td><td class="partial">按等级</td><td class="yes">可见</td><td class="yes">可见</td>
+        </tr>
+        <tr class="hl-cell">
+          <td>课时列表与章节标题</td>
+          <td class="no">锁定</td><td class="no">锁定</td><td class="yes">可见</td><td class="yes">可见</td>
+        </tr>
+        <tr>
+          <td>实验源码包 / 数据集</td>
+          <td class="no">锁定</td><td class="no">锁定</td><td class="partial">按等级</td><td class="yes">可见</td>
+        </tr>
+        <tr>
+          <td>学习进度记录</td>
+          <td class="no">锁定</td><td class="yes">可见</td><td class="yes">可见</td><td class="yes">可见</td>
+        </tr>
+        <tr>
+          <td>单课购买（¥299）</td>
+          <td class="no">需登录</td><td class="yes">可购买</td><td class="yes">可购买</td><td class="no">已拥有</td>
+        </tr>
+        <tr>
+          <td>加入我的课程</td>
+          <td class="no">需登录</td><td class="partial">按门槛</td><td class="yes">可加入</td><td class="yes">已加入</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cs-note">
+      <b>实现要点（后端强制，非前端隐藏）：</b>课时列表的返回由服务端按 <code>plan_id</code> 等级 + 订单状态判定，前端只负责渲染。访客调用详情接口时，<code>lessons</code> 字段直接返回 <code>null</code>，<code>description</code> 被截断到副标题长度 —— 即使访客直接调 API 也拿不到内容。前端隐藏只负责体验，不作为安全边界。
+    </div>
+  </div>
+</section>
+
+<!-- 4. 三态决策 -->
+<section class="cs-section">
+  <div class="cs-wrap">
+    <div class="cs-label">Step 04 · 登录态决策树</div>
+    <h2 class="cs-h2">三种身份，<span class="hl">三种明确的下一步</span></h2>
+    <p class="cs-lead">每个访问者进入市场页，都必须立刻知道自己该做什么。访客看到的是「注册即学免费课」的入口，登录用户看到的是「加入我的课程 / 立即购买」的按钮 —— 不给模糊的「更多」提示。</p>
+
+    <div class="cs-tree">
+      <div class="cs-tree-card">
+        <div class="who"><span class="ic">👤</span><b>访客</b><span class="tier tier-guest">未登录</span></div>
+        <ul>
+          <li class="open">浏览全部课程封面与元信息</li>
+          <li class="open">看到价格、销量、评分</li>
+          <li class="locked">课时列表锁定</li>
+          <li class="locked">源码包锁定</li>
+          <li class="open">免费课显示「免费学习」</li>
+          <li class="open">付费课显示「登录后购买」</li>
+        </ul>
+        <a href="login.html?next=market.html" class="cta-btn">登录 / 注册 →</a>
+      </div>
+
+      <div class="cs-tree-card">
+        <div class="who"><span class="ic">🧑‍🎓</span><b>体验学员</b><span class="tier tier-free">free</span></div>
+        <ul>
+          <li class="open">免费课可加入并学习</li>
+          <li class="open">进度自动记录</li>
+          <li class="locked">标准会员课锁定</li>
+          <li class="open">付费课可下单购买</li>
+          <li class="open">显示「升级解锁」入口</li>
+        </ul>
+        <a href="membership.html" class="cta-btn">升级会员 →</a>
+      </div>
+
+      <div class="cs-tree-card">
+        <div class="who"><span class="ic">👑</span><b>标准会员</b><span class="tier tier-vip">¥99/年</span></div>
+        <ul>
+          <li class="open">全部 standard 课解锁</li>
+          <li class="open">深度学习专题直接可学</li>
+          <li class="locked">flagship 课锁定</li>
+          <li class="open">付费课可下单购买</li>
+          <li class="open">免下单直接加入</li>
+        </ul>
+        <a href="student.html" class="cta-btn">进入学习中心 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 漏斗 -->
+<section class="cs-section">
+  <div class="cs-wrap">
+    <div class="cs-label">Step 05 · 转化漏斗</div>
+    <h2 class="cs-h2">五个触点，<span class="hl">每一步都有对应组件</span></h2>
+    <p class="cs-lead">商业化不是一次跳转，而是一条被设计过的路径。市场页的每个模块都承担一个漏斗节点，去掉任何一个都会漏掉一部分转化。</p>
+
+    <div class="cs-funnel">
+      <div class="cs-funnel-row">
+        <div class="fn">① 进入市场</div>
+        <div class="cs-funnel-bar" style="width:100%">Hero + 统计条</div>
+        <div class="desc">课程总数、销量、浏览量 —— 建立「这是个真市场」的信任</div>
+      </div>
+      <div class="cs-funnel-row">
+        <div class="fn">② 发现课程</div>
+        <div class="cs-funnel-bar" style="width:88%">多维筛选 + 排序</div>
+        <div class="desc">分类 / 难度 / 价格 / 标签 + 最新·销量·浏览·热门四种排序</div>
+      </div>
+      <div class="cs-funnel-row">
+        <div class="fn">③ 评估价值</div>
+        <div class="cs-funnel-bar" style="width:72%">封面 + 销量 + 评分</div>
+        <div class="desc">社会证明 + 视觉锚点，让「值不值」在 3 秒内被判断</div>
+      </div>
+      <div class="cs-funnel-row">
+        <div class="fn">④ 产生意图</div>
+        <div class="cs-funnel-bar" style="width:55%">详情抽屉 + 付费墙</div>
+        <div class="desc">真实章目可见 → 明确告知缺什么 → 给出唯一行动按钮</div>
+      </div>
+      <div class="cs-funnel-row">
+        <div class="fn">⑤ 完成成交</div>
+        <div class="cs-funnel-bar" style="width:40%">订单 → 支付 → 自动开通</div>
+        <div class="desc">下单生成订单号，支付成功即时开通，无需人工介入</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 收益 -->
+<section class="cs-section">
+  <div class="cs-wrap">
+    <div class="cs-label">Step 06 · 收益结构</div>
+    <h2 class="cs-h2">这门课<span class="hl">怎么赚钱</span></h2>
+    <p class="cs-lead">一条课撑不起商业，但它是入口。深度学习专题在这套模型里的角色是 <strong>高客单锚点 + 高转化信任件</strong>：它让 ¥99 的年费会员显得划算，同时把最认真的那批学员转化成长周期客户。</p>
+
+    <div class="cs-revenue">
+      <div class="cs-rev-card">
+        <div class="lb">单课购买</div>
+        <div class="v">¥299</div>
+        <div class="s">一次性收入，无续费压力，对不想办会员的学员吸引力最强</div>
+      </div>
+      <div class="cs-rev-card">
+        <div class="lb">会员转化</div>
+        <div class="v">¥99<span style="font-size:15px;opacity:.7">/年</span></div>
+        <div class="s">体验学员被旗舰课逼出升级动机，是会员升级的主要触发点</div>
+      </div>
+      <div class="cs-rev-card">
+        <div class="lb">复购路径</div>
+        <div class="v">→旗舰</div>
+        <div class="s">学完深度学习 → 目标检测专题 ¥599 → 论文写作与科研辅导</div>
+      </div>
+      <div class="cs-rev-card">
+        <div class="lb">口碑资产</div>
+        <div class="v">真实评价</div>
+        <div class="s">4.8 分 / 61 条评价，是下一批学员做决策时最硬的证据</div>
+      </div>
+    </div>
+
+    <div class="cs-note">
+      <b>数据口径说明：</b>上表中的销量、浏览量、评分为种子展示基线值，用于呈现市场形态；真实数据由后端在访客浏览（<code>views+1</code>）与成交（<code>sales+1</code>）时自动累加。正式对外宣传时应以数据库实时统计为准，不引用示例数字。
+    </div>
+  </div>
+</section>
+
+<!-- 7. 落地清单 -->
+<section class="cs-section">
+  <div class="cs-wrap">
+    <div class="cs-label">Step 07 · 可复用落地清单</div>
+    <h2 class="cs-h2">把这条链路<span class="hl">搬到你的课程上</span></h2>
+    <p class="cs-lead">这套模型不绑定「深度学习」这一门课。换任何一门有明确学习目标的内容，按下面 8 条照做即可复用。</p>
+
+    <div class="cs-check">
+      <div class="cs-check-item"><div class="ck">1</div><div><b>定义产品边界</b><span>一句话说清「这门课是什么、给谁、解决什么」，决定后续所有取舍</span></div></div>
+      <div class="cs-check-item"><div class="ck">2</div><div><b>分层产品矩阵</b><span>至少一档免费引流款、一档会员权益款、一档单课购买款</span></div></div>
+      <div class="cs-check-item"><div class="ck">3</div><div><b>建市场页而非目录页</b><span>封面、销量、评分、标签、排序 —— 让商品看起来像商品</span></div></div>
+      <div class="cs-check-item"><div class="ck">4</div><div><b>付费墙后端强制</b><span>内容级返回按用户等级判定，前端隐藏只负责体验不做安全</span></div></div>
+      <div class="cs-check-item"><div class="ck">5</div><div><b>三态各有唯一动作</b><span>访客给「注册即学」，学员给「加入/购买」，会员给「继续学习」</span></div></div>
+      <div class="cs-check-item"><div class="ck">6</div><div><b>打通订单闭环</b><span>下单 → 支付 → 自动开通 enrollment，人工不介入</span></div></div>
+      <div class="cs-check-item"><div class="ck">7</div><div><b>让免费课真的免费</b><span>标「免费」就必须 min_plan=free，否则标签与实际不符会烧信任</span></div></div>
+      <div class="cs-check-item"><div class="ck">8</div><div><b>留好复购位</b><span>单课卖完后指向下一门课，让一次性收入变成生命周期</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-wrap">
+  <div class="cs-cta">
+    <h2>🚀 亲手走一遍这条链路</h2>
+    <p>打开课程市场，用访客身份逛一遍，再用测试账号走完「注册 → 免费课 → 下单 → 支付 → 学习」全流程。</p>
+    <div class="row">
+      <a href="market.html" class="main">🛒 进入课程市场</a>
+      <a href="membership.html" class="ghost">👑 查看会员权益</a>
+      <a href="enterprise.html" class="ghost">🏢 企业合作</a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+  try {
+    if (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) {
+      var el = document.getElementById('nav-login');
+      if (el) {
+        el.textContent = '退出';
+        el.href = '#';
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (window.api && window.api.logout) window.api.logout();
+          location.href = 'index.html';
+        });
+      }
+    }
+  } catch (err) {}
+})();
+</script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

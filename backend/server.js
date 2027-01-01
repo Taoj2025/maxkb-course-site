@@ -20,6 +20,7 @@ import adminRouter     from './routes/admin.js';
 import chatRouter     from './routes/chat.js';
 import coursesRouter  from './routes/courses.js';
 import adminCoursesRouter from './routes/admin-courses.js';
+import marketRouter  from './routes/market.js';
 
 const app = express();
 
@@ -54,6 +55,7 @@ app.use('/api/download',  downloadRouter);
 app.use('/api/dl-course', dlCourseRouter);
 app.use('/api/chat',      chatRouter);
 app.use('/api/courses',   coursesRouter);
+app.use('/api/market',    marketRouter);
 app.use('/api/admin', adminCoursesRouter);  // ⚠️ 必须早于下方 adminRouter
 // 路由内部路径已是 /courses、/lessons，故挂载点用 /api/admin
 app.use('/api/admin',     adminRouter);
