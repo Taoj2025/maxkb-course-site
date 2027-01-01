@@ -104,11 +104,15 @@ r.post('/reset', async (req, res, next) => {
     const weak = checkPasswordStrength(newPassword);
     if (weak) return res.status(400).json({ error: weak });
 
-    const { rows } = await pool.query(
-      `SELECT id, email, role FROM users WHERE id=$1 OR email=$2 LIMIT 1`,
-      [userId || null, (email || '').toLowerCase() || null]
-    );
-    const target = rows[0];
+    // ⚠️ 不要用 `id=$1 OR email=$2` + LIMIT 1：
+    //    两个参数同时传且指向不同用户时，命中哪一行是不确定的（可能重置错人）。
+    //    改为：优先用 userId 精确定位；没有 userId 才用 email。
+    const target = userId
+      ? (await pool.query(
+          `SELECT id, email, role FROM users WHERE id=$1 LIMIT 1`, [userId])).rows[0]
+      : (await pool.query(
+          `SELECT id, email, role FROM users WHERE email=$1 LIMIT 1`,
+          [(email || '').toLowerCase()])).rows[0];
     if (!target) return res.status(404).json({ error: '用户不存在' });
 
     // ⚠️ 不允许重置成与当前相同的密码（避免「以为改了其实没改」）

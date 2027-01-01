@@ -113,7 +113,9 @@ await new Promise(res => setTimeout(res, 150));
 
 chk('调用了 login()', r.calls.includes('login'), `calls=${r.calls}`);
 chk('★ token 已写入 localStorage', r.store.token === 'FRESH_TOKEN', `token="${r.store.token}"`);
-chk('已跳转 admin.html', r.LOC.href.includes('admin.html'), `href=${r.LOC.href}`);
+// 2027-01-01 起登录落点改为 admin-orders.html（admin.html 是只读保护的老页面，
+// 内含一套冗余登录面板，落过去会让人以为又要登录）
+chk('已跳转到后台页', /admin-(orders|password)\.html$/.test(r.LOC.href), `href=${r.LOC.href}`);
 
 console.log('\n【场景2】admin.js 的 doLogin（admin.html 内嵌登录面板）');
 r = run('/var/www/maxkb-course-site/assets/js/admin.js', {

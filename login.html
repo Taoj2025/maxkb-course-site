@@ -146,7 +146,9 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
       // 登录/注册成功 → 跳到来源页或课程页
       var back = new URLSearchParams(location.search).get('next');
       var dest = back || 'courses.html';
-      if (user && user.role === 'admin') dest = back || 'admin.html';
+      // 管理员登录 → 落到订单管理（真正在用的后台页）
+      // admin.html 是只读保护的老页面，内含一套冗余登录面板，落过去会让人以为又要登录
+      if (user && user.role === 'admin') dest = back || 'admin-orders.html';
       location.href = dest;
     } catch (err) {
       showErr(err.message || '操作失败，请稍后重试');

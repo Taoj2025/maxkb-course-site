@@ -137,13 +137,13 @@ r = runScript('/var/www/maxkb-course-site/admin-login.html',
   async () => ({ status: 200, ok: true, json: async () => ({ user: { role: 'admin', email: 'a@b.c' } }) }),
   { token: 'tok', me: async () => ({ user: { role: 'admin', email: 'a@b.c' } }) });
 await wait();
-chk('已有管理员会话直接进后台', r.loc.href.includes('admin.html'));
+chk('已有管理员会话直接进后台', /admin-(orders|password)\.html$/.test(r.loc.href), `href=${r.loc.href}`);
 
 r = runScript('/var/www/maxkb-course-site/admin-login.html',
   async () => ({ status: 200, ok: true, json: async () => ({ user: { role: 'user', email: 'a@b.c' } }) }),
   { token: 'tok', me: async () => ({ user: { role: 'user', email: 'a@b.c' } }) });
 await wait();
-chk('非管理员会话被清掉且不进后台', !r.loc.href.includes('admin.html'));
+chk('非管理员会话被清掉且不进后台', !/admin-(orders|password|admin)\.html$/.test(r.loc.href), `href=${r.loc.href}`);
 
 // 提交表单：非管理员账号应被拒
 r = runScript('/var/www/maxkb-course-site/admin-login.html',
@@ -158,7 +158,7 @@ for (const fn of (r.els['al-form']._listeners['submit'] || [])) {
 }
 await wait(150);
 chk('非管理员账号登录被拒并提示', r.els['al-error'].textContent.includes('不是管理员'));
-chk('非管理员未被放行到后台', !r.loc.href.includes('admin.html'));
+chk('非管理员未被放行到后台', !/admin-(orders|password|admin)\.html$/.test(r.loc.href), `href=${r.loc.href}`);
 
 // 管理员账号应放行
 r = runScript('/var/www/maxkb-course-site/admin-login.html',
@@ -172,7 +172,7 @@ for (const fn of (r.els['al-form']._listeners['submit'] || [])) {
   await fn({ preventDefault: () => {} });
 }
 await wait(150);
-chk('管理员登录放行到后台', r.loc.href.includes('admin.html'));
+chk('管理员登录放行到后台', /admin-(orders|password)\.html$/.test(r.loc.href), `href=${r.loc.href}`);
 
 console.log(`\n════════ 结果：PASS=${P} FAIL=${F} ════════`);
 console.log(F === 0 ? '✅ 全部通过' : '❌ 存在失败项');

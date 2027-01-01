@@ -105,7 +105,7 @@ await new Promise(r => setTimeout(r, 600));
 chk('登录成功', t.calls.login === 1);
 chk('新 token 未被 logout 抹掉', t.getToken() !== null, `token=${t.getToken()}`);
 chk('未发生误 logout', t.calls.logout === 0, `logout=${t.calls.logout}`);
-chk('已跳转后台', t.LOC.href.includes('admin.html'), `href=${t.LOC.href}`);
+chk('已跳转后台', /admin-(orders|password)\.html$/.test(t.LOC.href), `href=${t.LOC.href}`);
 
 console.log('\n【场景2】已有管理员 token，me() 立即返回 admin → 自动进后台');
 t = build({
@@ -114,7 +114,7 @@ t = build({
   meUser: { role: 'admin', email: '2949465671@qq.com' },
 });
 await new Promise(r => setTimeout(r, 250));
-chk('自动跳转 admin.html', t.LOC.href.includes('admin.html'), `href=${t.LOC.href}`);
+chk('自动跳转后台页', /admin-(orders|password)\.html$/.test(t.LOC.href), `href=${t.LOC.href}`);
 chk('未误清 token', t.getToken() !== null);
 
 console.log('\n【场景3】已有普通学员 token，me() 返回 user → 清会话并停留');

@@ -81,6 +81,7 @@
         <a href="admin.html">← 管理后台</a>
         <a href="admin-password.html">🔐 密码管理</a>
         <a href="market.html">课程市场</a>
+        <a href="#" id="ao-logout">🚪 退出登录</a>
         <a href="admin-login.html">切换账号</a>
       </div>
     </div>
@@ -196,8 +197,9 @@
     } catch (e) {
       var status = e && e.status;
       if (status === 401 || status === 403) {
-        window.api.logout();
-        location.replace('admin-login.html');
+        // 会话失效 → 清 token，跳登录页（带来源，登录后能回来）
+        try { window.api.logout(); } catch (err) {}
+        location.replace('admin-login.html?next=' + encodeURIComponent('admin-orders.html'));
         return false;
       }
       // 网络/服务异常 → 留在页面上提示，不丢会话
@@ -325,6 +327,17 @@
   document.getElementById('f-q').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') loadOrders();
   });
+
+  // 退出登录
+  var lo = document.getElementById('ao-logout');
+  if (lo) {
+    lo.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!confirm('确认退出登录？')) return;
+      try { window.api.logout(); } catch (err) {}
+      location.replace('admin-login.html');
+    });
+  }
 
   (async function init() {
     if (!await requireAdmin()) return;

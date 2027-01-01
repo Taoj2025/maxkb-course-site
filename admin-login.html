@@ -117,12 +117,10 @@
   // ══════════════════════════════════════════════════════════
   var submitted = false;        // 用户是否已提交表单
   var sessionProbeDone = false; // 探测是否已结束
-  var probing = false;
 
   function cancelProbe() {
     if (submitted || sessionProbeDone) return;
     sessionProbeDone = true;   // 标记探测作废，后续结果一律丢弃
-    probing = false;
   }
 
   // 用户一旦开始输入，就放弃自动探测（避免干扰）
@@ -140,7 +138,6 @@
       var t = window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get();
       if (!t) { sessionProbeDone = true; return; }
 
-      probing = true;
       var me = await window.api.me();
 
       // ⚠️ 关键：探测期间用户已提交 → 结果作废，绝不碰 token
@@ -151,14 +148,24 @@
 
       sessionProbeDone = true;
       if (me && me.user && me.user.role === 'admin') {
-        location.replace('admin.html');
+        var n2 = new URLSearchParams(location.search).get('next');
+        var OK2 = ['admin-orders.html', 'admin-password.html', 'admin.html'];
+        location.replace((n2 && OK2.indexOf(n2) !== -1) ? n2 : 'admin-orders.html');
       } else if (me && me.user) {
         // 非管理员登录态 → 清掉，避免污染普通学员会话
         window.api.logout();
       }
     } catch (e) {
       sessionProbeDone = true;
-      /* 未登录或接口不可达 → 停留在登录页 */
+      // 区分两种失败：
+      //   401 → token 确实无效 → 清掉，别让坏 token 一直粘着
+      //   其他（网络/服务异常）→ 保留 token，页面已提示，可稍后重试
+      var st = e && e.status;
+      if (st === 401 || st === 403) {
+        try { window.api.logout(); } catch (err) {}
+      } else {
+        showErr('暂时无法连接后端（' + (e && e.message ? e.message : '网络异常') + '），请检查网络后重试');
+      }
     }
   })();
 
@@ -220,7 +227,13 @@
       try { window.MAXKB_API_TOKEN.set(r.token); } catch (err) {}
       try { window.MAXKB_API_USER.set(r.user); } catch (err) {}
       try { document.dispatchEvent(new CustomEvent('maxkb:auth:login', { detail: r.user })); } catch (err) {}
-      location.href = 'admin.html';
+      // 落到订单管理页 —— 那是实际在用的后台；
+      // admin.html 是只读保护的老页面（内含一套冗余登录面板），不再作为登录落点
+      // 若带了 next 参数（会话失效跳转过来），优先回到来源页
+      var next = new URLSearchParams(location.search).get('next');
+      var ALLOWED_NEXT = ['admin-orders.html', 'admin-password.html', 'admin.html'];
+      var dest = (next && ALLOWED_NEXT.indexOf(next) !== -1) ? next : 'admin-orders.html';
+      location.href = dest;
     } catch (err) {
       showErr('登录失败：' + (err && err.message ? err.message : '未知错误'));
       btn.disabled = false; btn.textContent = '登录后台';
