@@ -108,6 +108,7 @@ def main():
                       .slice(0, 3)
                       .map(el => 'w=' + Math.round(el.getBoundingClientRect().width)),
                     // 外壳区域必须各只有一份（脚本重复执行会积出好几份）
+                    curPath: location.pathname + location.search,
                     counts: {
                       nav: document.querySelectorAll('nav.navbar').length,
                       crumb: document.querySelectorAll('nav.crumb').length,
@@ -157,7 +158,14 @@ def main():
                     issues.append("JS 报错 %d" % len(real_errors))
                 if real_missing:
                     issues.append("资源 404 %d" % len(real_missing))
-                if info["navH"] < 40:
+                # 有些页面在未登录时会主动跳走（student.html → login.html）。
+                # 体检要跟过去看，于是看到的是目标页 —— 那是预期行为，不是缺陷。
+                cur = (info.get("curPath") or "").split("?")[0].split("/")[-1]
+                want_page = page_name
+                redirected = cur and cur != want_page
+                if redirected:
+                    print("   ↪ %s 未登录时跳转到 %s（预期）" % (want_page, cur))
+                if not redirected and info["navH"] < 40:
                     issues.append("导航没渲染")
                 if info["dupIds"]:
                     issues.append("重复 id %d 个(%s)"
@@ -169,10 +177,11 @@ def main():
                 # 首页本来就没有面包屑，其余页面必须有且只有一份
                 want = {"nav": 1, "crumb": 0 if page_name == "index.html" else 1,
                         "footer": 1, "status": 1, "mcta": 1, "totop": 1}
-                for k, w in want.items():
-                    got = info["counts"].get(k, 0)
-                    if got != w:
-                        issues.append("%s 应 %d 份实际 %d 份" % (k, w, got))
+                if not redirected:
+                    for k, w in want.items():
+                        got = info["counts"].get(k, 0)
+                        if got != w:
+                            issues.append("%s 应 %d 份实际 %d 份" % (k, w, got))
 
                 status = "✅" if not issues else "❌"
                 if issues:
