@@ -241,6 +241,23 @@ const api = {
 
   adminDeleteLesson: (id) =>
     apiFetch(`/api/admin/lessons/${id}`, { method: 'DELETE' }),
+
+  // ============ Admin · 订单管理 ============
+  adminOrders: (q = {}) =>
+    apiFetch('/api/admin/orders' + (Object.keys(q).length ? '?' + new URLSearchParams(q).toString() : '')),
+
+  adminOrderSummary: () => apiFetch('/api/admin/orders/summary'),
+
+  adminOrder: (orderNo) => apiFetch(`/api/admin/orders/${encodeURIComponent(orderNo)}`),
+
+  adminConfirmOrder: (orderNo) =>
+    apiFetch(`/api/admin/orders/${encodeURIComponent(orderNo)}/confirm`, { method: 'POST' }),
+
+  adminRefundOrder: (orderNo) =>
+    apiFetch(`/api/admin/orders/${encodeURIComponent(orderNo)}/refund`, { method: 'POST' }),
+
+  adminCancelOrder: (orderNo) =>
+    apiFetch(`/api/admin/orders/${encodeURIComponent(orderNo)}/cancel`, { method: 'POST' }),
 };
 
 window.api = api;

@@ -22,8 +22,11 @@ ON CONFLICT (slug) DO UPDATE SET
   title=EXCLUDED.title, subtitle=EXCLUDED.subtitle, description=EXCLUDED.description,
   icon=EXCLUDED.icon, category=EXCLUDED.category, level=EXCLUDED.level,
   lessons_count=EXCLUDED.lessons_count, duration=EXCLUDED.duration,
-  min_plan=EXCLUDED.min_plan, is_published=EXCLUDED.is_published,
-  is_public=EXCLUDED.is_public, price=EXCLUDED.price, sort_order=EXCLUDED.sort_order,
+  -- ⚠️ 不覆盖 min_plan/price/is_published：定价与发布态由 seed-marketplace.sql 拥有
+  --    （两文件都跑时，若此处也覆盖，会把 market 定的定价改回初始值）
+  is_published=EXCLUDED.is_published,
+  is_public=EXCLUDED.is_public, sort_order=EXCLUDED.sort_order,
+  -- ⚠️ 不覆盖 price：定价由 seed-marketplace.sql 拥有（两文件都跑时以 market 为准）
   updated_at=NOW();
 
 -- ---------- 2. 专题：深度学习 ----------
@@ -39,7 +42,9 @@ VALUES
 ON CONFLICT (slug) DO UPDATE SET
   title=EXCLUDED.title, subtitle=EXCLUDED.subtitle, description=EXCLUDED.description,
   icon=EXCLUDED.icon, lessons_count=EXCLUDED.lessons_count, duration=EXCLUDED.duration,
-  min_plan=EXCLUDED.min_plan, is_published=EXCLUDED.is_published,
+  -- ⚠️ 不覆盖 min_plan/price/is_published：定价与发布态由 seed-marketplace.sql 拥有
+  --    （两文件都跑时，若此处也覆盖，会把 market 定的定价改回初始值）
+  is_published=EXCLUDED.is_published,
   is_public=EXCLUDED.is_public, updated_at=NOW();
 
 -- ---------- 3. 专题：目标检测 ----------
@@ -55,7 +60,9 @@ VALUES
 ON CONFLICT (slug) DO UPDATE SET
   title=EXCLUDED.title, subtitle=EXCLUDED.subtitle, description=EXCLUDED.description,
   icon=EXCLUDED.icon, lessons_count=EXCLUDED.lessons_count, duration=EXCLUDED.duration,
-  min_plan=EXCLUDED.min_plan, is_published=EXCLUDED.is_published,
+  -- ⚠️ 不覆盖 min_plan/price/is_published：定价与发布态由 seed-marketplace.sql 拥有
+  --    （两文件都跑时，若此处也覆盖，会把 market 定的定价改回初始值）
+  is_published=EXCLUDED.is_published,
   is_public=EXCLUDED.is_public, updated_at=NOW();
 
 -- ---------- 4. 场景包：5 大企业场景 ----------
@@ -71,7 +78,9 @@ VALUES
 ON CONFLICT (slug) DO UPDATE SET
   title=EXCLUDED.title, subtitle=EXCLUDED.subtitle, description=EXCLUDED.description,
   icon=EXCLUDED.icon, lessons_count=EXCLUDED.lessons_count, duration=EXCLUDED.duration,
-  min_plan=EXCLUDED.min_plan, is_published=EXCLUDED.is_published,
+  -- ⚠️ 不覆盖 min_plan/price/is_published：定价与发布态由 seed-marketplace.sql 拥有
+  --    （两文件都跑时，若此处也覆盖，会把 market 定的定价改回初始值）
+  is_published=EXCLUDED.is_published,
   is_public=EXCLUDED.is_public, updated_at=NOW();
 
 -- ---------- 5. 主课程课时（对应 chapters 表的 8 章 + 1 个总览）----------

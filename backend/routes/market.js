@@ -496,6 +496,25 @@ r.get('/orders', authRequired, async (req, res, next) => {
 });
 
 /**
+ * POST /api/market/courses/:id/unenroll
+ * 退课：enrollment 置 dropped。
+ * ⚠️ 若该课程是通过**付费订单**购买的，退课需走退款流程（管理员操作），
+ *    此处仅取消学习关系，已付订单不受影响（避免用户自助退款）。
+ */
+r.post('/courses/:id/unenroll', authRequired, async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `UPDATE enrollments SET status='dropped', updated_at=NOW()
+        WHERE user_id=$1 AND course_id=$2 AND status='active'
+        RETURNING id`, [req.user.sub, req.params.id]);
+    if (!rows[0]) return res.status(404).json({ error: '未找到有效选课记录' });
+
+    // 已购课程不回收销量计数（销量是成交数，不是当前在学数）
+    res.json({ ok: true, dropped: 1 });
+  } catch (e) { next(e); }
+});
+
+/**
  * GET /api/market/my-courses
  * 我的课程（学习中心）—— 已拥有 + 进度
  */

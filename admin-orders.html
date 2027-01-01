@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>订单管理 · 管理后台 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="MaxKB FDE 教学站课程订单管理后台。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.ao-body { background: #F8FAFC; min-height: 100vh; padding: 30px 24px 70px; }
+.ao-wrap { max-width: 1180px; margin: 0 auto; }
+.ao-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.ao-head h1 { font-size: 23px; color: var(--ink); font-weight: 800; margin: 0; }
+.ao-head .sub { font-size: 13px; color: var(--gray); margin-top: 5px; }
+.ao-nav { display: flex; gap: 9px; flex-wrap: wrap; }
+.ao-nav a { padding: 8px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.ao-nav a:hover { border-color: var(--purple); color: var(--purple-deep); }
+
+.ao-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 13px; margin-bottom: 20px; }
+.ao-kpi { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 17px 19px; }
+.ao-kpi .lb { font-size: 12.5px; color: var(--gray); margin-bottom: 7px; }
+.ao-kpi .v { font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -.5px; line-height: 1.2; }
+.ao-kpi.pending { background: linear-gradient(135deg,#FFFBEB,#FEF3C7); border-color: #FDE68A; }
+.ao-kpi.pending .v { color: #B45309; }
+.ao-kpi.paid { background: linear-gradient(135deg,#F0FDF4,#DCFCE7); border-color: #86EFAC; }
+.ao-kpi.paid .v { color: #15803D; }
+.ao-kpi.rev { background: linear-gradient(135deg,#EEF2FF,#E0E7FF); border-color: #C7D2FE; }
+.ao-kpi.rev .v { color: #4C1D95; }
+
+.ao-panel { background: #fff; border: 1px solid var(--line); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.ao-tools { padding: 15px 19px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ao-tools select, .ao-tools input {
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; font-size: 13.5px;
+  font-family: inherit; background: #fff; color: var(--ink);
+}
+.ao-tools input { width: 220px; }
+.ao-tools select:focus, .ao-tools input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,46,191,.1); }
+.ao-btn { padding: 8px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  border: none; font-family: inherit; background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; }
+.ao-btn:hover { opacity: .92; }
+.ao-btn.ghost { background: #F3F4F6; color: #334155; }
+.ao-btn.danger { background: #FEE2E2; color: #B91C1C; }
+.ao-btn.sm { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+
+.ao-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ao-table th { background: #F8FAFC; padding: 11px 14px; text-align: left; font-size: 12px;
+  font-weight: 800; color: var(--ink-2); letter-spacing: .3px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ao-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.ao-table tbody tr:last-child td { border-bottom: none; }
+.ao-table tbody tr:hover { background: #FCFCFD; }
+.ao-no { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--ink-2); }
+.ao-amt { font-weight: 800; color: #DC2626; font-variant-numeric: tabular-nums; }
+.ao-pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.ao-pill.pending { background: #FEF3C7; color: #B45309; }
+.ao-pill.paid { background: #DCFCE7; color: #15803D; }
+.ao-pill.cancelled { background: #F1F5F9; color: #64748B; }
+.ao-pill.refunded { background: #FEE2E2; color: #B91C1C; }
+.ao-empty { text-align: center; padding: 55px 20px; color: var(--gray); }
+.ao-empty .em { font-size: 38px; margin-bottom: 12px; opacity: .5; }
+.ao-hint { margin-top: 16px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 11px;
+  padding: 14px 17px; font-size: 12.5px; color: #92400E; line-height: 1.8; }
+.ao-hint b { font-weight: 800; }
+.ao-hint ol { margin: 7px 0 0; padding-left: 19px; }
+.ao-hint li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="ao-body">
+  <div class="ao-wrap">
+
+    <div class="ao-head">
+      <div>
+        <h1>💳 订单管理</h1>
+        <div class="sub">课程交易订单 · 确认收款开通课程 · 退款与审计</div>
+      </div>
+      <div class="ao-nav">
+        <a href="admin.html">← 管理后台</a>
+        <a href="market.html">课程市场</a>
+        <a href="admin-login.html">切换账号</a>
+      </div>
+    </div>
+
+    <div class="ao-kpis">
+      <div class="ao-kpi"><div class="lb">总订单</div><div class="v" id="kpi-total">—</div></div>
+      <div class="ao-kpi pending"><div class="lb">待支付</div><div class="v" id="kpi-pending">—</div></div>
+      <div class="ao-kpi paid"><div class="lb">已支付</div><div class="v" id="kpi-paid">—</div></div>
+      <div class="ao-kpi rev"><div class="lb">已收金额</div><div class="v" id="kpi-revenue">—</div></div>
+    </div>
+
+    <div class="ao-panel">
+      <div class="ao-tools">
+        <select id="f-status">
+          <option value="all">全部状态</option>
+          <option value="pending">待支付</option>
+          <option value="paid">已支付</option>
+          <option value="cancelled">已取消</option>
+          <option value="refunded">已退款</option>
+        </select>
+        <input type="search" id="f-q" placeholder="订单号 / 学员邮箱 / 课程名">
+        <button class="ao-btn" id="btn-search">🔍 查询</button>
+        <button class="ao-btn ghost" id="btn-reset">重置</button>
+        <button class="ao-btn ghost" id="btn-refresh">🔄 刷新</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ao-table">
+          <thead>
+            <tr>
+              <th>订单号</th>
+              <th>学员邮箱</th>
+              <th>课程</th>
+              <th>金额</th>
+              <th>状态</th>
+              <th>支付方式</th>
+              <th>时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="ao-tbody">
+            <tr><td colspan="8" style="text-align:center;padding:34px;color:var(--gray);">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ao-hint">
+      <b>线下收款操作流程：</b>
+      <ol>
+        <li>学员在课程市场下单 → 订单状态变为「待支付」，学员收到支付页（含收款码与订单号）</li>
+        <li>学员扫码付款时<strong>备注订单号</strong>（这是你核对到账的依据）</li>
+        <li>核对到账后，点「确认收款」→ 系统自动开通课程并计入销量</li>
+        <li>如需退款，点「退款」→ 系统自动收回课程访问权限并回退销量</li>
+      </ol>
+      <div style="margin-top:8px;">
+        <b>关于接入微信支付：</b>当前为线下收款形态。接入商户号后只需在 <code>POST /api/market/orders/:orderNo/pay</code>
+        改为由支付网关回调触发（<code>fulfillOrder</code>），前端改为拉起支付参数，业务逻辑无需改动。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STATUS = {
+    pending:   { label: '待支付', cls: 'pending' },
+    paid:      { label: '已支付', cls: 'paid' },
+    cancelled: { label: '已取消', cls: 'cancelled' },
+    refunded:  { label: '已退款', cls: 'refunded' },
+  };
+  var PAY_METHOD = { offline_manual: '线下收款', wechat: '微信支付', alipay: '支付宝', manual: '手动确认' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+
+  function fmtTime(s) {
+    if (!s) return '—';
+    try {
+      return new Date(s).toLocaleString('zh-CN', { hour12: false });
+    } catch (e) { return String(s); }
+  }
+
+  // 管理员校验：非管理员跳独立登录页
+  async function requireAdmin() {
+    if (!token()) { location.replace('admin-login.html'); return false; }
+    try {
+      var me = await window.api.me();
+      if (!me || !me.user || me.user.role !== 'admin') {
+        window.api.logout();
+        location.replace('admin-login.html');
+        return false;
+      }
+      return true;
+    } catch (e) {
+      location.replace('admin-login.html');
+      return false;
+    }
+  }
+
+  async function loadSummary() {
+    try {
+      var s = await window.api.adminOrderSummary();
+      var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      set('kpi-total', s.total || 0);
+      set('kpi-pending', s.pending || 0);
+      set('kpi-paid', s.paid || 0);
+      set('kpi-revenue', '¥' + ((s.revenue_cents || 0) / 100).toFixed(2));
+    } catch (e) { /* 忽略 */ }
+  }
+
+  async function loadOrders() {
+    var tb = document.getElementById('ao-tbody');
+    var q = {};
+    var st = document.getElementById('f-status').value;
+    var kw = document.getElementById('f-q').value.trim();
+    if (st && st !== 'all') q.status = st;
+    if (kw) q.q = kw;
+
+    tb.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:34px;color:var(--gray);">加载中…</td></tr>';
+    try {
+      var r = await window.api.adminOrders(q);
+      var items = r.items || [];
+      if (!items.length) {
+        tb.innerHTML = '<tr><td colspan="8"><div class="ao-empty"><div class="em">📭</div>' +
+          '<p>暂无符合条件的订单</p></div></td></tr>';
+        return;
+      }
+      tb.innerHTML = items.map(function (o) {
+        var st = STATUS[o.status] || { label: o.status, cls: 'cancelled' };
+        var acts;
+        if (o.status === 'pending') {
+          acts = '<button class="ao-btn sm" data-confirm="' + esc(o.order_no) + '">确认收款</button> ' +
+                 '<button class="ao-btn sm ghost" data-cancel="' + esc(o.order_no) + '">取消</button>';
+        } else if (o.status === 'paid') {
+          acts = '<button class="ao-btn sm danger" data-refund="' + esc(o.order_no) + '">退款</button>';
+        } else {
+          acts = '<span style="color:var(--gray);font-size:12px;">—</span>';
+        }
+        return '<tr>' +
+          '<td class="ao-no">' + esc(o.order_no) + '</td>' +
+          '<td style="font-size:12.5px;">' + esc(o.user_email) + '</td>' +
+          '<td style="font-size:13px;">' + (o.course_icon || '') + ' ' + esc(o.course_title) + '</td>' +
+          '<td class="ao-amt">¥' + ((o.amount || 0) / 100).toFixed(2) + '</td>' +
+          '<td><span class="ao-pill ' + st.cls + '">' + esc(st.label) + '</span></td>' +
+          '<td style="font-size:12px;color:var(--gray);">' + esc(PAY_METHOD[o.pay_method] || o.pay_method || '—') + '</td>' +
+          '<td style="font-size:11.5px;color:var(--gray);">' + esc(fmtTime(o.paid_at || o.created_at)) + '</td>' +
+          '<td>' + acts + '</td>' +
+        '</tr>';
+      }).join('');
+
+      tb.querySelectorAll('[data-confirm]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var no = b.getAttribute('data-confirm');
+          if (!confirm('确认已收到该笔款项并开通课程？\n\n订单号：' + no)) return;
+          b.disabled = true; b.textContent = '处理中…';
+          try {
+            var res = await window.api.adminConfirmOrder(no);
+            alert('✅ 已开通课程\n订单号：' + (res.orderNo || no));
+            loadOrders(); loadSummary();
+          } catch (e) {
+            alert('开通失败：' + (e.message || '未知错误'));
+            b.disabled = false; b.textContent = '确认收款';
+          }
+        });
+      });
+
+      tb.querySelectorAll('[data-cancel]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var no = b.getAttribute('data-cancel');
+          if (!confirm('确认取消该待支付订单？\n\n订单号：' + no)) return;
+          b.disabled = true;
+          try {
+            await window.api.adminCancelOrder(no);
+            loadOrders(); loadSummary();
+          } catch (e) {
+            alert('取消失败：' + (e.message || '未知错误'));
+            b.disabled = false;
+          }
+        });
+      });
+
+      tb.querySelectorAll('[data-refund]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          var no = b.getAttribute('data-refund');
+          if (!confirm('确认退款该订单？\n\n将同时收回该学员的课程访问权限并回退销量。\n订单号：' + no)) return;
+          b.disabled = true;
+          try {
+            await window.api.adminRefundOrder(no);
+            alert('✅ 已退款');
+            loadOrders(); loadSummary();
+          } catch (e) {
+            alert('退款失败：' + (e.message || '未知错误'));
+            b.disabled = false;
+          }
+        });
+      });
+    } catch (e) {
+      tb.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:34px;color:#DC2626;">加载失败：' +
+        esc(e.message || '') + '</td></tr>';
+    }
+  }
+
+  document.getElementById('btn-search').addEventListener('click', loadOrders);
+  document.getElementById('btn-refresh').addEventListener('click', function () { loadOrders(); loadSummary(); });
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    document.getElementById('f-status').value = 'all';
+    document.getElementById('f-q').value = '';
+    loadOrders();
+  });
+  document.getElementById('f-status').addEventListener('change', loadOrders);
+  document.getElementById('f-q').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') loadOrders();
+  });
+
+  (async function init() {
+    if (!await requireAdmin()) return;
+    loadOrders();
+    loadSummary();
+  })();
+})();
+</script>
+</body>
+</html>

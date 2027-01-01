@@ -656,7 +656,7 @@
       } else if (c.price > 0) {
         // 付费课：登录引导 + 购买引导（无论登录与否都先引导登录，简化路径）
         foot = (d.loggedIn
-          ? '<button class="mk-btn mk-btn-buy" data-buy="' + esc(c.id) + '">立即购买 ¥' + esc(c.price) + '</button>'
+          ? '<button class="mk-btn mk-btn-buy" data-buy="' + esc(c.id) + '">下单 ¥' + esc(c.price) + '</button>'
           : '<a class="mk-btn mk-btn-buy" href="login.html?next=market.html">登录后购买 ¥' + esc(c.price) + '</a>') +
           '<span class="note">' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '可直接解锁</span>';
       } else if (c.min_plan === 'free') {
@@ -773,6 +773,11 @@
     }
     if (d.alreadyPaid) {
       toast('✅ 该课程已支付，订单号 ' + d.orderNo, 'ok');
+      return;
+    }
+    // 跳转支付页：扫码 + 备注订单号 + 管理员核对开通
+    if (d.needsPayment && d.order) {
+      location.href = 'pay.html?order=' + encodeURIComponent(d.order.order_no);
       return;
     }
     showPayModal(d);
@@ -924,7 +929,7 @@
     } else if (!d.loggedIn) {
       foot.innerHTML = priceHtml + '<a class="mk-btn mk-btn-primary" href="login.html?next=market.html">登录后查看 →</a>';
     } else if (c.price > 0) {
-      foot.innerHTML = priceHtml + '<button class="mk-btn mk-btn-buy" id="dk-buy">立即购买</button>';
+      foot.innerHTML = priceHtml + '<button class="mk-btn mk-btn-buy" id="dk-buy">下单支付</button>';
     } else {
       foot.innerHTML = priceHtml + '<button class="mk-btn mk-btn-primary" id="dk-enroll">加入我的课程</button>';
     }

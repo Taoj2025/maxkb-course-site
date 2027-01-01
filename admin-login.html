@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理员登录 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="MaxKB FDE 教学站管理后台登录入口。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.al-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+  background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #4C1D95 100%); position: relative; overflow: hidden; }
+.al-wrap::before { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 22% 28%, rgba(255,255,255,.08), transparent 46%),
+              radial-gradient(circle at 78% 72%, rgba(99,102,241,.16), transparent 52%); }
+.al-card { position: relative; z-index: 1; width: 100%; max-width: 420px; background: #fff;
+  border-radius: 18px; padding: 36px 34px; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+.al-logo { display: flex; align-items: center; justify-content: center; gap: 11px; margin-bottom: 22px; }
+.al-logo .dot { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg,#5B2EBF,#3B82F6);
+  color: #fff; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+.al-logo span { font-size: 16px; font-weight: 700; color: var(--ink); }
+.al-title { text-align: center; margin-bottom: 24px; }
+.al-title h1 { font-size: 21px; color: var(--ink); font-weight: 800; margin: 0 0 7px; }
+.al-title p { font-size: 13.5px; color: var(--gray); margin: 0; line-height: 1.6; }
+.al-field { margin-bottom: 15px; }
+.al-field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.al-field input { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px;
+  font-size: 14.5px; font-family: inherit; background: #fff; color: var(--ink); }
+.al-field input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,46,191,.1); }
+.al-btn { width: 100%; padding: 12px; border-radius: 10px; border: none; cursor: pointer;
+  background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; font-size: 15px; font-weight: 700;
+  font-family: inherit; transition: all .22s; }
+.al-btn:hover:not(:disabled) { opacity: .93; transform: translateY(-1px); }
+.al-btn:disabled { opacity: .6; cursor: not-allowed; }
+.al-err { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 13px;
+  padding: 10px 13px; border-radius: 9px; margin-bottom: 15px; line-height: 1.6; }
+.al-err:empty { display: none; }
+.al-note { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--gray); line-height: 1.75; text-align: center; }
+.al-note a { color: var(--purple); text-decoration: none; font-weight: 600; }
+.al-note a:hover { text-decoration: underline; }
+.al-hint { margin-top: 12px; text-align: center; font-size: 12px; color: #94A3B8; }
+</style>
+</head>
+<body>
+
+<div class="al-wrap">
+  <div class="al-card">
+    <div class="al-logo">
+      <span class="dot">M</span>
+      <span>MaxKB · 管理后台</span>
+    </div>
+    <div class="al-title">
+      <h1>管理员登录</h1>
+      <p>请使用管理员账号登录。此入口仅对 role=admin 开放。</p>
+    </div>
+
+    <div class="al-err" id="al-error"></div>
+
+    <form id="al-form">
+      <div class="al-field">
+        <label for="al-email">管理员邮箱</label>
+        <input type="email" id="al-email" placeholder="管理员邮箱" required autocomplete="username" autofocus>
+      </div>
+      <div class="al-field">
+        <label for="al-password">密码</label>
+        <input type="password" id="al-password" placeholder="管理员密码" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="al-btn" id="al-submit">登录后台</button>
+    </form>
+
+    <div class="al-note">
+      管理员账号由小陶老师统一分配，不对外公开注册。<br>
+      登录遇到问题？联系 <b>2949465671@qq.com</b><br>
+      <a href="admin-orders.html">💳 订单管理（确认收款 / 退款）</a><br>
+      <a href="index.html">← 返回站点首页</a>
+    </div>
+    <div class="al-hint">普通学员请前往 <a href="login.html" style="color:var(--purple);font-weight:600;">学员登录</a></div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('al-form');
+  var errEl = document.getElementById('al-error');
+  var btn = document.getElementById('al-submit');
+
+  function showErr(msg) { errEl.textContent = msg; }
+
+  // 已有会话 → 直接验证角色，管理员则进后台
+  (async function tryExistingSession() {
+    try {
+      var t = window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get();
+      if (!t) return;
+      var me = await window.api.me();
+      if (me && me.user && me.user.role === 'admin') {
+        location.replace('admin.html');
+      } else if (me && me.user) {
+        // 非管理员登录态 → 清掉，避免污染普通学员会话
+        window.api.logout();
+      }
+    } catch (e) { /* 未登录或接口不可达 → 停留在登录页 */ }
+  })();
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    showErr('');
+    var email = document.getElementById('al-email').value.trim();
+    var password = document.getElementById('al-password').value;
+    if (!email || !password) { showErr('请输入邮箱和密码'); return; }
+
+    btn.disabled = true;
+    btn.textContent = '登录中…';
+    try {
+      var r = await window.api.login(email, password);
+      if (!r || !r.user) throw new Error('登录响应异常');
+      if (r.user.role !== 'admin') {
+        window.api.logout();
+        showErr('⚠️ 该账号不是管理员（角色：' + r.user.role + '）。管理员入口仅对管理员开放。');
+        btn.disabled = false; btn.textContent = '登录后台';
+        return;
+      }
+      location.href = 'admin.html';
+    } catch (err) {
+      showErr('登录失败：' + (err && err.message ? err.message : '未知错误'));
+      btn.disabled = false; btn.textContent = '登录后台';
+    }
+  });
+})();
+</script>
+</body>
+</html>

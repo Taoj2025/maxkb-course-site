@@ -169,8 +169,12 @@
     }
     listEl.innerHTML = '<div class="st-empty"><div class="em">⏳</div><p>加载中...</p></div>';
     try {
-      // 1) 已选课程
-      var r1 = await fetch(apiBase() + '/api/courses/enrolled/list', { headers: authHeaders() });
+      // ⚠️ 2027-01-01：统一到 /api/market/* 接口
+      //   旧版走 /api/courses/*，与市场页（/api/market/*）是两套数据源，
+      //   易出现「市场页看不到 / 学习中心看得到」的偏差。现全部同源。
+      //
+      // 1) 我的课程（已选 + 已购）
+      var r1 = await fetch(apiBase() + '/api/market/my-courses', { headers: authHeaders() });
       var d1 = await r1.json();
       if (!r1.ok) throw new Error(d1.error || '加载失败');
       enrolled = d1.items || [];
@@ -179,13 +183,13 @@
       var lessons = {};
       for (var i = 0; i < enrolled.length; i++) {
         var c = enrolled[i];
-        var r2 = await fetch(apiBase() + '/api/courses/' + encodeURIComponent(c.slug), { headers: authHeaders() });
+        var r2 = await fetch(apiBase() + '/api/market/courses/' + encodeURIComponent(c.slug), { headers: authHeaders() });
         var d2 = await r2.json();
         if (r2.ok) lessons[c.slug] = d2.lessons || [];
       }
 
       // 3) 我的完成进度
-      var r3 = await fetch(apiBase() + '/api/courses/my-progress', { headers: authHeaders() });
+      var r3 = await fetch(apiBase() + '/api/market/my-progress', { headers: authHeaders() });
       if (r3.ok) {
         var d3 = await r3.json();
         (d3.items || []).forEach(function (p) { doneSet[p.lesson_id] = p.completed; });
@@ -267,7 +271,7 @@
         var nowDone = !b.classList.contains('done');
         b.disabled = true;
         try {
-          var res = await fetch(apiBase() + '/api/courses/lessons/' + lid + '/progress', {
+          var res = await fetch(apiBase() + '/api/market/lessons/' + lid + '/progress', {
             method: 'POST',
             headers: authHeaders(),
             body: JSON.stringify({ completed: nowDone }),
@@ -289,7 +293,7 @@
         if (!confirm('确认退课？退课后仍可重新选择。')) return;
         b.disabled = true;
         try {
-          var res = await fetch(apiBase() + '/api/courses/' + b.getAttribute('data-drop') + '/unenroll', {
+          var res = await fetch(apiBase() + '/api/market/courses/' + b.getAttribute('data-drop') + '/unenroll', {
             method: 'POST', headers: authHeaders(),
           });
           var d = await res.json();
