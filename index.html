@@ -224,6 +224,10 @@
         style="width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;
         cursor:pointer;font-size:15px;color:var(--ink-2);transition:all .2s;">›</button>
       <div id="hs-dots" style="display:flex;gap:6px;align-items:center;margin-left:6px;"></div>
+      <button id="hs-toggle" aria-label="暂停自动播放" aria-pressed="false"
+        style="width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+        cursor:pointer;font-size:12px;color:var(--ink-2);transition:all .2s;line-height:1;">⏸</button>
+      <div class="hs-progress" title="自动播放进度" aria-hidden="true"><i></i></div>
     </div>
   </div>
 
@@ -287,6 +291,18 @@
     text-decoration:none;transition:all .2s;}
   .hs-empty a:hover{border-color:#D8CCF5;background:#F5F3FF;}
   #hs-prev:hover,#hs-next:hover{border-color:var(--purple);color:var(--purple-deep);transform:scale(1.08);}
+  #hs-toggle:hover{border-color:var(--purple);color:var(--purple-deep);}
+  #hs-toggle[aria-pressed="true"]{background:var(--purple);color:#fff;border-color:var(--purple);}
+  /* 自动播放进度条 —— 2027-01-01
+     轮播本身一直在循环（4.5s 一张，5 张走完回到第一张），但没有任何可见反馈时，
+     页面看起来就是静止的；加上鼠标悬停会暂停，用户的指针停在轮播上就彻底不动了。
+     这条进度条让「正在循环」变成看得见的事实：每转一张，条子重新走一遍。 */
+  .hs-progress{width:104px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-left:2px;}
+  .hs-progress i{display:block;height:100%;width:0;border-radius:2px;
+    background:linear-gradient(90deg,var(--purple-deep),var(--blue));
+    animation:hsFill 4.5s linear infinite;animation-play-state:running;}
+  @keyframes hsFill{from{width:0}to{width:100%}}
+  .hs-progress.paused i{animation-play-state:paused;}
   @media (max-width:900px){
     .hs-track{height:auto;min-height:420px;}
     .hs-slide{grid-template-columns:1fr;grid-template-rows:170px 1fr;}

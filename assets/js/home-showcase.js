@@ -21,6 +21,7 @@
     slides: [],
     index: 0,
     timer: null,
+    userPaused: false,   // 用户用播放/暂停按钮手动停的
     paused: false,
     INTERVAL: 4500,
   };
@@ -185,6 +186,30 @@
     }
     var live = document.getElementById('hs-live');
     if (live) live.textContent = '第 ' + (state.index + 1) + ' / ' + n + ' 张：' + state.slides[state.index].title;
+    syncProgress();
+  }
+
+  /**
+   * 自动播放进度条
+   *
+   * 轮播一直在循环，但「正在循环」这件事本身是看不见的 ——
+   * 4.5s 换一张、动画 0.55s，观感上很容易被当成静止内容。
+   * 这条进度条每转一张重新走一遍，把循环变成可见的事实。
+   * 鼠标悬停暂停时条子也跟着停，用户就知道是「暂停」不是「坏了」。
+   */
+  function progressEl() { return document.querySelector('.hs-progress'); }
+
+  function syncProgress() {
+    var p = progressEl();
+    if (!p) return;
+    var i = p.querySelector('i');
+    if (!i) return;
+    var paused = state.paused || state.userPaused;
+    p.classList.toggle('paused', paused);
+    // 切页时让动画从头再走一遍（去掉动画再触发，确保重新开始）
+    i.style.animation = 'none';
+    void i.offsetWidth;
+    i.style.animation = '';
   }
 
   function start() {
@@ -192,17 +217,30 @@
     // 尊重「减少动效」偏好
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     state.timer = setInterval(function () {
-      if (!state.paused) go(state.index + 1);
+      if (!state.paused && !state.userPaused) go(state.index + 1);
     }, state.INTERVAL);
   }
   function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
-  function restart() { start(); }
+  function restart() { start(); syncProgress(); }
 
   function bindEvents() {
     var root = document.getElementById('hs-showcase');
     if (!root) return;
-    root.addEventListener('mouseenter', function () { state.paused = true; });
-    root.addEventListener('mouseleave', function () { state.paused = false; });
+    root.addEventListener('mouseenter', function () { state.paused = true; syncProgress(); });
+    root.addEventListener('mouseleave', function () { state.paused = false; syncProgress(); });
+
+    // 播放 / 暂停开关
+    var toggle = document.getElementById('hs-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        state.userPaused = !state.userPaused;
+        toggle.setAttribute('aria-pressed', state.userPaused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', state.userPaused ? '继续自动播放' : '暂停自动播放');
+        toggle.textContent = state.userPaused ? '\u25B6' : '\u23F8';
+        syncProgress();
+      });
+    }
 
     document.addEventListener('keydown', function (e) {
       var root = document.getElementById('hs-showcase');
