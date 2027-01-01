@@ -1,6 +1,6 @@
 {
   "source": "aihot.news (FDE 相关筛选)",
-  "updated_at": "2027-01-01T16:33:01.456978+08:00",
+  "updated_at": "2027-01-01T17:03:01.603303+08:00",
   "total": 31,
   "items": [
     {
@@ -25,6 +25,14 @@
       "summary": "《纽约时报》12 月 30 日报道，SpaceX 工程师过去一年多把 Claude 的回答喂给 Grok 做蒸馏训练，Anthropic 今年 1 月切断其访问权限，员工随后改用个人账号和 Blackbox AI 等第三方服务继续。 🔗 阅读原文 via AIHOT · https://aihot.news/items/tepc91h5n666dzo6ax8e66hcm",
       "pub_date": "2026-12-31",
       "author": "noreply@aihot.news (IT之家·人工智能)",
+      "category": "行业动态"
+    },
+    {
+      "title": "用户实测发现 Codex Desktop 在 analytics 关闭时仍上传原始 Git diff",
+      "link": "https://aihot.news/items/cshggicmbgwxt8lwuzqv3v6s5",
+      "summary": "作者在隔离的 Debian 13 Docker 环境中独立复现，Codex Desktop Linux ARM64 版本 26.1218.102019（附带 Codex CLI 0.180.0-alpha.5.1）在 analytics.enabled = false 且本地关闭模型训练开关后。 🔗 阅读原文 via AIHOT · https://aihot.news/items/cshggicmbgwxt8lwuzqv3v6s5",
+      "pub_date": "2026-12-31",
+      "author": "noreply@aihot.news (Codex：GitHub Releases)",
       "category": "行业动态"
     },
     {
@@ -242,14 +250,6 @@
       "pub_date": "2026-12-23",
       "author": "noreply@aihot.news (TechCrunch：AI)",
       "category": "论文"
-    },
-    {
-      "title": "智谱 GLM-5.4 开源发布，首个基于 Loop Transformer 架构的旗舰模型",
-      "link": "https://aihot.news/items/hxbj8e55vff0f2q7icfaqk9yr",
-      "summary": "智谱 Z.ai 宣布 GLM-5.4 现已开放权重，这是其首个基于 Loop Transformer 架构的旗舰模型。模型支持 SGLang、vLLM、TokenSpeed 和 Transformers 部署，权重发布在 https://huggingface.co/zai-org/GLM-5.4。 🔗 阅读原文 via AIHOT · https://aihot.news/items/hxbj8e55vff0f2q7icfaqk9yr",
-      "pub_date": "2026-12-23",
-      "author": "noreply@aihot.news (智谱 Z.ai)",
-      "category": "AI 模型"
     }
   ]
 }
