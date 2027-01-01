@@ -138,6 +138,29 @@ jobs:
               exit 0
             fi
 
+            # ⚠️ 未跟踪文件挡 merge —— 2027-01-01 踩过：
+            #   服务器上有个手工生成的 assets/images/courses/workbuddy.jpg
+            #   （还没进 git），而目标提交里恰好新增了同名文件，
+            #   git merge --ff-only 直接报
+            #   "The following untracked working tree files would be overwritten by merge"
+            #   然后整个同步静默失败 —— 服务器停在旧 commit，线上看不到新内容，
+            #   而且每次推送都失败，看起来像「推了但没生效」。
+            #   上面的检查只看已跟踪文件（git diff --quiet），抓不到这个。
+            #   这里提前检出并给出明确提示。
+            # 只取本地未跟踪且未被 .gitignore 忽略的文件（site/ .audit/ 等不算）
+            UNTRACKED=$(git ls-files --others --exclude-standard)
+            if [ -n "$UNTRACKED" ]; then
+              CONFLICT=$(comm -12 \
+                <(printf '%s\n' "$UNTRACKED" | sort) \
+                <(git ls-tree -r --name-only origin/main | sort))
+              if [ -n "$CONFLICT" ]; then
+                echo "❌ 以下未跟踪文件会被目标提交覆盖，merge 会失败，请先在服务器上删除："
+                printf '%s\n' "$CONFLICT"
+                echo "   （内容与仓库一致的话直接 rm 即可，merge 会把仓库里的版本带下来）"
+                exit 0
+              fi
+            fi
+
             # 只快进，不做硬重置 —— 本地若有未推送的提交不会被抹掉
             git merge --ff-only origin/main
             echo "服务器 HEAD: $(git log -1 --oneline)"

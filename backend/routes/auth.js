@@ -52,6 +52,18 @@ r.post('/register', async (req, res, next) => {
 r.post('/login', async (req, res, next) => {
   try {
     const { email, password } = req.body || {};
+    // 🔍 临时诊断（2027-01-01，排障用，确认后删）：
+    //    只记邮箱 + 口令长度 + 口令指纹，不记明文。
+    //    用来判断「浏览器自动填充了旧口令」还是「口令被截断/变形」。
+    try {
+      const { createHash } = await import('node:crypto');
+      console.log('[login-diag]', JSON.stringify({
+        email: String(email || '').slice(0, 60),
+        len: String(password || '').length,
+        sha: createHash('sha256').update(String(password || '')).digest('hex').slice(0, 12),
+        ua: String(req.headers['user-agent'] || '').slice(0, 40),
+      }));
+    } catch (e) { /* 诊断失败不影响登录 */ }
     if (!email || !password) return res.status(400).json({ error: '邮箱和密码必填' });
 
     const { rows } = await pool.query(
