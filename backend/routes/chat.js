@@ -17,6 +17,7 @@ import { pool } from '../db/pool.js';
 import { respond, detectCommercialIntent } from '../services/agent.js';
 import { ensureSession, saveMessage, ensureSessionTitle, listMemories, clearMemories, createLead } from '../services/memory.js';
 import { AI_MODEL, isAiConfigured } from '../services/ai.js';
+import { memberRequired, checkMemberAccess, MIN_PLAN } from '../middleware/chat-member.js';
 
 const r = Router();
 
@@ -47,7 +48,8 @@ function require_limiter() {
 }
 
 // ---------- 核心：发送消息 ----------
-r.post('/message', chatLimiter, async (req, res, next) => {
+// ⚠️ 会员门禁（2027-01-01）：智能体仅会员可用，后端强制
+r.post('/message', memberRequired(), chatLimiter, async (req, res, next) => {
   try {
     const { visitorId, sessionId, message, pagePath = null } = req.body || {};
 
@@ -126,7 +128,7 @@ r.post('/message', chatLimiter, async (req, res, next) => {
 });
 
 // ---------- 会话列表 ----------
-r.get('/sessions', async (req, res, next) => {
+r.get('/sessions', memberRequired(), async (req, res, next) => {
   try {
     const { visitorId } = req.query;
     if (!visitorId) return res.status(400).json({ error: 'visitorId 必填' });
@@ -141,7 +143,7 @@ r.get('/sessions', async (req, res, next) => {
 });
 
 // ---------- 会话历史 ----------
-r.get('/sessions/:id/messages', async (req, res, next) => {
+r.get('/sessions/:id/messages', memberRequired(), async (req, res, next) => {
   try {
     const { rows } = await pool.query(
       `SELECT id, role, content, is_fallback, created_at
@@ -153,7 +155,7 @@ r.get('/sessions/:id/messages', async (req, res, next) => {
 });
 
 // ---------- 长期记忆 ----------
-r.get('/memories', async (req, res, next) => {
+r.get('/memories', memberRequired(), async (req, res, next) => {
   try {
     const { visitorId } = req.query;
     if (!visitorId) return res.status(400).json({ error: 'visitorId 必填' });
@@ -162,7 +164,7 @@ r.get('/memories', async (req, res, next) => {
 });
 
 // 清除记忆（访客行使「被遗忘权」）
-r.delete('/memories', async (req, res, next) => {
+r.delete('/memories', memberRequired(), async (req, res, next) => {
   try {
     const { visitorId } = req.query;
     if (!visitorId) return res.status(400).json({ error: 'visitorId 必填' });
@@ -195,11 +197,21 @@ r.post('/lead', async (req, res, next) => {
 });
 
 // ---------- 智能体自检（诊断用） ----------
-r.get('/status', (req, res) => {
+r.get('/status', async (req, res) => {
+  // 访问权限判定（不拦截，只报告）—— 前端据此决定显示正常入口还是付费墙
+  const h = req.headers.authorization || '';
+  const token = h.startsWith('Bearer ') ? h.slice(7) : null;
+  const access = await checkMemberAccess(token);
+
   res.json({
     ok: true,
     configured: isAiConfigured(),
     model: AI_MODEL,
+    // ★ 智能体是会员专属功能
+    memberOnly: true,
+    requiredPlan: MIN_PLAN,
+    access: access.ok ? 'granted' : access.code,
+    currentPlan: access.current_plan || null,
     features: {
       shortTermMemory: true,
       longTermMemory: true,

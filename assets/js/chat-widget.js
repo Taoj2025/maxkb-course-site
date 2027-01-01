@@ -87,6 +87,14 @@
   box-shadow:0 20px 60px rgba(15,23,42,.22);display:none;flex-direction:column;overflow:hidden;
   border:1px solid rgba(15,23,42,.06)}
 .xq-panel.open{display:flex}
+.xq-lock{padding:34px 26px;text-align:center;color:#334155}
+.xq-lock .ic{font-size:40px;margin-bottom:12px}
+.xq-lock h3{font-size:16px;font-weight:800;margin:0 0 9px;color:#1E293B}
+.xq-lock p{font-size:13px;line-height:1.8;color:#64748B;margin:0 0 18px}
+.xq-lock .acts{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.xq-lock .btn{display:inline-block;padding:10px 20px;border-radius:9px;font-size:13.5px;font-weight:700;text-decoration:none}
+.xq-lock .btn-main{background:linear-gradient(135deg,#5B2EBF,#3B82F6);color:#fff}
+.xq-lock .btn-ghost{background:#F1F5F9;color:#334155}
 .xq-head{background:linear-gradient(135deg,#5B2EBF,#3B82F6);color:#fff;padding:14px 16px;flex:0 0 auto;
   display:flex;align-items:center;gap:10px}
 .xq-head .xq-avatar{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.2);
@@ -335,6 +343,11 @@
   }
 
   async function send(text) {
+    // 会员门禁二次校验（权限可能已过期/降级）
+    if (accessState !== 'granted') {
+      await checkAccess();
+      if (accessState !== 'granted') { renderLock(); return; }
+    }
     if (busy) return;
     const msg = String(text || '').trim();
     if (!msg) return;
@@ -423,6 +436,62 @@
     }
   }
 
+  // ---------- 会员门禁（2027-01-01）----------
+  // 智能体仅会员可用：前端先查 /api/chat/status 拿访问权限，
+  // 非会员显示付费墙；后端也有强制门禁（middleware/chat-member.js）。
+  let accessState = null;   // 'granted' | 'NEED_LOGIN' | 'NEED_MEMBERSHIP' | null（未探测）
+
+  async function checkAccess() {
+    try {
+      var t = window.MAXKB_API_TOKEN ? window.MAXKB_API_TOKEN.get() : '';
+      var res = await fetch('/api/chat/status', {
+        headers: t ? { Authorization: 'Bearer ' + t } : {}
+      });
+      if (!res.ok) { accessState = 'NEED_LOGIN'; return accessState; }
+      var d = await res.json();
+      accessState = d.access || 'NEED_LOGIN';
+      return accessState;
+    } catch (e) {
+      accessState = 'NEED_LOGIN';
+      return accessState;
+    }
+  }
+
+  function renderLock() {
+    var body = document.getElementById('xq-body');
+    if (!body) return;
+    var quick = document.querySelector('.xq-quick');
+    var input = document.querySelector('.xq-input');
+    if (quick) quick.style.display = 'none';
+    if (input) input.style.display = 'none';
+
+    var needLogin = accessState === 'NEED_LOGIN';
+    body.innerHTML =
+      '<div class="xq-lock">' +
+        '<div class="ic">' + (needLogin ? '🔐' : '💎') + '</div>' +
+        '<h3>' + (needLogin ? '登录后使用智能助手' : '智能助手是会员专属功能') + '</h3>' +
+        '<p>' + (needLogin
+          ? '小Q 智能助手会记住您的学习进度与关注方向，跨设备不丢失。'
+          : '小Q 智能助手可解答课程问题、对比技术选型、协助企业 AI 落地评估。') +
+        '<br>体验会员及以上等级即可使用。</p>' +
+        '<div class="acts">' +
+          (needLogin
+            ? '<a class="btn btn-main" href="login.html?next=' + encodeURIComponent(location.pathname + location.search) + '">登录 / 注册</a>'
+            : '<a class="btn btn-main" href="membership.html">查看会员权益</a>') +
+          '<a class="btn btn-ghost" href="courses.html">先逛逛课程</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function restoreChat() {
+    var quick = document.querySelector('.xq-quick');
+    var input = document.querySelector('.xq-input');
+    if (quick) quick.style.display = '';
+    if (input) input.style.display = '';
+    var body = document.getElementById('xq-body');
+    if (body && !body.querySelector('.xq-msg')) welcome();
+  }
+
   // ---------- 初始化 ----------
   function init() {
     const style = document.createElement('style');
@@ -432,9 +501,22 @@
     els = build();
     welcome();
 
-    els.launcher.addEventListener('click', () => {
+    els.launcher.addEventListener('click', async () => {
       els.panel.classList.add('open');
       els.launcher.classList.add('hidden');
+
+      // 会员门禁：先探测权限，非会员显示付费墙
+      if (accessState === null) {
+        var body = document.getElementById('xq-body');
+        if (body) body.innerHTML = '<div class="xq-lock"><div class="ic">⏳</div><p>正在检查访问权限…</p></div>';
+        await checkAccess();
+      }
+      if (accessState === 'granted') {
+        restoreChat();
+      } else {
+        renderLock();
+        return;
+      }
       const ta = document.getElementById('xq-ta');
       if (ta) ta.focus();
     });

@@ -111,6 +111,11 @@
 .ac-preview code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 12.5px; }
 .ac-preview pre { background: #0F172A; color: #E2E8F0; padding: 13px 15px; border-radius: 9px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; }
 .ac-preview pre code { background: none; color: inherit; padding: 0; }
+
+.md-figure { margin: 18px 0; text-align: center; }
+.md-figure img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 18px rgba(15,23,42,.12); }
+.md-figure figcaption { font-size: 12.5px; color: var(--gray); margin-top: 8px; line-height: 1.6; }
+.md-figure-fail { padding: 24px; background: #F8FAFC; border: 1px dashed var(--line); border-radius: 9px; color: var(--gray); font-size: 13px; }
 .ac-preview blockquote { border-left: 3px solid var(--purple); padding: 6px 0 6px 14px; margin: 10px 0; color: var(--ink-2); background: #F8FAFC; }
 .ac-preview iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 9px; }
 .ac-preview .extlink { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px;
@@ -151,6 +156,7 @@
         <a href="admin-password.html">密码管理</a>
         <a href="admin-track.html">访问记录</a>
         <a href="admin-settings.html">站点设置</a>
+        <a href="admin-media.html">课程媒体</a>
         <a href="admin-courses.html">课程管理</a>
         <a href="admin-login.html">切换账号</a>
       </div>
@@ -233,6 +239,14 @@
     });
     // 行内代码
     s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    // ★ 图片：![alt](url) —— 课程内容「图文并茂」的关键
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
+      function (m, alt, url) {
+        return '<figure class="md-figure"><img src="' + url + '" alt="' + alt +
+               '" loading="lazy" onerror="this.outerHTML=\'<div class=\"md-figure-fail\">🖼️ 图片加载失败：' + alt + '</div>\'">' +
+               (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>';
+      });
+
     // 表格
     s = s.replace(/^\|([^\n]+)\|\n\|([-:\s|]+)\|\n((?:\|[^\n]*\|\n?)+)/gm, function (m, head, sep, body) {
       var ths = head.split('|').filter(Boolean).map(function (x) { return '<th>' + x.trim() + '</th>'; }).join('');

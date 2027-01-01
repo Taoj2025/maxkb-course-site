@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程媒体 · 管理后台 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="课程介绍视频与图集管理：粘贴视频链接自动解析嵌入、添加介绍图、课时插图。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.md-body { background: #F8FAFC; min-height: 100vh; padding: 24px 20px 60px; }
+.md-wrap { max-width: 1200px; margin: 0 auto; }
+.md-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.md-head h1 { font-size: 21px; color: var(--ink); font-weight: 800; margin: 0; }
+.md-head .sub { font-size: 13px; color: var(--gray); margin-top: 4px; }
+.md-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.md-nav a { padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.md-nav a:hover { border-color: var(--purple); color: var(--purple-deep); }
+
+.md-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 16px; }
+.md-card > h3 { padding: 14px 18px; font-size: 14px; color: var(--ink); font-weight: 800; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; }
+.md-card > h3 .hint { margin-left: auto; font-size: 11.5px; color: var(--gray); font-weight: 500; }
+.md-pad { padding: 18px; }
+
+.md-course { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.md-course:last-child { border-bottom: none; }
+.md-course .hd { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+.md-course .ic { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg,#EDE9FE,#DBEAFE);
+  display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+.md-course .tt { flex: 1; min-width: 160px; }
+.md-course .tt h4 { font-size: 14.5px; color: var(--ink); font-weight: 700; margin: 0 0 3px; }
+.md-course .tt .m { font-size: 11.5px; color: var(--gray); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.md-media { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 11px; }
+.md-item { border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; min-width: 210px; flex: 1; background: #FCFCFD; }
+.md-item .tp { font-size: 11px; font-weight: 800; color: var(--purple); letter-spacing: .4px; margin-bottom: 5px; }
+.md-item .nm { font-size: 13px; color: var(--ink); font-weight: 700; margin-bottom: 4px; }
+.md-item .ur { font-size: 11.5px; color: var(--gray); word-break: break-all; line-height: 1.5; }
+.md-item .em { font-size: 12px; color: #94A3B8; font-style: italic; }
+.md-item img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; margin-bottom: 7px; }
+.md-item .acts { display: flex; gap: 6px; margin-top: 8px; }
+
+.md-field { margin-bottom: 14px; }
+.md-field > label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.md-field input, .md-field textarea, .md-field select {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 13.5px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.md-field textarea { resize: vertical; min-height: 64px; line-height: 1.7; }
+.md-field input:focus, .md-field textarea:focus, .md-field select:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,46,191,.1); }
+.md-hint { font-size: 11.5px; color: var(--gray); margin-top: 5px; line-height: 1.55; }
+.md-btn { padding: 8px 15px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  border: none; font-family: inherit; background: #F3F4F6; color: #334155; }
+.md-btn:hover { background: #E8EAF0; }
+.md-btn.primary { background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; }
+.md-btn.primary:hover { opacity: .92; }
+.md-btn.danger { background: #FEE2E2; color: #B91C1C; }
+.md-btn.sm { padding: 5px 10px; font-size: 11.5px; border-radius: 6px; }
+
+.md-err { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 12.5px;
+  padding: 10px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.md-err:empty { display: none; }
+.md-ok { background: #F0FDF4; border: 1px solid #86EFAC; color: #15803D; font-size: 12.5px;
+  padding: 10px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.md-ok:empty { display: none; }
+.md-note { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px;
+  padding: 13px 16px; font-size: 12.5px; color: #1E40AF; line-height: 1.75; margin-bottom: 16px; }
+.md-note b { font-weight: 800; }
+</style>
+</head>
+<body>
+
+<div class="md-body">
+  <div class="md-wrap">
+
+    <div class="md-head">
+      <div>
+        <h1>🎬 课程媒体</h1>
+        <div class="sub">课程介绍视频 · 介绍图集 · 课时插图</div>
+      </div>
+      <div class="md-nav">
+        <a href="admin.html">← 管理后台</a>
+        <a href="admin-courses.html">📋 课程管理</a>
+        <a href="admin-content.html">📚 内容编辑</a>
+        <a href="admin-track.html">📊 访问记录</a>
+        <a href="admin-login.html">切换账号</a>
+      </div>
+    </div>
+
+    <div class="md-note">
+      <b>关于「课程介绍视频」：</b>服务器不生成视频，平台提供的是<b>视频位</b>——
+      粘贴视频链接（B站 / YouTube / 腾讯视频 / 直链 mp4）即可自动解析并嵌入播放。
+      未配置时前台显示引导而非空白。<br>
+      <b>建议：</b>每门课录一段 2–5 分钟的课程介绍（讲清学什么、怎么学、适合谁），
+      放到 B站设为「无需登录可见」，把链接粘到这里即可。
+    </div>
+
+    <div class="md-card">
+      <h3>🎓 各课程媒体<span class="hint">介绍视频 / 介绍图</span></h3>
+      <div id="md-list"><div class="md-pad" style="color:var(--gray);font-size:13px;">加载中…</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 弹窗 -->
+<div class="md-mask" id="md-mask" style="position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:950;display:none;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:15px;max-width:600px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.35);">
+    <div style="padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;">
+      <h3 id="md-modal-title" style="font-size:17px;color:var(--ink);font-weight:800;margin:0;flex:1;">编辑</h3>
+      <button class="md-btn" onclick="document.getElementById('md-mask').style.display='none'">✕</button>
+    </div>
+    <div style="padding:20px 22px;">
+      <div class="md-err" id="md-err"></div>
+      <div class="md-ok" id="md-ok"></div>
+      <div id="md-form"></div>
+    </div>
+    <div style="padding:14px 22px;border-top:1px solid var(--line);background:#FCFCFD;display:flex;gap:9px;justify-content:flex-end;">
+      <button class="md-btn" onclick="document.getElementById('md-mask').style.display='none'">取消</button>
+      <button class="md-btn primary" id="md-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = { courses: [], media: {} };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() { return (window.MAXKB_CONFIG || {}).API_BASE || ''; }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+  async function api(path, opts = {}) {
+    var res = await fetch(apiBase() + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    var d = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(d.error || ('HTTP ' + res.status));
+    return d;
+  }
+  function toast(msg, kind) {
+    var el = document.getElementById('md-toast');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'md-toast';
+      el.style.cssText = 'position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;' +
+        'padding:12px 20px;border-radius:9px;font-size:13.5px;font-weight:600;z-index:999;';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.background = kind === 'err' ? '#DC2626' : '#059669';
+    el.style.display = 'block';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.style.display = 'none'; }, 2600);
+  }
+
+  async function requireAdmin() {
+    if (!token()) { location.replace('admin-login.html'); return false; }
+    try {
+      var me = await window.api.me();
+      if (!me || !me.user || me.user.role !== 'admin') {
+        window.api.logout(); location.replace('admin-login.html'); return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function load() {
+    var r = await api('/api/admin/courses/manage');
+    state.courses = r.items || [];
+    for (var i = 0; i < state.courses.length; i++) {
+      var c = state.courses[i];
+      try {
+        var m = await api('/api/admin/media/course/' + c.id);
+        state.media[c.id] = m.items || [];
+      } catch (e) { state.media[c.id] = []; }
+    }
+    render();
+  }
+
+  function render() {
+    var wrap = document.getElementById('md-list');
+    wrap.innerHTML = state.courses.map(function (c) {
+      var items = state.media[c.id] || [];
+      var video = items.filter(function (x) { return x.media_type === 'intro_video'; })[0];
+      var imgs = items.filter(function (x) { return x.media_type === 'cover' || x.media_type === 'gallery'; });
+
+      var blocks = '';
+
+      // 视频位
+      blocks += '<div class="md-item">' +
+        '<div class="tp">🎬 课程介绍视频</div>' +
+        (video && video.embed_url
+          ? '<div class="nm">' + esc(video.title || '已配置') + '</div>' +
+            '<div class="ur">' + esc(video.url) + '</div>' +
+            '<div class="ur" style="color:#15803D;margin-top:3px;">✓ 已解析：' + esc(video.provider || '') + '</div>'
+          : '<div class="em">未配置 —— 点「配置视频」粘贴链接</div>') +
+        '<div class="acts"><button class="md-btn sm primary" data-video="' + esc(c.id) + '">' +
+          (video && video.embed_url ? '更换视频' : '配置视频') + '</button>' +
+        (video && video.id ? '<button class="md-btn sm danger" data-del="' + esc(video.id) + '">删除</button>' : '') +
+        '</div></div>';
+
+      // 介绍图
+      imgs.forEach(function (im) {
+        blocks += '<div class="md-item">' +
+          '<div class="tp">🖼️ 介绍图</div>' +
+          (im.image_url ? '<img src="' + esc(im.image_url) + '" alt="" loading="lazy">' : '') +
+          '<div class="nm">' + esc(im.title || '介绍图') + '</div>' +
+          (im.caption ? '<div class="ur">' + esc(im.caption) + '</div>' : '') +
+          '<div class="acts"><button class="md-btn sm" data-imgedit="' + esc(im.id) + '" data-course="' + esc(c.course_id || c.id) + '">编辑</button>' +
+          '<button class="md-btn sm danger" data-del="' + esc(im.id) + '">删除</button></div>' +
+          '</div>';
+      });
+
+      blocks += '<div class="md-item" style="border-style:dashed;">' +
+        '<div class="tp">➕ 添加</div>' +
+        '<div class="em">为这门课添加一张介绍图（市场卡片 / 课程页顶部使用）</div>' +
+        '<div class="acts"><button class="md-btn sm primary" data-img="' + esc(c.id) + '">添加介绍图</button></div>' +
+        '</div>';
+
+      return '<div class="md-course">' +
+        '<div class="hd">' +
+          '<div class="ic">' + esc(c.icon || '📘') + '</div>' +
+          '<div class="tt"><h4>' + esc(c.title) + '</h4>' +
+            '<div class="m"><span>' + esc(c.slug) + '</span>' +
+            '<span>' + c.lessonsTotal + ' 课时</span>' +
+            '<span>内容 ' + c.lessonsWithContent + '/' + c.lessonsTotal + '</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="md-media">' + blocks + '</div>' +
+      '</div>';
+    }).join('');
+    bindActions(wrap);
+  }
+
+  function bindActions(wrap) {
+    wrap.querySelectorAll('[data-video]').forEach(function (b) {
+      b.addEventListener('click', function () { openVideo(b.getAttribute('data-video')); });
+    });
+    wrap.querySelectorAll('[data-img]').forEach(function (b) {
+      b.addEventListener('click', function () { openImage(b.getAttribute('data-img'), null); });
+    });
+    wrap.querySelectorAll('[data-imgedit]').forEach(function (b) {
+      b.addEventListener('click', function () { openImage(b.getAttribute('data-course'), b.getAttribute('data-imgedit')); });
+    });
+    wrap.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', async function () {
+        if (!confirm('确认删除该媒体？')) return;
+        try {
+          await api('/api/admin/media/' + b.getAttribute('data-del'), { method: 'DELETE' });
+          toast('✅ 已删除');
+          load();
+        } catch (e) { toast(e.message, 'err'); }
+      });
+    });
+  }
+
+  function openModal(title, formHtml) {
+    document.getElementById('md-modal-title').textContent = title;
+    document.getElementById('md-form').innerHTML = formHtml;
+    document.getElementById('md-err').textContent = '';
+    document.getElementById('md-ok').textContent = '';
+    document.getElementById('md-mask').style.display = 'flex';
+  }
+
+  function openVideo(courseId) {
+    var items = state.media[courseId] || [];
+    var v = items.filter(function (x) { return x.media_type === 'intro_video'; })[0];
+    openModal('配置课程介绍视频',
+      '<div class="md-field"><label>视频链接</label>' +
+        '<input id="v-url" value="' + esc(v ? v.url || '' : '') + '" placeholder="https://www.bilibili.com/video/BV1xx411c7mD">' +
+        '<div class="md-hint">支持 B站（可带 ?p= 分P）/ YouTube / 腾讯视频 / 直链 mp4，保存时自动解析为可嵌入地址</div></div>' +
+      '<div class="md-field"><label>视频标题</label>' +
+        '<input id="v-title" value="' + esc(v ? v.title || '' : '') + '" placeholder="课程介绍视频"></div>' +
+      '<div class="md-field"><label>时长（可选）</label>' +
+        '<input id="v-dur" value="' + esc(v ? v.duration || '' : '') + '" placeholder="3:25"></div>' +
+      '<div class="md-field"><label>说明文字</label>' +
+        '<textarea id="v-cap" placeholder="这段视频讲什么">' + esc(v ? v.caption || '' : '') + '</textarea></div>' +
+      '<button class="md-btn sm" id="v-test">🔍 测试解析</button>' +
+      '<span id="v-test-out" class="md-hint"></span>');
+
+    document.getElementById('v-test').addEventListener('click', async function () {
+      try {
+        var r = await api('/api/admin/media/parse-video', {
+          method: 'POST', body: { url: document.getElementById('v-url').value.trim() },
+        });
+        document.getElementById('v-test-out').innerHTML =
+          '<span style="color:#15803D;">✓ ' + esc(r.provider) + ' · ' + esc(r.note || '') + '</span>';
+      } catch (e) {
+        document.getElementById('v-test-out').innerHTML = '<span style="color:#DC2626;">✗ ' + esc(e.message) + '</span>';
+      }
+    });
+
+    document.getElementById('md-save').onclick = async function () {
+      var btn = this;
+      btn.disabled = true; btn.textContent = '保存中…';
+      try {
+        var body = {
+          media_type: 'intro_video',
+          title: document.getElementById('v-title').value,
+          url: document.getElementById('v-url').value.trim(),
+          duration: document.getElementById('v-dur').value,
+          caption: document.getElementById('v-cap').value,
+          is_primary: true,
+        };
+        if (v) {
+          await api('/api/admin/media/' + v.id, { method: 'PUT', body: body });
+        } else {
+          await api('/api/admin/media/course/' + courseId, { method: 'POST', body: body });
+        }
+        document.getElementById('md-ok').textContent = '✅ 已保存';
+        document.getElementById('md-mask').style.display = 'none';
+        toast('✅ 视频已保存');
+        load();
+      } catch (e) {
+        document.getElementById('md-err').textContent = e.message;
+        btn.disabled = false; btn.textContent = '保存';
+      }
+    };
+  }
+
+  function openImage(courseId, mediaId) {
+    var items = state.media[courseId] || [];
+    var im = mediaId ? items.filter(function (x) { return x.id === mediaId; })[0] : null;
+    openModal(im ? '编辑介绍图' : '添加介绍图',
+      '<div class="md-field"><label>图片地址</label>' +
+        '<input id="i-url" value="' + esc(im ? im.image_url || '' : '') + '" placeholder="assets/images/course-intro/xxx.jpg">' +
+        '<div class="md-hint">站内路径或完整 URL；建议 1600×900</div></div>' +
+      '<div class="md-field"><label>标题</label>' +
+        '<input id="i-title" value="' + esc(im ? im.title || '' : '') + '"></div>' +
+      '<div class="md-field"><label>说明文字</label>' +
+        '<textarea id="i-cap">' + esc(im ? im.caption || '' : '') + '</textarea></div>' +
+      '<div class="md-field"><label>类型</label>' +
+        '<select id="i-type"><option value="cover">封面图（每课一张）</option>' +
+        '<option value="gallery">图集（可多张）</option></select></div>' +
+      (im ? '' : '<div class="md-field"><label>设为主要</label>' +
+        '<select id="i-primary"><option value="1">是（作为封面）</option><option value="0">否</option></select></div>'));
+
+    document.getElementById('md-save').onclick = async function () {
+      var btn = this;
+      btn.disabled = true; btn.textContent = '保存中…';
+      var body = {
+        media_type: document.getElementById('i-type').value,
+        image_url: document.getElementById('i-url').value.trim(),
+        title: document.getElementById('i-title').value,
+        caption: document.getElementById('i-cap').value,
+        is_primary: (document.getElementById('i-primary') || {}).value === '1',
+      };
+      try {
+        if (im) {
+          await api('/api/admin/media/' + im.id, { method: 'PUT', body: body });
+        } else {
+          await api('/api/admin/media/course/' + courseId, { method: 'POST', body: body });
+        }
+        document.getElementById('md-mask').style.display = 'none';
+        toast('✅ 已保存');
+        load();
+      } catch (e) {
+        document.getElementById('md-err').textContent = e.message;
+        btn.disabled = false; btn.textContent = '保存';
+      }
+    };
+  }
+
+  (async function init() {
+    if (!await requireAdmin()) return;
+    try { await load(); }
+    catch (e) {
+      document.getElementById('md-list').innerHTML =
+        '<div class="md-pad" style="color:#DC2626;">加载失败：' + esc(e.message) + '</div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

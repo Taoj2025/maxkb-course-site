@@ -61,6 +61,11 @@
 .ln-content code { background: #F1F5F9; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 13px; color: #7C3AED; }
 .ln-content pre { background: #0F172A; color: #E2E8F0; padding: 17px 20px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.7; margin: 14px 0; }
 .ln-content pre code { background: none; color: inherit; padding: 0; font-size: 13px; }
+
+.md-figure { margin: 18px 0; text-align: center; }
+.md-figure img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 18px rgba(15,23,42,.12); }
+.md-figure figcaption { font-size: 12.5px; color: var(--gray); margin-top: 8px; line-height: 1.6; }
+.md-figure-fail { padding: 24px; background: #F8FAFC; border: 1px dashed var(--line); border-radius: 9px; color: var(--gray); font-size: 13px; }
 .ln-content blockquote { border-left: 3px solid var(--purple); padding: 10px 0 10px 16px; margin: 14px 0; color: var(--ink-2); background: #F8FAFC; border-radius: 0 8px 8px 0; }
 .ln-content blockquote p { margin: 4px 0; }
 .ln-content iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 10px; margin: 14px 0; background: #0F172A; }
@@ -123,6 +128,9 @@
       <h3>课程目录</h3>
       <div id="ln-list"><div style="padding:20px;color:var(--gray);font-size:13px;">加载中…</div></div>
     </aside>
+    <div class="ln-wrap">
+      <div id="ln-media"></div>
+    </div>
     <main class="ln-main" id="ln-main">
       <div class="ln-empty"><div class="ic">📖</div><p>加载中…</p></div>
     </main>
@@ -162,6 +170,14 @@
       return 'BLOCK' + (blocks.length - 1) + '';
     });
     s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    // ★ 图片：![alt](url) —— 课程内容「图文并茂」的关键
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
+      function (m, alt, url) {
+        return '<figure class="md-figure"><img src="' + url + '" alt="' + alt +
+               '" loading="lazy" onerror="this.outerHTML=\'<div class=\"md-figure-fail\">🖼️ 图片加载失败：' + alt + '</div>\'">' +
+               (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>';
+      });
+
     s = s.replace(/^\|([^\n]+)\|\n\|([-:\s|]+)\|\n((?:\|[^\n]*\|\n?)+)/gm, function (m, head, sep, body) {
       var ths = head.split('|').filter(Boolean).map(function (x) { return '<th>' + x.trim() + '</th>'; }).join('');
       var tds = body.trim().split('\n').map(function (row) {
@@ -227,6 +243,7 @@
       '<div class="t">学习进度 ' + pct + '%</div><div class="bar"><i style="width:' + pct + '%"></i></div>';
 
     renderList();
+    loadCourseMedia(d.course.slug);
 
     if (!d.unlocked) { renderLocked(d); return; }
 
@@ -242,6 +259,57 @@
     }
     if (target) openLesson(target.id);
     else renderEmpty();
+  }
+
+  // ── 课程介绍视频 + 图集 ──
+  function loadCourseMedia(slug) {
+    fetch(apiBase() + '/api/media/course/' + encodeURIComponent(slug), { headers: authHeaders() })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.ok) renderCourseMedia(d); })
+      .catch(function () {});
+  }
+
+  function renderCourseMedia(d) {
+    var bar = document.getElementById('ln-media');
+    if (!bar) return;
+    var html = '';
+
+    // 介绍视频
+    if (d.introVideo && d.introVideo.embedUrl) {
+      html += '<div style="margin-bottom:18px;">' +
+        '<div class="ln-title-bar" style="padding:14px 18px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;">' +
+          '<b style="font-size:14px;color:var(--ink);">🎬 课程介绍视频</b>' +
+          (d.introVideo.duration ? '<span style="font-size:12px;color:var(--gray);margin-left:8px;">' + esc(d.introVideo.duration) + '</span>' : '') +
+        '</div>' +
+        '<iframe src="' + esc(d.introVideo.embedUrl) + '" style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0F172A;" ' +
+          'allowfullscreen allow="encrypted-media; picture-in-picture" referrerpolicy="no-referrer"></iframe>' +
+        (d.introVideo.caption ? '<div style="font-size:12.5px;color:var(--gray);margin-top:7px;">' + esc(d.introVideo.caption) + '</div>' : '') +
+        '</div>';
+    } else if (d.introVideo) {
+      // 有视频位但未填链接 → 引导（不空白）
+      html += '<div style="margin-bottom:18px;padding:16px 18px;border:1px dashed var(--line);border-radius:12px;background:#FCFCFD;">' +
+        '<b style="font-size:13.5px;color:var(--ink-2);">🎬 课程介绍视频</b>' +
+        '<div style="font-size:12.5px;color:var(--gray);margin-top:5px;">视频位已预留，管理员在后台粘贴视频链接后即可在此播放。</div>' +
+        '</div>';
+    }
+
+    // 图集
+    if (d.gallery && d.gallery.length) {
+      html += '<div style="margin-bottom:18px;">' +
+        '<div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:9px;">🖼️ 课程图解</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">' +
+        d.gallery.map(function (g) {
+          return '<figure style="margin:0;">' +
+            '<img src="' + esc(g.imageUrl) + '" alt="' + esc(g.caption || g.title || '') + '" loading="lazy" ' +
+              'style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;" ' +
+              'onerror="this.outerHTML=\'<div style=\"padding:30px;text-align:center;color:var(--gray);font-size:12.5px;background:#F8FAFC;border-radius:10px;\">🖼️ 封面加载失败</div>\'">' +
+            (g.caption ? '<figcaption style="font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5;">' + esc(g.caption) + '</figcaption>' : '') +
+            '</figure>';
+        }).join('') +
+        '</div></div>';
+    }
+
+    bar.innerHTML = html;
   }
 
   function renderList() {

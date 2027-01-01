@@ -575,6 +575,24 @@
   // ══════════════════════════════════════════════
   // 加载课程
   // ══════════════════════════════════════════════
+  // 加载各课程的介绍视频标记
+  async function loadMediaFlags() {
+    var items = (state.data && state.data.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      (function (c) {
+        fetch(apiBase() + '/api/media/course/' + encodeURIComponent(c.slug), { headers: authHeaders() })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !d.ok) return;
+            c.hasVideo = !!(d.introVideo && d.introVideo.embedUrl);
+            c.hasGallery = !!(d.gallery && d.gallery.length);
+            renderCards(state.data);
+          })
+          .catch(function () {});
+      })(items[i]);
+    }
+  }
+
   async function loadCourses() {
     var grid = document.getElementById('mk-grid');
     grid.innerHTML = '<div class="mk-skel">加载中…</div>';
@@ -595,6 +613,7 @@
       data = d;
       renderBanner(d);
       renderCards(d);
+      loadMediaFlags();
     } catch (e) {
       grid.innerHTML = '<div class="mk-empty"><div class="em">⚠️</div><h3>加载失败</h3><p>' + esc(e.message) + '</p></div>';
     }
@@ -639,6 +658,7 @@
       var flags = '';
       if (c.owned || c.paid) flags += '<div class="mk-flag mk-flag-owned">✓ 已拥有</div>';
       else if (c.locked) flags += '<div class="mk-flag mk-flag-lock">🔒 ' + esc(PLAN_LABEL[c.min_plan] || c.min_plan) + '</div>';
+      if (c.hasVideo) flags += '<div class="mk-flag" style="background:rgba(124,58,237,.85);">🎬 介绍视频</div>';
 
       var meta = [];
       meta.push('<span class="lv-' + esc(c.level) + '">' + esc(LEVEL_LABEL[c.level] || c.level) + '</span>');

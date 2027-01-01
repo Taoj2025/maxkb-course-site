@@ -29,6 +29,7 @@ import trackRouter      from './routes/track.js';
 import adminTrackRouter from './routes/admin-track.js';
 import adminCoursesManageRouter from './routes/admin-courses-manage.js';
 import siteSettingsRouter from './routes/site-settings.js';
+import mediaRouter, { adminMediaRouter } from './routes/media.js';
 
 const app = express();
 
@@ -67,6 +68,8 @@ app.use('/api/market',    marketRouter);
 app.use('/api/content',   contentRouter);
 // ⚠️ 站点设置挂 /api/site —— 注意 admin 路由下的 /settings 是另一套（/api/admin/...）
 app.use('/api/site',      siteSettingsRouter);
+app.use('/api/media',     mediaRouter);
+app.use('/api/admin/media', adminMediaRouter);
 app.use('/api/track',     trackRouter);
 // ⚠️ 必须在 adminRouter 之前挂载 —— adminRouter 内部有 notFound 兜底，
 //    若 admin-orders 先落到它，订单接口会被吃掉（返回 404 而非 401/数据）
