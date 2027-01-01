@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>访问记录 · 管理后台 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="用户访问记录看板：访问量、观看时长、内容热度排行、用户明细、导出。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.at-body { background: #F8FAFC; min-height: 100vh; padding: 24px 20px 60px; }
+.at-wrap { max-width: 1320px; margin: 0 auto; }
+.at-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.at-head h1 { font-size: 21px; color: var(--ink); font-weight: 800; margin: 0; }
+.at-head .sub { font-size: 13px; color: var(--gray); margin-top: 4px; }
+.at-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.at-nav a { padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.at-nav a:hover { border-color: var(--purple); color: var(--purple-deep); }
+
+.at-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 12px; margin-bottom: 18px; }
+.at-kpi { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 16px 18px; }
+.at-kpi .lb { font-size: 12px; color: var(--gray); margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+.at-kpi .v { font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -.5px; line-height: 1.2; }
+.at-kpi .d { font-size: 11.5px; margin-top: 4px; }
+.at-kpi .up { color: #15803D; font-weight: 700; }
+.at-kpi .down { color: #DC2626; font-weight: 700; }
+.at-kpi.accent { background: linear-gradient(135deg,#1E1B4B,#4C1D95); border-color: #4C1D95; }
+.at-kpi.accent .lb, .at-kpi.accent .d { color: rgba(255,255,255,.75); }
+.at-kpi.accent .v { color: #fff; }
+
+.at-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 16px; }
+.at-card > h3 { padding: 14px 18px; font-size: 14px; color: var(--ink); font-weight: 800; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; }
+.at-card > h3 .hint { margin-left: auto; font-size: 11.5px; color: var(--gray); font-weight: 500; }
+.at-pad { padding: 18px; }
+
+.at-tools { padding: 12px 18px; border-bottom: 1px solid var(--line); display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.at-tools select, .at-tools input { padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-family: inherit; background: #fff; }
+.at-tools input { width: 220px; }
+.at-btn { padding: 8px 15px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: none; font-family: inherit; background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; text-decoration: none; display: inline-block; }
+.at-btn:hover { opacity: .92; color: #fff; }
+.at-btn.ghost { background: #F3F4F6; color: #334155; }
+.at-btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+.at-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.at-table th { background: #F8FAFC; padding: 10px 13px; text-align: left; font-size: 11.5px;
+  font-weight: 800; color: var(--ink-2); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.at-table td { padding: 11px 13px; border-bottom: 1px solid var(--line); }
+.at-table tbody tr:last-child td { border-bottom: none; }
+.at-table tbody tr:hover { background: #FCFCFD; }
+.at-num { font-variant-numeric: tabular-nums; text-align: right; }
+.at-bar-cell { min-width: 110px; }
+.at-bar { height: 6px; background: #E8EAF0; border-radius: 3px; overflow: hidden; }
+.at-bar i { display: block; height: 100%; background: linear-gradient(90deg,#5B2EBF,#3B82F6); border-radius: 3px; }
+.at-pill { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.at-empty { text-align: center; padding: 40px 20px; color: var(--gray); font-size: 13px; }
+.at-scroll { overflow-x: auto; }
+
+/* 趋势图 */
+.at-chart { display: flex; align-items: flex-end; gap: 4px; height: 150px; padding: 12px 0 0; }
+.at-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; height: 100%; }
+.at-col .bar { width: 100%; max-width: 30px; background: linear-gradient(180deg,#7C3AED,#3B82F6);
+  border-radius: 4px 4px 0 0; min-height: 2px; transition: opacity .18s; position: relative; }
+.at-col:hover .bar { opacity: .78; }
+.at-col .v { font-size: 10px; color: var(--ink-2); margin-bottom: 4px; font-weight: 700; }
+.at-col .lb { font-size: 9.5px; color: var(--gray); margin-top: 5px; white-space: nowrap; }
+.at-tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: #1E293B; color: #fff; font-size: 11px; padding: 5px 9px; border-radius: 6px; white-space: nowrap; display: none; }
+.at-col:hover .at-tip { display: block; }
+
+.at-note { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px;
+  padding: 13px 16px; font-size: 12.5px; color: #1E40AF; line-height: 1.75; margin-bottom: 16px; }
+.at-note b { font-weight: 800; }
+.at-cold { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px;
+  padding: 13px 16px; font-size: 12.5px; color: #92400E; line-height: 1.75; }
+</style>
+</head>
+<body>
+
+<div class="at-body">
+  <div class="at-wrap">
+
+    <div class="at-head">
+      <div>
+        <h1>📊 访问记录</h1>
+        <div class="sub">访问量 · 观看时长 · 内容热度 · 用户明细</div>
+      </div>
+      <div class="at-nav">
+        <a href="admin.html">← 管理后台</a>
+        <a href="admin-content.html">📚 内容编辑</a>
+        <a href="admin-orders.html">订单管理</a>
+        <a href="admin-password.html">密码管理</a>
+        <a href="admin-login.html">切换账号</a>
+      </div>
+    </div>
+
+    <div class="at-kpis" id="at-kpis">
+      <div class="at-kpi"><div class="lb">加载中</div><div class="v">—</div></div>
+    </div>
+
+    <div class="at-card">
+      <h3>📈 访问趋势<span class="hint" id="trend-hint">近 14 天</span></h3>
+      <div class="at-pad">
+        <div class="at-chart" id="at-chart"><div class="at-empty">加载中…</div></div>
+      </div>
+    </div>
+
+    <div class="at-card">
+      <h3>🔥 内容热度排行<span class="hint">近 30 天 · 按浏览次数</span></h3>
+      <div class="at-scroll">
+        <table class="at-table">
+          <thead><tr>
+            <th style="width:34px;">#</th><th>课时</th><th>课程</th>
+            <th class="at-num" style="width:80px;">浏览</th>
+            <th class="at-num" style="width:80px;">学习人数</th>
+            <th class="at-num" style="width:90px;">完成数</th>
+            <th style="width:150px;">完成率</th>
+            <th class="at-num" style="width:100px;">观看时长</th>
+          </tr></thead>
+          <tbody id="content-tbody"><tr><td colspan="8" class="at-empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="at-pad" id="cold-wrap" style="display:none;"></div>
+    </div>
+
+    <div class="at-card">
+      <h3>👥 用户明细<span class="hint">近 30 天 · 按观看时长排序</span></h3>
+      <div class="at-scroll">
+        <table class="at-table">
+          <thead><tr>
+            <th>邮箱</th><th>角色</th><th>会员</th>
+            <th class="at-num" style="width:80px;">事件数</th>
+            <th class="at-num" style="width:90px;">访问课时</th>
+            <th class="at-num" style="width:100px;">观看时长</th>
+            <th style="width:160px;">最近活跃</th>
+          </tr></thead>
+          <tbody id="users-tbody"><tr><td colspan="7" class="at-empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="at-card">
+      <h3>📋 事件流水
+        <span class="hint">
+          <select id="at-event-filter" onchange="window.AT.loadLogs()" style="padding:4px 8px;border:1px solid var(--line);border-radius:6px;font-size:11.5px;font-family:inherit;">
+            <option value="">全部事件</option>
+            <option value="page_view">页面浏览</option>
+            <option value="content_view">内容打开</option>
+            <option value="content_complete">完成</option>
+            <option value="video_play">视频播放</option>
+            <option value="video_progress">视频心跳</option>
+            <option value="doc_read">阅读心跳</option>
+            <option value="link_click">外链点击</option>
+            <option value="download">下载</option>
+            <option value="enroll">选课</option>
+            <option value="purchase">下单</option>
+          </select>
+        </span>
+      </h3>
+      <div class="at-scroll">
+        <table class="at-table">
+          <thead><tr>
+            <th style="width:150px;">时间</th><th style="width:170px;">用户</th>
+            <th style="width:130px;">事件</th><th>对象</th>
+            <th class="at-num" style="width:80px;">时长</th>
+            <th style="width:80px;">设备</th>
+          </tr></thead>
+          <tbody id="logs-tbody"><tr><td colspan="6" class="at-empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="at-pad" style="border-top:1px solid var(--line);">
+        <a class="at-btn ghost" id="at-export" href="#" download>⬇️ 导出明细 CSV（近 30 天）</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = { days: 7 };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() { return (window.MAXKB_CONFIG || {}).API_BASE || ''; }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+  async function api(path) {
+    var res = await fetch(apiBase() + path, { headers: authHeaders() });
+    var d = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(d.error || ('HTTP ' + res.status));
+    return d;
+  }
+  function fmtDuration(sec) {
+    sec = Number(sec) || 0;
+    if (sec < 60) return sec + ' 秒';
+    if (sec < 3600) return Math.round(sec / 60) + ' 分钟';
+    if (sec < 86400) return (sec / 3600).toFixed(1) + ' 小时';
+    return (sec / 86400).toFixed(1) + ' 天';
+  }
+  function fmtTime(s) {
+    if (!s) return '—';
+    try { return new Date(s).toLocaleString('zh-CN', { hour12: false }); } catch (e) { return String(s); }
+  }
+  var EVENT_LABEL = {
+    page_view: '页面浏览', content_view: '内容打开', content_complete: '完成',
+    video_play: '视频播放', video_progress: '视频心跳', doc_read: '阅读心跳',
+    link_click: '外链点击', download: '下载', enroll: '选课', purchase: '下单',
+    login: '登录', logout: '登出',
+  };
+  var PLAN_LABEL = { free: '体验会员', standard: '标准会员', flagship: '旗舰会员' };
+
+  async function requireAdmin() {
+    if (!token()) { location.replace('admin-login.html'); return false; }
+    try {
+      var me = await window.api.me();
+      if (!me || !me.user || me.user.role !== 'admin') {
+        window.api.logout(); location.replace('admin-login.html'); return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function loadOverview() {
+    var r = await api('/api/admin/track/overview?days=' + state.days);
+    var o = r.overview, t = r.today;
+    var deltaCls = o.deltaPercent >= 0 ? 'up' : 'down';
+    var deltaTxt = (o.deltaPercent >= 0 ? '▲ ' : '▼ ') + Math.abs(o.deltaPercent) + '% 环比';
+
+    document.getElementById('at-kpis').innerHTML =
+      kpi('总访问事件', o.totalEvents, deltaTxt, deltaCls) +
+      kpi('独立用户', o.uniqueUsers, '近 ' + r.days + ' 天') +
+      kpi('今日访问', t.events, '独立 ' + t.users + ' 人', '', true) +
+      kpi('累计观看时长', fmtDuration(o.totalSeconds), '近 ' + r.days + ' 天') +
+      kpi('完成课时', o.completes, '选课 ' + o.enrolls + ' 次') +
+      kpi('订单数', o.purchases, '游客事件 ' + o.guestEvents);
+
+    // 导出链接带管理员 token（下载走 fetch 会带鉴权，这里用带 token 的 URL 不安全，改为 Blob 下载）
+    document.getElementById('at-export').onclick = exportCsv;
+  }
+
+  function kpi(label, value, desc, cls, accent) {
+    return '<div class="at-kpi' + (accent ? ' accent' : '') + '">' +
+      '<div class="lb">' + esc(label) + '</div>' +
+      '<div class="v">' + esc(value) + '</div>' +
+      (desc ? '<div class="d ' + (cls || '') + '">' + esc(desc) + '</div>' : '') +
+      '</div>';
+  }
+
+  async function loadTrend() {
+    var r = await api('/api/admin/track/trend?days=14');
+    var items = r.items || [];
+    var max = Math.max.apply(null, items.map(function (i) { return i.events; }).concat([1]));
+    var chart = document.getElementById('at-chart');
+    chart.innerHTML = items.map(function (i) {
+      var h = Math.max(2, Math.round(i.events / max * 118));
+      var d = i.date.slice(5);
+      return '<div class="at-col">' +
+        '<span class="v">' + (i.events || '') + '</span>' +
+        '<div class="bar" style="height:' + h + 'px">' +
+          '<span class="at-tip">' + esc(i.date) + ' · ' + i.events + ' 事件 / ' + i.users + ' 人</span>' +
+        '</div>' +
+        '<span class="lb">' + esc(d) + '</span></div>';
+    }).join('');
+  }
+
+  async function loadContent() {
+    var r = await api('/api/admin/track/content?limit=20');
+    var items = r.items || [];
+    var tb = document.getElementById('content-tbody');
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="at-empty">还没有访问记录</td></tr>';
+    } else {
+      var maxViews = Math.max.apply(null, items.map(function (i) { return i.views; }).concat([1]));
+      tb.innerHTML = items.map(function (i, idx) {
+        return '<tr>' +
+          '<td style="color:var(--gray);font-weight:700;">' + (idx + 1) + '</td>' +
+          '<td style="font-weight:600;color:var(--ink);">' + esc(i.lessonTitle) + '</td>' +
+          '<td style="font-size:12.5px;color:var(--gray);">' + (i.icon || '') + ' ' + esc(i.courseTitle) + '</td>' +
+          '<td class="at-num">' + i.views + '</td>' +
+          '<td class="at-num">' + i.learners + '</td>' +
+          '<td class="at-num">' + i.completes + '</td>' +
+          '<td class="at-bar-cell"><div class="at-bar"><i style="width:' + i.completionRate + '%"></i></div>' +
+            '<span style="font-size:11px;color:var(--gray);">' + i.completionRate + '%</span></td>' +
+          '<td class="at-num">' + fmtDuration(i.seconds) + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    var cold = r.coldLessons || [];
+    var wrap = document.getElementById('cold-wrap');
+    if (cold.length) {
+      wrap.style.display = '';
+      wrap.innerHTML = '<div class="at-cold"><b>🧊 内容死角（30 天内无人访问）</b><br>' +
+        cold.map(function (c) { return esc(c.courseTitle) + ' → ' + esc(c.lessonTitle); }).join('<br>') + '</div>';
+    } else {
+      wrap.style.display = 'none';
+    }
+  }
+
+  async function loadUsers() {
+    var r = await api('/api/admin/track/users?limit=50');
+    var items = r.items || [];
+    var tb = document.getElementById('users-tbody');
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="7" class="at-empty">还没有登录用户的访问记录</td></tr>';
+      return;
+    }
+    tb.innerHTML = items.map(function (u) {
+      return '<tr>' +
+        '<td style="font-weight:600;color:var(--ink);">' + esc(u.email) + '</td>' +
+        '<td><span class="at-pill" style="background:' + (u.role === 'admin' ? '#EDE9FE;color:#6D28D9' : '#F1F5F9;color:#64748B') + '">' +
+          (u.role === 'admin' ? '管理员' : '学员') + '</span></td>' +
+        '<td style="font-size:12.5px;color:var(--gray);">' + esc(PLAN_LABEL[u.plan_id] || u.plan_id) + '</td>' +
+        '<td class="at-num">' + u.events + '</td>' +
+        '<td class="at-num">' + u.lessons + '</td>' +
+        '<td class="at-num">' + fmtDuration(u.seconds) + '</td>' +
+        '<td style="font-size:11.5px;color:var(--gray);">' + esc(fmtTime(u.lastActive)) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  async function loadLogs() {
+    var sel = document.getElementById('at-event-filter').value;
+    var q = sel ? '?eventType=' + encodeURIComponent(sel) + '&limit=100' : '?limit=100';
+    var r = await api('/api/admin/track/logs' + q);
+    var items = r.items || [];
+    var tb = document.getElementById('logs-tbody');
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="6" class="at-empty">还没有事件流水</td></tr>';
+      return;
+    }
+    tb.innerHTML = items.map(function (e) {
+      var obj = [];
+      if (e.course_title) obj.push(esc(e.course_title));
+      if (e.lesson_title) obj.push('→ ' + esc(e.lesson_title));
+      return '<tr>' +
+        '<td style="font-size:11.5px;color:var(--gray);">' + esc(fmtTime(e.created_at)) + '</td>' +
+        '<td style="font-size:12.5px;">' + (e.email ? esc(e.email) : '<span style="color:#94A3B8;">(游客)</span>') + '</td>' +
+        '<td><span class="at-pill" style="background:#F3F4F6;color:#334155;">' + esc(EVENT_LABEL[e.event_type] || e.event_type) + '</span></td>' +
+        '<td style="font-size:12.5px;color:var(--ink-2);">' + (obj.join(' ') || '—') + '</td>' +
+        '<td class="at-num">' + (e.duration_sec ? e.duration_sec + 's' : '—') + '</td>' +
+        '<td style="font-size:11.5px;color:var(--gray);">' + esc(e.device || '—') + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  async function exportCsv(e) {
+    e.preventDefault();
+    try {
+      var res = await fetch(apiBase() + '/api/admin/track/export?days=30', { headers: authHeaders() });
+      if (!res.ok) throw new Error('导出失败');
+      var blob = await res.blob();
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'access-logs-30d.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (err) { alert('导出失败：' + err.message); }
+  }
+
+  window.AT = { loadLogs: loadLogs, loadOverview: loadOverview };
+
+  (async function init() {
+    if (!await requireAdmin()) return;
+    try {
+      await loadOverview();
+      await loadTrend();
+      await loadContent();
+      await loadUsers();
+      await loadLogs();
+    } catch (e) {
+      document.getElementById('at-kpis').innerHTML =
+        '<div class="at-kpi" style="grid-column:1/-1;border-color:#FECACA;background:#FEF2F2;">' +
+        '<div class="lb">加载失败</div><div class="v" style="font-size:15px;color:#B91C1C;">' + esc(e.message) + '</div></div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

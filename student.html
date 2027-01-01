@@ -135,6 +135,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/api.js"></script>
+<script src="assets/js/tracker.js"></script>
 <script src="assets/js/membership.js"></script>
 <script src="assets/js/script.js"></script>
 <script src="assets/js/chat-widget.js"></script>
@@ -168,6 +169,7 @@
       return;
     }
     listEl.innerHTML = '<div class="st-empty"><div class="em">⏳</div><p>加载中...</p></div>';
+    if (window.Tracker) window.Tracker.page('student');
     try {
       // ⚠️ 2027-01-01：统一到 /api/market/* 接口
       //   旧版走 /api/courses/*，与市场页（/api/market/*）是两套数据源，
@@ -270,6 +272,15 @@
     }).join('');
 
     // 标记完成
+    // 附件下载记录
+    listEl.querySelectorAll('a[href^="downloads/"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.Tracker) {
+          window.Tracker.download(a.textContent.trim(), a.getAttribute('href'));
+        }
+      });
+    });
+
     listEl.querySelectorAll('[data-lesson]').forEach(function (b) {
       b.addEventListener('click', async function () {
         var lid = b.getAttribute('data-lesson');

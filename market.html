@@ -448,6 +448,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/api.js"></script>
+<script src="assets/js/tracker.js"></script>
 <script>
 (function () {
   'use strict';
@@ -744,6 +745,9 @@
         throw new Error(d.error || '操作失败');
       }
       toast('✅ 已加入《' + d.courseTitle + '》，可在「我的课程」开始学习', 'ok');
+      if (window.Tracker) {
+        window.Tracker.event('enroll', { title: d.courseTitle }, { courseId: courseId });
+      }
       loadCourses();
     } catch (e) {
       toast(e.message || '网络异常', 'err');
@@ -777,6 +781,10 @@
     }
     // 跳转支付页：扫码 + 备注订单号 + 管理员核对开通
     if (d.needsPayment && d.order) {
+      if (window.Tracker) {
+        window.Tracker.event('purchase', { orderNo: d.order.order_no, price: d.price },
+          { courseId: courseId });
+      }
       location.href = 'pay.html?order=' + encodeURIComponent(d.order.order_no);
       return;
     }
@@ -997,6 +1005,9 @@
       if (el) { el.textContent = '退出'; el.href = '#'; el.addEventListener('click', function (e) { e.preventDefault(); window.api && window.api.logout(); location.href = 'index.html'; }); }
     }
   } catch (e) {}
+
+  // 访问记录：市场页浏览
+  if (window.Tracker) window.Tracker.page('market');
 
   loadMeta();
   loadCourses();

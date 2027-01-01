@@ -131,6 +131,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/api.js"></script>
+<script src="assets/js/tracker.js"></script>
 <script>
 (function () {
   'use strict';
@@ -303,6 +304,13 @@
     var L = d.lesson, C = d.content;
     var html = '';
 
+    // ── 访问记录：内容打开 + 开始计时 ──
+    if (window.Tracker) {
+      window.Tracker.content(state.course.id, L.id, C.type);
+      window.Tracker.event('page_view', { page: 'learn', lesson: L.title });
+    }
+    startHeartbeat(L, C);
+
     html += '<div class="ln-title-bar">' +
       '<div class="cat">第 ' + (L.sort_order / 10) + ' 课时</div>' +
       '<h2>' + esc(L.title) + '</h2>' +
@@ -373,6 +381,11 @@
         var jd = await r.json();
         if (!r.ok) { toast(jd.error || '操作失败', 'err'); return; }
         toast('进度已更新（' + jd.progress + '%）', 'ok');
+        if (window.Tracker) {
+          window.Tracker.event('content_complete', {}, {
+            courseId: state.course.id, lessonId: lessonId, contentType: C.type,
+          });
+        }
         // 局部刷新状态
         var l = state.lessons.filter(function (x) { return x.id === lessonId; })[0];
         if (l) l.completed = !L.completed;
@@ -385,8 +398,71 @@
       } catch (e) { toast('网络异常', 'err'); }
     });
 
+    // 附件下载 + 外链点击记录
+    main.querySelectorAll('.ln-att').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.Tracker) {
+          window.Tracker.download(
+            (a.querySelector('.nm') || {}).textContent || '',
+            a.getAttribute('href'),
+            { courseId: state.course.id, lessonId: L.id });
+        }
+      });
+    });
+    main.querySelectorAll('.extlink').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (window.Tracker) {
+          window.Tracker.event('link_click', { url: a.getAttribute('href') },
+            { courseId: state.course.id, lessonId: L.id, contentType: C.type });
+        }
+      });
+    });
+
     document.getElementById('ln-prev').addEventListener('click', function () { step(-1); });
     document.getElementById('ln-next').addEventListener('click', function () { step(1); });
+  }
+
+  // ═══ 阅读/观看心跳 ═══
+  var hbTimer = null;
+  var hbSeconds = 0;
+  var hbLesson = null;
+
+  function stopHeartbeat() {
+    if (hbTimer) { clearInterval(hbTimer); hbTimer = null; }
+    hbSeconds = 0;
+    hbLesson = null;
+  }
+
+  function startHeartbeat(L, C) {
+    stopHeartbeat();
+    if (!window.Tracker) return;
+
+    hbLesson = L;
+    var isVideo = C.type === 'video';
+    // 心跳类型：视频播 video_progress，正文读 doc_read
+    var hbType = isVideo ? 'video_progress' : 'doc_read';
+
+    hbTimer = setInterval(function () {
+      hbSeconds += 5;
+      var extra = {
+        courseId: state.course.id,
+        lessonId: L.id,
+        contentType: C.type,
+      };
+      if (isVideo) {
+        // 视频：记录播放位置（断点续学）
+        var iframe = document.querySelector('.ln-content iframe');
+        extra.position = hbSeconds;   // 简化：以累计观看秒数作为位置
+        window.Tracker.heartbeat(hbType, 5, extra);
+        if (hbSeconds % 30 === 0) {
+          window.Tracker.event('video_play', { position: hbSeconds }, {
+            courseId: state.course.id, lessonId: L.id, contentType: C.type,
+          });
+        }
+      } else {
+        window.Tracker.heartbeat(hbType, 5, extra);
+      }
+    }, 5000);
   }
 
   function step(dir) {
