@@ -37,8 +37,8 @@ const SYSTEM_PROMPT = `你是「小Q」，MaxKB FDE 教学站的智能导览与�
 - 不承诺做不到的时间节点与效果
 
 # 联系方式（唯一权威来源，回答访客索要联系方式时用这些）
-- 微信：TJMtaotao
-- 邮箱：2949465671@qq.com
+- 微信：{{CONTACT_WECHAT}}
+- 邮箱：{{CONTACT_EMAIL}}
 - 商业化页：https://taotaoedu.ltd/solutions.html（需求登记表单）
 - 课程中心：https://taotaoedu.ltd/courses.html（需登录查看完整课时）
 - 不确定的事情直接说不确定，不要给出看似精确但无依据的数字
@@ -81,7 +81,7 @@ export async function respond({ visitorId, sessionId, message, pagePath = null }
   const memories = await recallMemories(visitorId);
   const history = await loadRecentMessages(sessionId);
 
-  const messages = [{ role: 'system', content: SYSTEM_PROMPT }];
+  const messages = [{ role: 'system', content: await buildSystemPrompt() }];
 
   // 长期记忆注入
   if (memories.length) {
@@ -191,4 +191,37 @@ export function detectCommercialIntent(text) {
   return matched.length ? { hasIntent: true, patterns: matched } : { hasIntent: false, patterns: [] };
 }
 
-export { SYSTEM_PROMPT };
+/**
+ * 构建最终 system prompt —— 联系方式从 site_settings 动态注入
+ * （保证后台改了微信号/邮箱，AI 回答也会跟着变，不用改代码重新部署）
+ */
+let cachedPrompt = null;
+let cachedAt = 0;
+const PROMPT_TTL = 60 * 1000;   // 60 秒缓存，避免每轮对话都查库
+
+async function buildSystemPrompt() {
+  const now = Date.now();
+  if (cachedPrompt && now - cachedAt < PROMPT_TTL) return cachedPrompt;
+
+  let wechat = 'TJMtaotao';
+  let email = '2949465671@qq.com';
+  try {
+    const { pool } = await import('../db/pool.js');
+    const { rows } = await pool.query(
+      `SELECT key, value FROM site_settings
+        WHERE key IN ('contact_wechat', 'contact_email')`);
+    const m = Object.fromEntries(rows.map(r => [r.key, r.value]));
+    if (m.contact_wechat) wechat = m.contact_wechat;
+    if (m.contact_email) email = m.contact_email;
+  } catch (e) {
+    // 查不到就用默认值，不影响对话
+  }
+
+  cachedPrompt = SYSTEM_PROMPT
+    .replace('{{CONTACT_WECHAT}}', wechat)
+    .replace('{{CONTACT_EMAIL}}', email);
+  cachedAt = now;
+  return cachedPrompt;
+}
+
+export { SYSTEM_PROMPT, buildSystemPrompt };

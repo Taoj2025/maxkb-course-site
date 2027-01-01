@@ -589,7 +589,7 @@
           <button type="submit" class="lf-submit" id="lf-submit">提交需求</button>
           <div class="lf-privacy">
             信息仅用于本次需求沟通，不会用于其他用途，也不会对外提供。<br>
-            急事可直接加微信 <b>TJMtaotao</b> 或邮件 <b>2949465671@qq.com</b>
+            急事可直接加微信 <b data-site="contact_wechat">TJMtaotao</b> 或邮件 <b data-site="contact_email">2949465671@qq.com</b>
           </div>
         </form>
         <div class="lf-ok" id="lf-ok" style="display:none">
@@ -597,7 +597,7 @@
           <h4>需求已登记</h4>
           <p>
             小陶老师会在工作日 24 小时内与您联系。<br>
-            如果等不及，可直接加微信 <b>TJMtaotao</b> 或发邮件到 <b>2949465671@qq.com</b>。
+            如果等不及，可直接加微信 <b data-site="contact_wechat">TJMtaotao</b> 或发邮件到 <b data-site="contact_email">2949465671@qq.com</b>。
           </p>
         </div>
       </div>
@@ -801,7 +801,7 @@
         document.getElementById('lf-ok').style.display = '';
         window.scrollTo({ top: document.getElementById('contact').offsetTop - 80, behavior: 'smooth' });
       } catch (err) {
-        alert('提交失败，请稍后重试，或直接联系微信 TJMtaotao');
+        alert('提交失败，请稍后重试，或直接联系微信 ' + ((window.MAXKB_SITE && window.MAXKB_SITE.get('contact_wechat')) || 'TJMtaotao'));
       } finally {
         btn.disabled = false;
         btn.textContent = '提交需求';
