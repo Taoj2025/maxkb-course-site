@@ -89,7 +89,7 @@
   function slideHtml(s, i) {
     var cover = s.cover
       ? '<img src="' + esc(s.cover) + '" alt="' + esc(s.title) + '" loading="lazy" ' +
-        'onerror="this.style.display=\'none\'"'
+        'onerror="this.style.display=\'none\'"' + '>'
       : '';
     var videoTag = s.video
       ? '<div class="hs-video-flag">🎬 有介绍视频</div>'
