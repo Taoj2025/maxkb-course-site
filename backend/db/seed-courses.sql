@@ -111,13 +111,11 @@ ON CONFLICT (course_id, title) DO NOTHING;
 -- 目标检测专题占位课时同理：保留（尚无真实章目脚本），
 -- 但已加唯一约束 + 显式冲突目标，保证重跑不产生重复。
 
-INSERT INTO course_lessons
-  (course_id, title, description, kind, duration, min_plan, sort_order)
-SELECT c.id, '第 ' || g.n || ' 章 · 检测器架构与论文精读', NULL, 'doc', '2h', 'flagship', g.n * 10
-  FROM courses c
-  CROSS JOIN generate_series(1, 9) AS g(n)
- WHERE c.slug = 'object-detection-special'
-ON CONFLICT (course_id, title) DO NOTHING;
+-- 目标检测专题的 9 个课时**不再在这里插占位**。
+-- 2027-01-01：真实章名与配图由 db/seed-course-content-refs.sql 负责（UPSERT）。
+-- 原来这里插的是 9 个同名占位（「第 N 章 · 检测器架构与论文精读」）；
+-- 一旦那 9 行被改成真实章名，这句 ON CONFLICT (course_id, title) DO NOTHING
+-- 就再也匹配不上 —— 每次部署都会再插 9 个占位，课程变成 18 个课时。
 
 INSERT INTO course_lessons
   (course_id, title, description, kind, duration, min_plan, sort_order)

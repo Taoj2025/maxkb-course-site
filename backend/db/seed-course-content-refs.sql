@@ -27,6 +27,18 @@
 -- ==========================================================
 
 -- ---------- 1. 目标检测专题：9 个真实章名 ----------
+-- ⚠️ 先清掉旧的占位课时。
+--    原来这里只有 UPDATE（改名）。但 seed-courses.sql 里那条占位课时的
+--    INSERT 用的是 ON CONFLICT (course_id, title) DO NOTHING ——
+--    标题一旦被改名，「同名」就不再成立，那条 INSERT 每次部署都会重新插 9 个占位，
+--    于是课程变成 18 个课时（9 真实 + 9 占位）。
+--    现在：占位课时从 seed-courses.sql 里删掉，这里改成 UPSERT —— 有就改名，没有就插。
+DELETE FROM course_lessons l
+  USING courses c
+ WHERE c.id = l.course_id
+   AND c.slug = 'object-detection-special'
+   AND l.title LIKE '%检测器架构与论文精读%';
+
 WITH vt(so, title) AS (VALUES
     (10, E'第 1 章 · 检测器通用架构：Backbone → Neck → Head'),
     (20, E'第 2 章 · 三条技术路线对比：一阶段 / 两阶段 / 端到端'),
@@ -38,12 +50,14 @@ WITH vt(so, title) AS (VALUES
     (80, E'第 8 章 · 小目标检测难点：尺度、采样与分配'),
     (90, E'第 9 章 · 目标检测研究脉络：怎么读论文、怎么选题')
   )
-UPDATE course_lessons l
-   SET title = vt.title
+INSERT INTO course_lessons
+  (course_id, title, description, kind, duration, min_plan, sort_order, is_published)
+SELECT c.id, vt.title, NULL, 'doc', '2h', 'flagship', vt.so, TRUE
   FROM vt, courses c
- WHERE vt.so = l.sort_order
-   AND c.id = l.course_id
-   AND c.slug = 'object-detection-special';
+ WHERE c.slug = 'object-detection-special'
+ON CONFLICT (course_id, title) DO UPDATE SET
+  sort_order = EXCLUDED.sort_order,
+  updated_at = NOW();
 
 -- ---------- 2. 配图插入正文（幂等：已有该路径就不重复插） ----------
 -- 插在「## 本章目标」那一段之后 —— 图跟着目标走，而不是堆在文末

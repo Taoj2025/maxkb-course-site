@@ -10,44 +10,119 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235B2EBF'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
 <style>
-body { min-height: 100vh; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #5B2EBF 0%, #3B82F6 100%); padding: 32px 16px; }
+body { min-height: 100vh; display: flex; align-items: stretch; justify-content: center;
+  background: #0F172A; padding: 0; }
+
+/* ---------- 左：价值主张 ---------- */
+.auth-side {
+  width: 50%; max-width: 640px; padding: 48px 56px;
+  display: flex; flex-direction: column; justify-content: center;
+  color: #fff; position: relative; overflow: hidden;
+  background:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 46px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 46px 100%,
+    linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #5B2EBF 100%);
+}
+.auth-side::after {
+  content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+  background: rgba(139,92,246,.35); filter: blur(90px); bottom: -160px; left: -120px;
+}
+.auth-side > * { position: relative; z-index: 2; }
+.auth-side .logo-dot { width: 42px; height: 42px; border-radius: 11px;
+  background: linear-gradient(135deg, #8B5CF6, #3B82F6); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+.auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+.auth-brand span:last-child { font-size: 18px; font-weight: 700; }
+.auth-side h1 { font-size: 38px; font-weight: 800; line-height: 1.28; margin: 0 0 16px;
+  letter-spacing: -.5px; }
+.auth-side h1 em { font-style: normal; color: #C4B5FD; }
+.auth-side .sub { font-size: 15.5px; line-height: 1.8; color: rgba(255,255,255,.82); margin: 0 0 30px; max-width: 460px; }
+.auth-points { list-style: none; padding: 0; margin: 0 0 34px; }
+.auth-points li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 15px;
+  font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,.92); }
+.auth-points .ck { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3);
+  display: flex; align-items: center; justify-content: center; font-size: 12px; color: #A7F3D0; }
+.auth-stats { display: flex; gap: 30px; flex-wrap: wrap; padding-top: 26px;
+  border-top: 1px solid rgba(255,255,255,.14); }
+.auth-stats div b { display: block; font-size: 23px; font-weight: 800; color: #fff; }
+.auth-stats div span { font-size: 12.5px; color: rgba(255,255,255,.65); }
+
+/* ---------- 右：表单 ---------- */
+.auth-main { flex: 1; display: flex; align-items: center; justify-content: center;
+  background: #FAFAFC; padding: 40px 24px; }
 .auth-wrap { width: 100%; max-width: 440px; }
 .auth-card {
-  background: #fff; border-radius: 20px; padding: 40px 36px;
-  box-shadow: 0 24px 60px rgba(15,23,42,.28);
+  background: #fff; border-radius: 20px; padding: 38px 36px;
+  box-shadow: 0 24px 60px rgba(15,23,42,.16); border: 1px solid #E8EAF0;
 }
-.auth-logo { display: flex; align-items: center; gap: 12px; justify-content: center; margin-bottom: 26px; }
-.auth-logo .logo-dot { width: 40px; height: 40px; border-radius: 10px;
-  background: linear-gradient(135deg, #5B2EBF, #3B82F6); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 19px; }
-.auth-logo span:last-child { font-size: 18px; font-weight: 700; color: #5B2EBF; }
-.auth-tabs { display: flex; gap: 6px; background: #F3F4F6; padding: 5px; border-radius: 12px; margin-bottom: 26px; }
+.auth-logo { display: none; }
+.auth-tabs { display: flex; gap: 6px; background: #F3F4F6; padding: 5px; border-radius: 12px; margin-bottom: 24px; }
 .auth-tab { flex: 1; padding: 10px; border-radius: 9px; text-align: center; cursor: pointer;
   font-size: 14px; font-weight: 600; color: #6B7280; transition: all .22s; border: none; background: none; font-family: inherit; }
 .auth-tab.active { background: #fff; color: #5B2EBF; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
-.auth-field { margin-bottom: 16px; }
+.auth-field { margin-bottom: 15px; }
 .auth-field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 7px; }
+.auth-field .pwd-wrap { position: relative; }
+.auth-field .pwd-wrap input { padding-right: 44px; }
+.auth-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 15px; padding: 6px 8px; color: #94A3B8; }
+.auth-eye:hover { color: #5B2EBF; }
 .auth-field input { width: 100%; padding: 12px 14px; border: 1px solid #E8EAF0; border-radius: 10px;
-  font-size: 15px; font-family: inherit; outline: none; transition: all .2s; }
+  font-size: 15px; font-family: inherit; outline: none; transition: all .2s; background: #fff; }
 .auth-field input:focus { border-color: #8B5CF6; box-shadow: 0 0 0 3px rgba(139,92,246,.12); }
 .auth-submit { width: 100%; padding: 13px; border-radius: 11px; border: none; cursor: pointer;
   background: linear-gradient(135deg, #5B2EBF, #3B82F6); color: #fff; font-size: 15px;
-  font-weight: 600; font-family: inherit; transition: all .25s; margin-top: 8px; }
-.auth-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(91,46,191,.28); }
+  font-weight: 600; font-family: inherit; transition: all .25s; margin-top: 6px;
+  box-shadow: 0 8px 20px rgba(91,46,191,.24); }
+.auth-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(91,46,191,.32); }
 .auth-submit:disabled { opacity: .55; cursor: not-allowed; }
 .auth-error { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; padding: 11px 13px;
   border-radius: 9px; font-size: 13px; margin-bottom: 16px; display: none; line-height: 1.6; }
 .auth-error.show { display: block; }
-.auth-hint { margin-top: 20px; padding-top: 18px; border-top: 1px solid #F3F4F6;
+.auth-hint { margin-top: 18px; padding-top: 16px; border-top: 1px solid #F3F4F6;
   font-size: 13px; color: #6B7280; line-height: 1.8; text-align: center; }
 .auth-hint a { color: #5B2EBF; font-weight: 600; }
 .auth-back { display: block; text-align: center; margin-top: 14px; font-size: 13px; color: #6B7280; }
-.auth-back a { color: #5B2EBF; }
+.auth-back a { color: #5B2EBF; font-weight: 600; }
+.auth-trust { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  margin-top: 18px; font-size: 12px; color: #94A3B8; }
+.auth-trust span { display: inline-flex; align-items: center; gap: 5px; }
+
+@media (max-width: 960px) {
+  body { flex-direction: column; }
+  .auth-side { width: 100%; max-width: none; padding: 34px 26px; }
+  .auth-side h1 { font-size: 27px; }
+  .auth-side .sub { font-size: 14px; }
+  .auth-points { display: none; }
+  .auth-brand { margin-bottom: 24px; }
+  .auth-main { padding: 30px 18px 44px; }
+}
 </style>
 </head>
 <body>
 
+<aside class="auth-side">
+  <div class="auth-brand">
+    <span class="logo-dot">M</span>
+    <span>MaxKB · FDE 教学</span>
+  </div>
+  <h1>登录后，<em>直接开始学</em></h1>
+  <p class="sub">登录即可查看完整课程目录、选课并开始学习。免费体验会员永久有效，升级会员解锁全部课件、源码与专题。</p>
+  <ul class="auth-points">
+    <li><span class="ck">✓</span><span>9 章系统讲解 + 7 大可复现实验，每章都有明确产出物</span></li>
+    <li><span class="ck">✓</span><span>60 页教学课件与完整源码，学完能直接搬到自己的项目</span></li>
+    <li><span class="ck">✓</span><span>5 大企业场景实战：高校客服 / 教师备课 / 文献精读 / 企业知识库 / 医院导诊</span></li>
+  </ul>
+  <div class="auth-stats">
+    <div><b>9 章</b><span>系统讲解</span></div>
+    <div><b>60 页</b><span>教学课件</span></div>
+    <div><b>5 大</b><span>企业场景</span></div>
+    <div><b>54 学时</b><span>深度学习模块</span></div>
+  </div>
+</aside>
+
+<div class="auth-main">
 <div class="auth-wrap">
   <div class="auth-card">
     <div class="auth-logo">
@@ -69,17 +144,27 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
       </div>
       <div class="auth-field">
         <label for="auth-password">密码</label>
-        <input id="auth-password" type="password" autocomplete="current-password" placeholder="至少 6 位" required minlength="6">
+        <div class="pwd-wrap">
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="至少 6 位" required minlength="6">
+          <button type="button" class="auth-eye" id="auth-eye" title="显示 / 隐藏密码" aria-label="显示密码">👁</button>
+        </div>
       </div>
       <button type="submit" class="auth-submit" id="auth-submit">登录</button>
     </form>
 
-    <div class="auth-hint">
-      登录后即可查看完整课程目录、选择课程并开始学习。<br>
-      还没有账号？<a href="#" id="switch-register">免费注册</a> · 体验会员永久免费
+    <div class="auth-hint"></div>
+
+    <div class="auth-back">
+      <a href="index.html">← 返回首页</a> · <a href="membership.html">查看会员价格</a>
     </div>
-    <div class="auth-back"><a href="index.html">← 返回首页</a></div>
+
+    <div class="auth-trust">
+      <span>🔒 密码本地保存</span>
+      <span>📦 配套源码与课件</span>
+      <span>💬 工作日 24h 答疑</span>
+    </div>
   </div>
+</div>
 </div>
 
 <script src="assets/js/config.js"></script>
@@ -98,6 +183,25 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
   function showErr(msg) { errEl.textContent = msg; errEl.classList.add('show'); }
   function clearErr() { errEl.textContent = ''; errEl.classList.remove('show'); }
 
+  /**
+   * 解析登录后要去的页面。
+   *
+   * ⚠️ 2027-01-01 修：原来直接把 ?next= 的值丢给 location.href ——
+   *    ?next=https://evil.com 会在登录成功后把用户送到外站，
+   *    这是典型的开放重定向（钓鱼链路：伪造的「登录以继续」链接）。
+   *    现在只接受**站内相对路径**，且拒绝以 // 开头的协议相对地址。
+   */
+  function safeNext() {
+    var raw = new URLSearchParams(location.search).get('next') || '';
+    if (!raw) return '';
+    // 绝对地址 / 协议相对地址 / 含 scheme 的一律拒绝
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return '';
+    if (raw.indexOf('//') === 0) return '';
+    // 必须以站内相对路径开头
+    if (raw.charAt(0) !== '/') return '';
+    return raw;
+  }
+
   function setMode(m) {
     mode = m;
     clearErr();
@@ -106,6 +210,8 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
     });
     btn.textContent = m === 'login' ? '登录' : '注册并开始学习';
     pwd.setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
+    pwd.setAttribute('minlength', m === 'login' ? '6' : '8');
+    pwd.placeholder = m === 'login' ? '至少 6 位' : '至少 8 位，含字母与数字';
     var hint = document.querySelector('.auth-hint');
     if (m === 'register') {
       hint.innerHTML = '注册后自动获得体验会员权限。<br>已有账号？<a href="#" id="switch-login">去登录</a>';
@@ -126,13 +232,30 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
     t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); });
   });
 
+  // 密码明文切换
+  var eye = document.getElementById('auth-eye');
+  if (eye) {
+    eye.addEventListener('click', function () {
+      var show = pwd.type === 'password';
+      pwd.type = show ? 'text' : 'password';
+      eye.textContent = show ? '🙈' : '👁';
+      eye.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+      pwd.focus();
+    });
+  }
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     clearErr();
     var email = document.getElementById('auth-email').value.trim();
     var password = pwd.value;
     if (!email || !password) { showErr('请填写邮箱和密码'); return; }
-    if (mode === 'register' && password.length < 6) { showErr('密码至少 6 位'); return; }
+    if (mode === 'register') {
+      if (password.length < 8) { showErr('密码至少 8 位'); return; }
+      if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+        showErr('密码需同时包含字母和数字'); return;
+      }
+    }
 
     btn.disabled = true;
     var old = btn.textContent;
@@ -144,12 +267,8 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
       } else {
         user = await window.MembershipStore.register(email, password);
       }
-      // 登录/注册成功 → 跳到来源页或课程页
-      var back = new URLSearchParams(location.search).get('next');
-      var dest = back || 'courses.html';
-      // 管理员登录 → 落到订单管理（真正在用的后台页）
-      // admin.html 是只读保护的老页面，内含一套冗余登录面板，落过去会让人以为又要登录
-      if (user && user.role === 'admin') dest = back || 'admin-orders.html';
+      var dest = safeNext() || 'courses.html';
+      if (user && user.role === 'admin') dest = 'admin-orders.html';
       location.href = dest;
     } catch (err) {
       showErr(err.message || '操作失败，请稍后重试');
@@ -160,8 +279,10 @@ body { min-height: 100vh; display: flex; align-items: center; justify-content: c
 
   // 已登录则直接跳转
   if (window.MAXKB_API_TOKEN.get()) {
-    location.href = new URLSearchParams(location.search).get('next') || 'courses.html';
+    location.href = safeNext() || 'courses.html';
   }
+
+  bindSwitch();
 })();
 </script>
 </body>
