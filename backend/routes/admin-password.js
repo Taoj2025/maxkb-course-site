@@ -48,6 +48,23 @@ function checkPasswordStrength(pw) {
 }
 
 /**
+ * GET /api/admin/password/history
+ * 全站密码变更审计（最近 N 条）
+ */
+r.get('/history', async (req, res, next) => {
+  try {
+    const limit = Math.min(Number(req.query.limit) || 50, 200);
+    const { rows } = await pool.query(
+      `SELECT pc.id, pc.user_id, pc.changed_by, pc.reason, pc.created_at, u.email AS user_email
+         FROM password_changes pc
+         JOIN users u ON u.id = pc.user_id
+        ORDER BY pc.created_at DESC
+        LIMIT $1`, [limit]);
+    res.json({ ok: true, items: rows });
+  } catch (e) { next(e); }
+});
+
+/**
  * GET /api/admin/password/users?q=xxx
  * 供管理员查找要重置密码的用户
  */
