@@ -65,9 +65,13 @@
 
     // 3) 图片 —— 课程内容「图文并茂」的关键
     //    图片渲染失败时给一块占位提示，不留一个碎掉的图标
+    // ⚠️ onerror 属性里只能用 &quot; 表示双引号 ——
+    //    写成 class="md-figure-fail" 会把外层双引号属性提前截断，
+    //    属性值残缺、alt 文本漏进正文，而且图片明明 200 也照样显示「加载失败」。
+    //    &quot; 在 HTML 属性值里会被解码成 "，但不参与属性边界判定 —— 正是这里需要的。
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, function (m, alt, url) {
       return '<figure class="md-figure"><img src="' + url + '" alt="' + alt +
-        '" loading="lazy" onerror="this.outerHTML=\'<div class="md-figure-fail">🖼️ 图片加载失败：' +
+        '" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;md-figure-fail&quot;>🖼️ 图片加载失败：' +
         alt + '</div>\'">' +
         (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>';
     });
