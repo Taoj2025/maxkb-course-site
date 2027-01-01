@@ -12,9 +12,19 @@
 -- ==========================================================
 
 -- 1. 清理旧的占位课时（标题形如「第 N 章 · 深度学习原理与实验」）
+--    ⚠️ 必须删：占位与真实章目 title 不同，step 7 的按 title 去重不会清掉它们，
+--    两者并存会让课程变成 18 课时（前端目录出现两遍同名章节）。
 DELETE FROM course_lessons
  WHERE course_id = (SELECT id FROM courses WHERE slug = 'deep-learning-special')
    AND title LIKE '第 % 章 · 深度学习原理与实验';
+
+-- 1b. 兜底：清掉任何与真实章目同名的重复行（唯一约束前的历史脏数据）
+DELETE FROM course_lessons a
+ USING course_lessons b
+ WHERE a.course_id = b.course_id
+   AND a.id > b.id
+   AND a.title = b.title
+   AND a.course_id = (SELECT id FROM courses WHERE slug = 'deep-learning-special');
 
 -- 2. 重建 9 章真实课时
 INSERT INTO course_lessons (course_id, title, description, kind, duration, min_plan, sort_order)
@@ -50,7 +60,7 @@ SELECT c.id, t.title, t.descr, t.kind, t.dur, t.plan, t.so
      'practice', '4h', 'flagship', 90)
   ) AS t(title, descr, kind, dur, plan, so)
  WHERE c.slug = 'deep-learning-special'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (course_id, title) DO NOTHING;
 
 -- 3. 更新课程课时总数
 UPDATE courses SET lessons_count = (

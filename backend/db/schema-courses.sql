@@ -69,6 +69,12 @@ CREATE TABLE IF NOT EXISTS course_lessons (
 );
 CREATE INDEX IF NOT EXISTS idx_lessons_course ON course_lessons(course_id, sort_order);
 
+-- ⚠️ 2027-01-01 新增：(course_id, title) 唯一约束
+--   原因：原表无唯一约束，seed 脚本的 ON CONFLICT DO NOTHING 形同虚设，
+--   重复执行会不断堆出同名重复课时（深度学习专题曾变成 18 条 = 9 真实 + 9 占位）。
+--   加上此约束后，seed 可用 ON CONFLICT (course_id, title) DO NOTHING 真正幂等。
+CREATE UNIQUE INDEX IF NOT EXISTS idx_lessons_course_title ON course_lessons(course_id, title);
+
 DROP TRIGGER IF EXISTS course_lessons_updated_at ON course_lessons;
 CREATE TRIGGER course_lessons_updated_at BEFORE UPDATE ON course_lessons
   FOR EACH ROW EXECUTE FUNCTION trg_set_updated_at();

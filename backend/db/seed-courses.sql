@@ -87,19 +87,20 @@ SELECT c.id, ch.title, ch.description,
   FROM courses c
   CROSS JOIN chapters ch
  WHERE c.slug = 'maxkb-fde-basic'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (course_id, title) DO NOTHING;
 
--- 若 course_lessons 加了唯一约束则用下面这句（当前无约束，保留上面的写法）
--- 上面 ON CONFLICT DO NOTHING 在无唯一约束时不会去重，由下方清理脚本处理
+-- 唯一约束 idx_lessons_course_title 已建（见 schema-courses.sql），
+-- 故 ON CONFLICT (course_id, title) 可显式指定冲突目标，真正去重。
 
 -- ---------- 6. 专题课时 ----------
-INSERT INTO course_lessons
-  (course_id, title, description, kind, duration, min_plan, sort_order)
-SELECT c.id, '第 ' || g.n || ' 章 · 深度学习原理与实验', NULL, 'doc', '1.5h', 'standard', g.n * 10
-  FROM courses c
-  CROSS JOIN generate_series(1, 9) AS g(n)
- WHERE c.slug = 'deep-learning-special'
-ON CONFLICT DO NOTHING;
+-- ⚠️ 2027-01-01 修正：
+--   深度学习专题的占位课时（原「第 N 章 · 深度学习原理与实验」9 条）
+--   已由 db/seed-deep-learning-lessons.sql 提供的 **真实章目** 取代。
+--   此处若继续插入占位课时，会与真实章目并存 → 课程显示 18 课时（9 重复）。
+--   故本段已删除占位插入，深度学习专题课时改由 seed-deep-learning-lessons.sql 负责。
+--
+-- 目标检测专题占位课时同理：保留（尚无真实章目脚本），
+-- 但已加唯一约束 + 显式冲突目标，保证重跑不产生重复。
 
 INSERT INTO course_lessons
   (course_id, title, description, kind, duration, min_plan, sort_order)
@@ -107,7 +108,7 @@ SELECT c.id, '第 ' || g.n || ' 章 · 检测器架构与论文精读', NULL, 'd
   FROM courses c
   CROSS JOIN generate_series(1, 9) AS g(n)
  WHERE c.slug = 'object-detection-special'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (course_id, title) DO NOTHING;
 
 INSERT INTO course_lessons
   (course_id, title, description, kind, duration, min_plan, sort_order)
@@ -119,7 +120,7 @@ SELECT c.id, s.name, NULL, 'practice', '2h', 'standard', g.n * 10
   ) AS s(n, name)
   CROSS JOIN generate_series(1,1) AS g(n)
  WHERE c.slug = 'enterprise-scenarios'
-ON CONFLICT DO NOTHING;
+ON CONFLICT (course_id, title) DO NOTHING;
 
 -- ---------- 7. 清理重复课时（幂等保障）----------
 DELETE FROM course_lessons a
