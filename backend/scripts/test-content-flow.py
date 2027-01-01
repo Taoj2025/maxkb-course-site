@@ -3,6 +3,7 @@
 课程内容编辑闭环端到端验收
 覆盖：后台建课时 → 写各形态内容 → 视频链接解析 → 学员端消费 → 付费墙 → 版本回滚
 """
+import os
 import json
 import random
 import subprocess
@@ -10,8 +11,13 @@ import urllib.error
 import urllib.request
 
 BASE = 'http://127.0.0.1:3001'
-ADM_EMAIL = '2949465671@qq.com'
-ADM_PASS = 'tjmtaotao2026'
+# ⚠️ 2027-01-01：管理员凭据不再硬编码在本文件里（这个仓库是公开的，
+#    硬编码口令等于把后台管理权限发布出去）。改为只从环境变量读。
+ADM_EMAIL = os.environ.get('ADM_EMAIL', '')
+ADM_PASS = os.environ.get('ADM_PASS', '')
+if not (ADM_EMAIL and ADM_PASS):
+    raise SystemExit('❌ 请先设置 ADM_EMAIL / ADM_PASS 环境变量：\n'
+                     '   ADM_EMAIL=... ADM_PASS=... python3 scripts/test-content-flow.py')
 P = 0
 F = 0
 

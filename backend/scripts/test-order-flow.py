@@ -3,6 +3,7 @@
 订单 + 支付 + 管理后台 端到端验收
 覆盖：访客 → 注册 → 免费课 → 下单 → 管理员确认收款 → 解锁 → 学习进度 → 退款
 """
+import os
 import json
 import random
 import urllib.error
@@ -51,8 +52,13 @@ tok = d.get('token')
 chk('学员登录', bool(tok))
 
 # 管理员 token（用站内管理员账号）
-ADM_EMAIL = '2949465671@qq.com'
-ADM_PASS = 'tjmtaotao2026'
+# ⚠️ 2027-01-01：管理员凭据不再硬编码在本文件里（这个仓库是公开的，
+#    硬编码口令等于把后台管理权限发布出去）。改为只从环境变量读。
+ADM_EMAIL = os.environ.get('ADM_EMAIL', '')
+ADM_PASS = os.environ.get('ADM_PASS', '')
+if not (ADM_EMAIL and ADM_PASS):
+    raise SystemExit('❌ 请先设置 ADM_EMAIL / ADM_PASS 环境变量：\n'
+                     '   ADM_EMAIL=... ADM_PASS=... python3 scripts/test-order-flow.py')
 st, d = req('POST', '/api/auth/login', {'email': ADM_EMAIL, 'password': ADM_PASS})
 if st != 200:
     # 密码不对则尝试从 env 拿不到，标记跳过管理员部分

@@ -67,14 +67,13 @@
         <label for="al-password">密码</label>
         <div style="position:relative;">
           <input type="password" id="al-password" placeholder="管理员密码" required autocomplete="current-password"
-                 style="padding-right:76px;">
+                 style="padding-right:40px;">
           <button type="button" id="al-eye" title="显示/隐藏密码"
                   style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:15px;padding:6px 8px;color:#94A3B8;">👁</button>
-          <button type="button" id="al-copy" title="复制账号密码"
-                  style="position:absolute;right:38px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:13px;padding:6px 8px;color:#94A3B8;">📋</button>
         </div>
         <p style="font-size:11.5px;color:#94A3B8;margin:7px 0 0;line-height:1.6;">
-          管理员账号：<b>2949465671@qq.com</b> · 密码：<b>tjmtaotao2026</b>
+          管理员账号由小陶老师统一分配，不对外公开注册。<br>
+          忘记密码？联系 <b>2949465671@qq.com</b> 重置。
         </p>
       </div>
       <button type="submit" class="al-btn" id="al-submit">登录后台</button>
@@ -184,23 +183,10 @@
     });
   }
 
-  // 一键填入（微信/输入法粘贴容易出错，给个兜底）
-  var copyBtn = document.getElementById('al-copy');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var em = document.getElementById('al-email');
-      var pw = document.getElementById('al-password');
-      em.value = '2949465671@qq.com';
-      pw.value = 'tjmtaotao2026';
-      em.dispatchEvent(new Event('input', { bubbles: true }));
-      pw.dispatchEvent(new Event('input', { bubbles: true }));
-      showErr('');
-      eyeBtn.textContent = '👁';
-      pw.type = 'text';
-      pw.focus();
-      pw.setSelectionRange(pw.value.length, pw.value.length);
-    });
-  }
+  // ⚠️ 2027-01-01 移除了「一键填入账号密码」按钮。
+  //    它把管理员邮箱和明文口令直接写在前端 JS 里，而 admin-login.html
+  //    是公网可直接下载的静态文件 —— 等于把后台管理权限公开。
+  //    口令改由环境变量 ADMIN_DEFAULT_PASSWORD 下发，不再落盘。
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
