@@ -484,6 +484,7 @@
 <!-- 页脚 -->
 <script src="assets/js/config.js"></script>
 <script src="assets/js/api.js"></script>
+<script src="assets/js/site-settings.js" defer></script>
 <script>
 // 联系表单
 document.getElementById('contact-form').addEventListener('submit', async (e) => {
@@ -551,8 +552,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <p>基于 1Panel-dev/MaxKB 的开源企业级智能体平台教学课程。理论 30% + 实操 50% + 场景 20% 三段式教学，配套课件、源码与部署文档。</p>
       <div class="footer-contact">
-        <div>📧 邮箱：<a href="mailto:2949465671@qq.com">2949465671@qq.com</a></div>
-        <div>💬 微信：TaoJM1</div>
+        <div>📧 邮箱：<a href="mailto:2949465671@qq.com" data-site-link="contact_email">2949465671@qq.com</a></div>
+        <div>💬 微信：<span data-site="contact_wechat">TJMtaotao</span></div>
         <div>🌐 开源项目：<a href="https://github.com/1Panel-dev/MaxKB" target="_blank" rel="noopener">1Panel-dev/MaxKB</a></div>
       </div>
     </div>

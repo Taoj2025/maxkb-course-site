@@ -276,7 +276,7 @@
         <div class="xq-lead-ok" id="xq-lead-ok" style="display:none">
           <div class="xq-ok-icon">✅</div>
           <h4>已收到</h4>
-          <p>小陶老师会在工作日 24 小时内联系您。<br>急事可直接加微信 TaoJM1</p>
+          <p>小陶老师会在工作日 24 小时内联系您。<br>急事可直接加微信 TJMtaotao</p>
         </div>
       </div>`;
 

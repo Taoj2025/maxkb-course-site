@@ -234,6 +234,43 @@ r.get('/logs', async (req, res, next) => {
 });
 
 /**
+ * GET /api/admin/track/leads-export
+ * 导出留资明细（CSV）
+ * —— 补 2026-12-31 遗留缺口：看板能看能改状态，但没有导出
+ */
+r.get('/leads-export', async (req, res, next) => {
+  try {
+    const { status, source } = req.query;
+    const args = [];
+    const conds = [];
+    if (status && status !== 'all') { args.push(status); conds.push(`status = $${args.length}`); }
+    if (source && source !== 'all') { args.push(source); conds.push(`source = $${args.length}`); }
+    const where = conds.length ? 'WHERE ' + conds.join(' AND ') : '';
+
+    const { rows } = await pool.query(
+      `SELECT created_at, name, email, phone, company, intent, budget,
+              source, status, note, visitor_id
+         FROM chat_leads ${where}
+        ORDER BY created_at DESC LIMIT 20000`, args);
+
+    const esc = (v) => {
+      const s = v == null ? '' : String(v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const header = '时间,姓名,邮箱,电话,公司,意向,预算,来源,状态,备注,访客ID';
+    const lines = rows.map(r => [
+      r.created_at ? new Date(r.created_at).toLocaleString('zh-CN', { hour12: false }) : '',
+      r.name, r.email, r.phone, r.company, r.intent, r.budget,
+      r.source, r.status, r.note, r.visitor_id,
+    ].map(esc).join(','));
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="leads.csv"');
+    res.send('\ufeff' + [header, ...lines].join('\n'));
+  } catch (e) { next(e); }
+});
+
+/**
  * GET /api/admin/track/export?days=30&format=csv
  * 导出明细（CSV）
  */

@@ -37,7 +37,7 @@ const SYSTEM_PROMPT = `你是「小Q」，MaxKB FDE 教学站的智能导览与�
 - 不承诺做不到的时间节点与效果
 
 # 联系方式（唯一权威来源，回答访客索要联系方式时用这些）
-- 微信：TaoJM1
+- 微信：TJMtaotao
 - 邮箱：2949465671@qq.com
 - 商业化页：https://taotaoedu.ltd/solutions.html（需求登记表单）
 - 课程中心：https://taotaoedu.ltd/courses.html（需登录查看完整课时）

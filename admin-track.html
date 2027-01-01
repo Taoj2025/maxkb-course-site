@@ -91,6 +91,7 @@
       <div class="at-nav">
         <a href="admin.html">← 管理后台</a>
         <a href="admin-content.html">📚 内容编辑</a>
+        <a href="admin-settings.html">⚙️ 站点设置</a>
         <a href="admin-courses.html">📋 课程管理</a>
         <a href="admin-orders.html">订单管理</a>
         <a href="admin-password.html">密码管理</a>
@@ -172,8 +173,10 @@
           <tbody id="logs-tbody"><tr><td colspan="6" class="at-empty">加载中…</td></tr></tbody>
         </table>
       </div>
-      <div class="at-pad" style="border-top:1px solid var(--line);">
-        <a class="at-btn ghost" id="at-export" href="#" download>⬇️ 导出明细 CSV（近 30 天）</a>
+      <div class="at-pad" style="border-top:1px solid var(--line);display:flex;gap:9px;flex-wrap:wrap;">
+        <a class="at-btn ghost" id="at-export" href="#" download>⬇️ 导出访问明细 CSV（近 30 天）</a>
+        <a class="at-btn ghost" id="at-leads-export" href="#" download>⬇️ 导出留资 CSV</a>
+        <span style="font-size:11.5px;color:var(--gray);align-self:center;">留资来自智能体对话与商业化页</span>
       </div>
     </div>
 
@@ -375,6 +378,21 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     } catch (err) { alert('导出失败：' + err.message); }
   }
+
+  // 留资导出
+  document.getElementById('at-leads-export').onclick = async function (e) {
+    e.preventDefault();
+    try {
+      var res = await fetch(apiBase() + '/api/admin/track/leads-export', { headers: authHeaders() });
+      if (!res.ok) throw new Error('导出失败');
+      var blob = await res.blob();
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'leads.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (err) { alert('导出失败：' + err.message); }
+  };
 
   window.AT = { loadLogs: loadLogs, loadOverview: loadOverview };
 

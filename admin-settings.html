@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>站点设置 · 管理后台 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="站点设置：联系方式、站点信息、SEO、功能开关、站点健康自检。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.st-body { background: #F8FAFC; min-height: 100vh; padding: 24px 20px 60px; }
+.st-wrap { max-width: 1080px; margin: 0 auto; }
+.st-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.st-head h1 { font-size: 21px; color: var(--ink); font-weight: 800; margin: 0; }
+.st-head .sub { font-size: 13px; color: var(--gray); margin-top: 4px; }
+.st-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.st-nav a { padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.st-nav a:hover { border-color: var(--purple); color: var(--purple-deep); }
+
+.st-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 16px; }
+.st-card > h3 { padding: 14px 18px; font-size: 14px; color: var(--ink); font-weight: 800; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; }
+.st-card > h3 .hint { margin-left: auto; font-size: 11.5px; color: var(--gray); font-weight: 500; }
+.st-pad { padding: 18px; }
+
+.st-field { margin-bottom: 16px; }
+.st-field > label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 8px; }
+.st-field .key { font-size: 10.5px; color: #94A3B8; font-family: ui-monospace,Menlo,Consolas,monospace; font-weight: 500; }
+.st-field input[type=text], .st-field input[type=email], .st-field input[type=url],
+.st-field input[type=number], .st-field textarea, .st-field select {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 13.5px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.st-field textarea { resize: vertical; min-height: 74px; line-height: 1.7; }
+.st-field input:focus, .st-field textarea:focus, .st-field select:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,46,191,.1); }
+.st-field .desc { font-size: 11.5px; color: var(--gray); margin-top: 5px; line-height: 1.55; }
+.st-switch { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink); cursor: pointer;
+  padding: 10px 13px; border: 1px solid var(--line); border-radius: 9px; background: #FCFCFD; }
+.st-switch input { width: 17px; height: 17px; cursor: pointer; }
+.st-switch .lb { font-weight: 700; }
+.st-switch .ds { font-size: 11.5px; color: var(--gray); margin-top: 2px; }
+.st-switch .wrap { flex: 1; }
+
+.st-btn { padding: 9px 17px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: none; font-family: inherit; background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; }
+.st-btn:hover:not(:disabled) { opacity: .92; }
+.st-btn:disabled { opacity: .5; cursor: not-allowed; }
+.st-btn.ghost { background: #F3F4F6; color: #334155; }
+
+.st-bar { padding: 14px 18px; border-top: 1px solid var(--line); background: #FCFCFD;
+  display: flex; gap: 10px; align-items: center; }
+.st-bar .sp { flex: 1; }
+.st-hint { font-size: 12.5px; color: var(--gray); }
+
+.st-check { display: flex; align-items: flex-start; gap: 11px; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+.st-check:last-child { border-bottom: none; }
+.st-check .ic { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+.st-check .ic.pass { background: #DCFCE7; color: #15803D; }
+.st-check .ic.fail { background: #FEE2E2; color: #B91C1C; }
+.st-check .lbl { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.st-check .msg { font-size: 12.5px; color: var(--gray); margin-top: 2px; line-height: 1.6; }
+
+.st-err { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 12.5px;
+  padding: 10px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.st-err:empty { display: none; }
+.st-ok { background: #F0FDF4; border: 1px solid #86EFAC; color: #15803D; font-size: 12.5px;
+  padding: 10px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.st-ok:empty { display: none; }
+</style>
+</head>
+<body>
+
+<div class="st-body">
+  <div class="st-wrap">
+
+    <div class="st-head">
+      <div>
+        <h1>⚙️ 站点设置</h1>
+        <div class="sub">联系方式 · 站点信息 · SEO · 功能开关 · 健康自检</div>
+      </div>
+      <div class="st-nav">
+        <a href="admin.html">← 管理后台</a>
+        <a href="admin-courses.html">📋 课程管理</a>
+        <a href="admin-content.html">📚 内容编辑</a>
+        <a href="admin-track.html">📊 访问记录</a>
+        <a href="admin-orders.html">订单管理</a>
+        <a href="admin-login.html">切换账号</a>
+      </div>
+    </div>
+
+    <div class="st-card">
+      <h3>💚 健康自检<span class="hint" id="hl-hint">巡检中…</span></h3>
+      <div class="st-pad" id="hl-body"><div class="st-hint">加载中…</div></div>
+    </div>
+
+    <div class="st-card">
+      <h3>🔧 配置项</h3>
+      <div class="st-pad">
+        <div class="st-err" id="st-err"></div>
+        <div class="st-ok" id="st-ok"></div>
+        <div id="st-groups"><div class="st-hint">加载中…</div></div>
+      </div>
+      <div class="st-bar">
+        <button class="st-btn" id="st-save">💾 保存全部</button>
+        <button class="st-btn ghost" id="st-reset">↺ 放弃修改</button>
+        <span class="sp"></span>
+        <span class="st-hint" id="st-dirty"></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = { groups: [], values: {} };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() { return (window.MAXKB_CONFIG || {}).API_BASE || ''; }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+  async function api(path, opts = {}) {
+    var res = await fetch(apiBase() + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    var d = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(d.error || ('HTTP ' + res.status));
+    return d;
+  }
+  function toast(msg, kind) {
+    var el = document.getElementById('st-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'st-toast';
+      el.style.cssText = 'position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;' +
+        'padding:12px 20px;border-radius:9px;font-size:13.5px;font-weight:600;z-index:999;';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.background = kind === 'err' ? '#DC2626' : '#059669';
+    el.style.display = 'block';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.style.display = 'none'; }, 2600);
+  }
+
+  async function requireAdmin() {
+    if (!token()) { location.replace('admin-login.html'); return false; }
+    try {
+      var me = await window.api.me();
+      if (!me || !me.user || me.user.role !== 'admin') {
+        window.api.logout(); location.replace('admin-login.html'); return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ── 健康自检 ──
+  async function loadHealth() {
+    try {
+      var r = await api('/api/site/health');
+      document.getElementById('hl-hint').textContent = r.passed + '/' + r.total + ' 项通过';
+      document.getElementById('hl-body').innerHTML = (r.checks || []).map(function (c) {
+        var cls = c.passed ? 'pass' : 'fail';
+        var ic = c.passed ? '✓' : '✕';
+        return '<div class="st-check"><div class="ic ' + cls + '">' + ic + '</div>' +
+          '<div><div class="lbl">' + esc(c.label) + '</div>' +
+          '<div class="msg">' + esc(c.message) + '</div></div></div>';
+      }).join('');
+    } catch (e) {
+      document.getElementById('hl-body').innerHTML =
+        '<div class="st-hint" style="color:#DC2626;">自检失败：' + esc(e.message) + '</div>';
+    }
+  }
+
+  // ── 配置项渲染 ──
+  async function loadSettings() {
+    var r = await api('/api/site/settings/all');
+    state.groups = r.groups || [];
+    state.values = {};
+    (r.items || []).forEach(function (i) { state.values[i.key] = i.value; });
+    renderGroups();
+  }
+
+  function renderGroups() {
+    var box = document.getElementById('st-groups');
+    box.innerHTML = state.groups.map(function (g) {
+      return '<div style="margin-bottom:26px;">' +
+        '<h4 style="font-size:13px;color:var(--purple-deep);margin:0 0 12px;font-weight:800;">' + esc(g.label) + '</h4>' +
+        g.items.map(function (it) { return renderField(it); }).join('') +
+        '</div>';
+    }).join('');
+    bindFields();
+  }
+
+  function renderField(it) {
+    var id = 'f-' + it.key;
+    var desc = it.description ? '<div class="desc">' + esc(it.description) + '</div>' : '';
+    var keyTag = '<span class="key">' + esc(it.key) + '</span>';
+
+    if (it.value_type === 'boolean') {
+      return '<div class="st-field"><label class="st-switch" style="margin-bottom:0;">' +
+        '<input type="checkbox" id="' + id + '" data-key="' + esc(it.key) + '"' +
+        (it.value === 'true' ? ' checked' : '') + '>' +
+        '<span class="wrap"><span class="lb">' + esc(it.label || it.key) + '</span>' +
+        '<span class="ds">' + esc(it.description || '') + '</span></span>' +
+        keyTag + '</label></div>';
+    }
+
+    if (it.value_type === 'select') {
+      var opts = [];
+      try { opts = it.options || []; } catch (e) { opts = []; }
+      return '<div class="st-field"><label>' + esc(it.label || it.key) + keyTag + '</label>' +
+        '<select id="' + id + '" data-key="' + esc(it.key) + '">' +
+        opts.map(function (o) {
+          var v = typeof o === 'object' ? o.value : o;
+          var l = typeof o === 'object' ? o.label : o;
+          return '<option value="' + esc(v) + '"' + (String(it.value) === String(v) ? ' selected' : '') + '>' + esc(l) + '</option>';
+        }).join('') + '</select>' + desc + '</div>';
+    }
+
+    if (it.value_type === 'textarea') {
+      return '<div class="st-field"><label>' + esc(it.label || it.key) + keyTag + '</label>' +
+        '<textarea id="' + id + '" data-key="' + esc(it.key) + '">' + esc(it.value) + '</textarea>' + desc + '</div>';
+    }
+
+    var type = it.value_type === 'number' ? 'number'
+             : it.value_type === 'email' ? 'email'
+             : it.value_type === 'url' ? 'url' : 'text';
+    return '<div class="st-field"><label>' + esc(it.label || it.key) + keyTag + '</label>' +
+      '<input type="' + type + '" id="' + id + '" data-key="' + esc(it.key) + '" value="' + esc(it.value) + '">' + desc + '</div>';
+  }
+
+  function bindFields() {
+    document.querySelectorAll('[data-key]').forEach(function (el) {
+      el.addEventListener('input', function () { markDirty(); });
+      el.addEventListener('change', function () { markDirty(); });
+    });
+  }
+
+  function markDirty() {
+    document.getElementById('st-dirty').textContent = '有未保存的修改';
+    document.getElementById('st-ok').textContent = '';
+  }
+
+  function collect() {
+    var out = {};
+    document.querySelectorAll('[data-key]').forEach(function (el) {
+      var key = el.getAttribute('data-key');
+      out[key] = el.type === 'checkbox' ? (el.checked ? 'true' : 'false') : el.value;
+    });
+    return out;
+  }
+
+  document.getElementById('st-save').addEventListener('click', async function () {
+    var btn = this;
+    var errEl = document.getElementById('st-err');
+    errEl.textContent = '';
+    btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      var r = await api('/api/site/settings', { method: 'PUT', body: { settings: collect() } });
+      document.getElementById('st-ok').textContent = '✅ 已保存 ' + r.updated + ' 项，全站即时生效';
+      document.getElementById('st-dirty').textContent = '';
+      btn.disabled = false; btn.textContent = '💾 保存全部';
+      // 让当前页面的动态内容也刷新
+      if (window.MAXKB_SITE) { try { await window.MAXKB_SITE.load(); } catch (e) {} }
+      loadHealth();
+    } catch (e) {
+      errEl.textContent = e.message;
+      btn.disabled = false; btn.textContent = '💾 保存全部';
+    }
+  });
+
+  document.getElementById('st-reset').addEventListener('click', function () {
+    loadSettings();
+    document.getElementById('st-dirty').textContent = '';
+    document.getElementById('st-ok').textContent = '';
+    document.getElementById('st-err').textContent = '';
+  });
+
+  (async function init() {
+    if (!await requireAdmin()) return;
+    try {
+      await loadSettings();
+      await loadHealth();
+    } catch (e) {
+      document.getElementById('st-groups').innerHTML =
+        '<div class="st-hint" style="color:#DC2626;">加载失败：' + esc(e.message) + '</div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
