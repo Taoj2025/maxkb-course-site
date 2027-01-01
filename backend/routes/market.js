@@ -158,7 +158,26 @@ r.get('/courses', async (req, res, next) => {
       conds.push(`EXISTS (SELECT 1 FROM course_tags t WHERE t.course_id = c.id AND t.tag = $${args.length})`);
     }
 
-    let sql = `
+    // ⚠️ 2027-01-02 修：原来「已选课」过滤是拼在 ORDER BY 之后的 ——
+    //   sql += " ORDER BY ..." 之后又 sql += " AND EXISTS (...)"，
+    //   最终 SQL 变成 "ORDER BY c.sort_order ASC AND EXISTS (...)"，
+    //   PostgreSQL 直接报 syntax error at or near "AND"，
+    //   页面上表现为「加载失败」。现在把过滤条件并进 conds，ORDER BY 永远在最后。
+    if (enrolled === '1' && user) {
+      args.push(user.id);
+      conds.push(`EXISTS (SELECT 1 FROM enrollments e
+                     WHERE e.course_id = c.id AND e.user_id = $${args.length})`);
+    }
+
+    // 排序
+    const ORDER = {
+      latest:  `c.created_at DESC, c.sort_order ASC`,
+      sales:   `sales DESC, c.sort_order ASC`,
+      views:   `views DESC, c.sort_order ASC`,
+      popular: `(COALESCE(s.sales,0) * 3 + COALESCE(s.views,0) * 0.2) DESC, c.sort_order ASC`,
+    };
+
+    const sql = `
       SELECT c.id, c.slug, c.title, c.subtitle, c.description, c.icon, c.cover_url,
              c.category, c.level, c.lessons_count, c.duration, c.min_plan,
              c.price, c.sort_order, c.created_at, c.updated_at,
@@ -170,22 +189,8 @@ r.get('/courses', async (req, res, next) => {
              (SELECT COUNT(*) FROM course_tags t WHERE t.course_id = c.id)::int AS tag_count
         FROM courses c
         LEFT JOIN course_stats s ON s.course_id = c.id
-       WHERE ${conds.join(' AND ')}`;
-
-    // 排序
-    const ORDER = {
-      latest:  `c.created_at DESC, c.sort_order ASC`,
-      sales:   `sales DESC, c.sort_order ASC`,
-      views:   `views DESC, c.sort_order ASC`,
-      popular: `(COALESCE(s.sales,0) * 3 + COALESCE(s.views,0) * 0.2) DESC, c.sort_order ASC`,
-    };
-    sql += ` ORDER BY ${ORDER[sort] || ORDER.latest}`;
-    if (enrolled === '1' && user) {
-      args.push(user.id);
-      sql += ` AND EXISTS (SELECT 1 FROM enrollments e
-                             WHERE e.course_id = c.id AND e.user_id = $${args.length})`;
-    }
-    sql += ';';
+       WHERE ${conds.join(' AND ')}
+       ORDER BY ${ORDER[sort] || ORDER.latest}`;
 
     const { rows } = await pool.query(sql, args);
     const userLevel = user ? (PLAN_LEVEL[user.plan_id] ?? 0) : -1;

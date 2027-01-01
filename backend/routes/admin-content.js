@@ -199,9 +199,10 @@ r.put('/lesson/:lessonId', async (req, res, next) => {
         RETURNING id, title, description, kind, duration, min_plan, sort_order, is_published`,
       [c.id,
        title !== undefined ? String(title).trim() : c.title,
-       description !== undefined ? description : c.description,
+       description !== undefined ? (String(description).trim() || null) : c.description,
        kind || c.kind,
-       duration !== undefined ? duration : c.duration,
+       // 空串归一成 NULL —— 后台把时长文案清空时不该存成 ''
+       duration !== undefined ? (String(duration).trim() || null) : c.duration,
        min_plan || c.min_plan,
        sort_order !== undefined ? sort_order : c.sort_order,
        is_published !== undefined ? !!is_published : c.is_published]);
@@ -344,12 +345,18 @@ r.put('/lesson/:lessonId/content', async (req, res, next) => {
         instructions: body,
         deliverables: Array.isArray(data.deliverables) ? data.deliverables : [],
       };
-      body = null;
+      // ⚠️ 2027-01-02 修：原来在这里把 body 置 null。
+      //   后果：后台保存的「练习/实验」课时，学员端 learn.html 走 else 分支
+      //   只渲染 C.body → 正文变 null → 学员看到「该课时内容还在编写中…」，
+      //   管理员明明写了内容，学员端却是空的。
+      //   修法：正文与 instructions 同源保留（两边都兜底），学员端立即可见。
     } else if (content_type === 'quiz') {
       const questions = Array.isArray(data.questions) ? data.questions : [];
       if (!questions.length && (!body || !String(body).trim())) {
         return res.status(400).json({ error: '测验类型必须填写题目或正文' });
       }
+      // 题面正文留在 body（学员端渲染 Markdown），
+      // 结构化题目留在 questions（学员端渲染成题卡），两者可并存。
       data = { questions };
     } else {
       // doc：正文必须有内容

@@ -401,6 +401,9 @@
       '</div>' +
       '<div class="cm-field"><label>封面图地址</label><input id="f-cover" value="' + esc(c.cover_url || '') + '" placeholder="assets/images/courses/xxx.jpg">' +
         '<div class="cm-hint">留空则用图标占位</div></div>' +
+      '<div class="cm-field"><label>课程标签（逗号分隔）</label>' +
+        '<input id="f-tags" value="' + esc((c.tags || []).join('，')) + '" placeholder="AI 办公，智能体，效率工具">' +
+        '<div class="cm-hint">市场页卡片展示 + 标签筛选都用它 · 最多 12 个，每个 ≤ 40 字 · 留空则不显示</div></div>' +
       '<label class="cm-switch" style="margin-bottom:10px;"><input type="checkbox" id="f-public"' + (c.isPublic ? ' checked' : '') + '> 未登录也可见（公开课程）</label><br>' +
       '<label class="cm-switch"><input type="checkbox" id="f-preview"' + (c.previewEnabled ? ' checked' : '') + '> 开启预览模式（管理员可看未发布内容）</label>',
       '<button class="cm-btn" onclick="document.getElementById(\'cm-mask\').classList.remove(\'open\')">取消</button>' +
@@ -423,6 +426,8 @@
             price: Number(document.getElementById('f-price').value),
             sort_order: Number(document.getElementById('f-sort').value),
             cover_url: document.getElementById('f-cover').value,
+            tags: document.getElementById('f-tags').value
+              .split(/[,，;；]/).map(function (s) { return s.trim(); }).filter(Boolean),
             is_public: document.getElementById('f-public').checked,
             preview_enabled: document.getElementById('f-preview').checked,
           },

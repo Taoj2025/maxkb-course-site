@@ -169,25 +169,28 @@ r.get('/', async (req, res, next) => {
     const { category, level, enrolled } = req.query;
 
     const args = [];
-    const conds = [`c.is_published = TRUE AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW()) AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW())`];
+    const conds = [`c.is_published = TRUE AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW())`];
 
     if (category && category !== 'all') { args.push(category); conds.push(`c.category = $${args.length}`); }
     if (level && level !== 'all')     { args.push(level);     conds.push(`c.level = $${args.length}`); }
 
-    let sql = `
+    // ⚠️ 2027-01-02 修：原来「已选课」过滤拼在 ORDER BY 之后 ——
+    //   "ORDER BY c.sort_order ASC ... AND EXISTS (...)" → PostgreSQL 报
+    //   syntax error at or near "AND"，页面显示「加载失败」。
+    //   现在把过滤条件并进 conds，ORDER BY 永远在最后。
+    if (enrolled === '1' && user) {
+      args.push(user.id);
+      conds.push(`EXISTS (SELECT 1 FROM enrollments e
+                     WHERE e.course_id = c.id AND e.user_id = $${args.length})`);
+    }
+
+    const sql = `
       SELECT c.id, c.slug, c.title, c.subtitle, c.description, c.icon, c.cover_url,
              c.category, c.level, c.lessons_count, c.duration, c.min_plan,
              c.price, c.sort_order, c.created_at, c.updated_at
         FROM courses c
        WHERE ${conds.join(' AND ')}
        ORDER BY c.sort_order ASC, c.created_at DESC`;
-
-    if (enrolled === '1' && user) {
-      args.push(user.id);
-      sql += ` AND EXISTS (SELECT 1 FROM enrollments e
-                             WHERE e.course_id = c.id AND e.user_id = $${args.length})`;
-    }
-    sql += ';';
 
     const { rows } = await pool.query(sql, args);
     const userLevel = user ? (PLAN_LEVEL[user.plan_id] ?? 0) : -1;

@@ -42,6 +42,10 @@ NAV_GROUPS = [
         # 这门课没有独立的静态页（课程正文在数据库里，学习页按 slug 加载），
         # 所以落点直接指学习页 —— 游客看到的是「目录可见 + 解锁入口」，正是课程预览。
         ("learn.html?course=workbuddy-office", "WorkBuddy 办公智能化", "腾讯 AI 办公智能体 · 9 章 + 4 场景"),
+        # 2027-01-02 新增 · 大语言模型专题 / OpenClaw 实战
+        # 同理：正文在数据库，学习页按 slug 加载。
+        ("learn.html?course=llm-fundamentals", "大语言模型专题", "原理 → 微调 → 部署 → 评测"),
+        ("learn.html?course=openclaw-practice", "OpenClaw 实战", "自建 AI 助手 · 9 章"),
         ("fde-knowledge.html", "FDE 知识库", "6 大知识域 + 精选文章"),
         ("fde-skills.html", "FDE 技能图谱", "能力矩阵与自评"),
         ("fde-jobs.html", "招聘需求", "岗位画像与技能要求"),
@@ -262,6 +266,8 @@ FOOTER_COLS = [
     ]),
     ("专题与资源", [
         ("dl-course.html", "深度学习专题"),
+        ("learn.html?course=llm-fundamentals", "大语言模型专题"),
+        ("learn.html?course=openclaw-practice", "OpenClaw 实战"),
         ("object-detection.html", "目标检测专题"),
         ("learn.html?course=workbuddy-office", "WorkBuddy 办公智能化"),
         ("latest.html", "最新动态"),

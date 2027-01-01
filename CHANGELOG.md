@@ -1,5 +1,58 @@
 # MaxKB 课程站 · Changelog
 
+## [v3.6.0] - 2027-01-02 - 新增大语言模型专题 + OpenClaw 实战 + 课程后台编辑补齐
+
+### Added
+- 🧠 **《大语言模型专题》**（`llm-fundamentals`，¥299 / 标准会员起）
+  - 9 章 + 10 张自绘原理图：语言模型（下一个词的概率）→ 分词与成本 → Transformer 架构
+    解剖与注意力手算 → 预训练与缩放定律 → 后训练三件套（SFT / LoRA / 偏好对齐）→
+    开源中文模型生态 → 推理部署（量化 / KV Cache / 引擎选型）→ 上下文工程与 RAG →
+    评测与安全
+  - **公开资料完善**：正文引用 GitHub 上 20+ 个经核对的开源仓库
+    （nanoGPT / llm.c / transformers / peft / vLLM / llama.cpp / MLX / lm-evaluation-harness /
+    Qwen3 / DeepSeek-V3 / GLM-4 / MiniCPM / InternLM / Yi 等，许可逐条标注），
+    以及 Gitee 上国内可访问的中文教程（Happy-LLM / so-large-lm / self-llm / 动手学大模型 / llm-course）
+  - 配图脚本 `scripts/make-llm-diagrams.py`（10 张，matplotlib，与既有配图同一套版式）
+- 🦞 **《OpenClaw 实战》**（`openclaw-practice`，¥299 / 标准会员起）
+  - 9 章 + 9 张自绘架构图：Gateway 架构与三条设计主张 → 安装与初始化 →
+    openclaw.json 配置与模型选型 → 渠道接入与配对 → Skills 技能包（SKILL.md 结构 +
+    七级加载优先级）→ 插件与钩子 → 工作区与记忆分层 → 定时任务与子智能体 →
+    三层安全模型与六条红线
+  - 内容依据官方仓库 `openclaw/openclaw`（MIT）与 docs.openclaw.ai 于 2027-01-02 逐条核对
+  - 配图脚本 `scripts/make-openclaw-diagrams.py`（9 张）
+- 🎨 两门新课封面（`assets/images/courses/llm.jpg`、`openclaw.jpg`），
+  `backend/scripts/gen_course_covers.py` 新增 token 流与网关两种 motif
+- 🗺 `scripts/build-sitemap.py`：sitemap 改为脚本生成 —— 41 条 → 124 条
+  （98 篇文章全部收录 + 5 个专题课预览页 + learn.html），lastmod 跟随 git 改动时间，
+  后台私有页（admin*）不再进 sitemap
+- 🛠 课程后台补齐「各种内容都能编辑」：
+  - 课时可**删除 / 上下移动 / 上架下架**（后端接口本来就有，界面没有入口）
+  - 练习类型可填**交付物清单**；测验类型可填**结构化题目 JSON**；
+    代码类型可填**文件名**；附件对**全部内容形态**开放
+  - 课时可填**时长文案**与**附件是否允许下载**
+  - 课程标签（市场筛选用）可在后台编辑
+  - 课程中心对管理员显示「🛠 内容管理」入口；会员后台首页加了后台导航
+
+### Fixed
+- 🔴 **课程中心 / 课程市场「已选课」筛选一用就报错**：`ORDER BY` 被拼在过滤条件之前，
+  最终 SQL 变成 `ORDER BY c.sort_order ASC AND EXISTS (...)`，
+  PostgreSQL 报 `syntax error at or near "AND"`，页面显示「加载失败」。
+  两处（`backend/routes/courses.js`、`backend/routes/market.js`）都已改为过滤条件并入 WHERE
+- 🔴 **后台保存「练习 / 实验」课时后，学员端正文变空**：后端保存时把 `content_body` 置空，
+  学员端只渲染 `content_body` → 学员看到「该课时内容还在编写中…」。现在正文与
+  `instructions` 同源保留，学员端两边都能兜底
+- 🔴 **后台填的代码仓库地址在学员端不显示**：后端存 `repo_url`、学员端读 `repoUrl`。
+  现在学员端两个字段名都认
+- 🟠 **课程中心内容编辑器的 5 个能力缺口**：删除课时、课时排序、上下架、
+  测验结构化题目、练习交付物 —— 后端接口一直有，界面没有入口
+- 🟠 **题面提示与实际不符**：测验页写着「也可在下方 JSON 中配置结构化题目」，
+  但界面里根本没有 JSON 字段
+- 🟡 sitemap 只收录 20 篇文章（实际已发布 98 篇）、lastmod 停在 2026-12-31、
+  还把后台私有页 admin.html 列了进去
+- 🟡 全站静态文案没跟上课程矩阵：首页课程市场入口、课程中心简介与 FAQ、
+  会员权益表、关于页课程矩阵、课程大纲扩展专题，均未包含新开的两门课
+
+---
 ## [v3.5.0] - 2027-01-01 - 新增《WorkBuddy 办公智能化》专题课
 
 ### Added

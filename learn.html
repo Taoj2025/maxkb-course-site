@@ -83,6 +83,17 @@
 .ln-att .ic { font-size: 19px; }
 .ln-att .nm { flex: 1; font-size: 13.5px; font-weight: 600; }
 .ln-att .dl { font-size: 12px; color: var(--purple); font-weight: 700; }
+.ln-att.locked { background: #F8FAFC; cursor: default; }
+.ln-att.locked .dl { color: var(--gray); }
+
+/* 测验题卡（后台填的结构化题目） */
+.ln-quiz { margin: 18px 0; }
+.ln-q { border: 1px solid var(--line); border-radius: 11px; padding: 15px 17px; margin-bottom: 12px; background: #FCFCFD; }
+.ln-q .qn { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.7; }
+.ln-q .ln-opts { list-style: none; padding: 0; margin: 11px 0 0; }
+.ln-q .ln-opts li { font-size: 14px; color: var(--ink-2); line-height: 1.8; margin: 5px 0; }
+.ln-q .qa { margin-top: 11px; padding: 9px 12px; border-radius: 8px; background: #ECFDF5;
+  color: #15803D; font-size: 13px; font-weight: 600; }
 
 .ln-empty { text-align: center; padding: 60px 24px; color: var(--gray); }
 .ln-empty .ic { font-size: 42px; margin-bottom: 13px; opacity: .5; }
@@ -400,18 +411,44 @@
       var cd = C.data || {};
       html += '<pre><code>' + esc(C.body || '') + '</code></pre>';
       if (cd.filename) html += '<p style="font-size:12.5px;color:#64748B">文件：' + esc(cd.filename) + ' · 语言：' + esc(cd.language || '-') + '</p>';
-      if (cd.repoUrl) html += '<a class="extlink" href="' + esc(cd.repoUrl) + '" target="_blank" rel="noopener">💻 打开代码仓库</a>';
+      // ⚠️ 2027-01-02 修：后台存的是 repo_url（后端已统一这个字段名），
+      //   这里原来只读 repoUrl → 管理员填了仓库地址，学员端按钮不出现。
+      var repoUrl = cd.repo_url || cd.repoUrl;
+      if (repoUrl) html += '<a class="extlink" href="' + esc(repoUrl) + '" target="_blank" rel="noopener">💻 打开代码仓库</a>';
     } else {
-      html += C.body ? md(C.body) : '<div style="color:#94A3B8;text-align:center;padding:40px 0;font-size:14px">该课时内容还在编写中…</div>';
+      // practice：正文为空时回退读 content_json.instructions
+      //   （后台保存的实验说明可能只落在 instructions 上）
+      var bodyText = C.body || (C.type === 'practice' && C.data ? (C.data.instructions || '') : '');
+      html += bodyText ? md(bodyText) : '<div style="color:#94A3B8;text-align:center;padding:40px 0;font-size:14px">该课时内容还在编写中…</div>';
       if (C.type === 'practice' && C.data && C.data.deliverables && C.data.deliverables.length) {
         html += '<h3>交付物</h3><ul>' + C.data.deliverables.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      }
+      // quiz：结构化题目（后台填的 questions[]）→ 渲染成题卡
+      if (C.type === 'quiz' && C.data && C.data.questions && C.data.questions.length) {
+        html += '<div class="ln-quiz">' + C.data.questions.map(function (q, qi) {
+          var opts = Array.isArray(q.options) ? q.options : [];
+          return '<div class="ln-q">' +
+            '<div class="qn">' + (qi + 1) + '. ' + esc(q.question || q.title || '') + '</div>' +
+            (opts.length ? '<ul class="ln-opts">' + opts.map(function (o, oi) {
+              var val = (typeof o === 'object' && o) ? (o.text || o.label || '') : String(o);
+              var ans = (typeof o === 'object' && o) ? (o.correct ? ' ✅' : '') : '';
+              return '<li>' + esc(String.fromCharCode(65 + oi)) + '. ' + esc(val) + ans + '</li>';
+            }).join('') + '</ul>' : '') +
+            (q.answer ? '<div class="qa">参考答案：' + esc(q.answer) + '</div>' : '') +
+            '</div>';
+        }).join('') + '</div>';
       }
     }
 
     // 附件
     if (C.attachments && C.attachments.length) {
+      var canDownload = C.allowDownload !== false;
       html += '<div class="ln-atts"><h4>📎 配套资源</h4>' +
         C.attachments.map(function (a) {
+          if (!canDownload) {
+            return '<div class="ln-att locked"><span class="ic">📄</span><span class="nm">' + esc(a.name) +
+              '</span><span class="dl">需联系助教获取</span></div>';
+          }
           return '<a class="ln-att" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
             '<span class="ic">📄</span><span class="nm">' + esc(a.name) + '</span>' +
             '<span class="dl">下载</span></a>';

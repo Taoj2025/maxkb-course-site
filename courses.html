@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>课程中心 · MaxKB FDE 教学</title>
-<meta name="description" content="MaxKB FDE 教学课程中心：9 章主课体系 + 深度学习专题 + 目标检测专题 + 5 大企业场景实战包。登录后查看完整课时并选择课程开始学习。">
+<meta name="description" content="MaxKB FDE 教学课程中心：9 章主课体系 + 深度学习专题 + 大语言模型专题 + OpenClaw 实战 + WorkBuddy 办公智能化 + 目标检测专题 + 5 大企业场景实战包。登录后查看完整课时并选择课程开始学习。">
 <meta property="og:title" content="课程中心 · MaxKB FDE 教学">
-<meta property="og:description" content="登录后查看完整课程目录、选择课程并开始学习。">
+<meta property="og:description" content="登录后查看完整课程目录、选择课程并开始学习。主课 + 深度学习 / 大语言模型 / OpenClaw / WorkBuddy 办公智能化 / 目标检测 5 大专题 + 5 大企业场景实战包。">
 <meta property="og:image" content="https://taotaoedu.ltd/assets/images/og-cover.png">
 <meta property="og:url" content="https://taotaoedu.ltd/courses.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://taotaoedu.ltd/courses.html">
-<meta name="keywords" content="MaxKB课程,企业AI落地,RAG,LangChain,Workflow,MCP,深度学习,目标检测">
+<meta name="keywords" content="MaxKB课程,企业AI落地,RAG,LangChain,Workflow,MCP,深度学习,大语言模型,LLM,OpenClaw,Agent,WorkBuddy,办公智能化,目标检测">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235B2EBF'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
 <style>
@@ -199,6 +199,8 @@
           <a href="dl-course.html"><b>深度学习专题</b><span>9 章讲解 + 7 大实验</span></a>
           <a href="object-detection.html"><b>目标检测专题</b><span>30 篇论文精读 + 9 张架构图</span></a>
           <a href="learn.html?course=workbuddy-office"><b>WorkBuddy 办公智能化</b><span>腾讯 AI 办公智能体 · 9 章 + 4 场景</span></a>
+          <a href="learn.html?course=llm-fundamentals"><b>大语言模型专题</b><span>原理 → 微调 → 部署 → 评测</span></a>
+          <a href="learn.html?course=openclaw-practice"><b>OpenClaw 实战</b><span>自建 AI 助手 · 9 章</span></a>
           <a href="fde-knowledge.html"><b>FDE 知识库</b><span>6 大知识域 + 精选文章</span></a>
           <a href="fde-skills.html"><b>FDE 技能图谱</b><span>能力矩阵与自评</span></a>
           <a href="fde-jobs.html"><b>招聘需求</b><span>岗位画像与技能要求</span></a>
@@ -240,7 +242,7 @@
   <div class="hero-inner">
     <h1>课程中心</h1>
     <p>
-      9 章主课体系 · 深度学习专题 · 目标检测专题 · 5 大企业场景实战包<br>
+      9 章主课体系 · 深度学习专题 · 大语言模型专题 · OpenClaw 实战 · WorkBuddy 办公智能化 · 目标检测专题 · 5 大企业场景实战包<br>
       登录后查看完整课时列表，选择课程开始学习。
     </p>
     <div class="cs-stats" id="cs-stats"></div>
@@ -253,6 +255,8 @@
     <div class="acts">
       <a href="student.html" class="cs-btn cs-btn-primary">📚 我的课程</a>
       <a href="membership.html" class="cs-btn cs-btn-ghost">升级会员</a>
+      <!-- 管理员直达内容后台：课程管理员在这里就能改课程与课时内容 -->
+      <a href="admin-content.html" class="cs-btn cs-btn-ghost" id="cs-admin-entry" style="display:none;">🛠 内容管理</a>
       <button class="cs-btn cs-btn-ghost" id="cs-logout" type="button">退出</button>
     </div>
   </div>
@@ -284,7 +288,7 @@
     <div class="faq-list" style="max-width:820px;margin:0 auto">
       <div class="faq-item">
         <div class="faq-q">看不到课时列表怎么办？<span class="caret">▾</span></div>
-        <div class="faq-a">课程分为三档可见性：体验会员可见入门课，标准会员可见主课与大部分专题，旗舰会员可见全部（含目标检测专题）。<a href="membership.html">查看会员权益</a></div>
+        <div class="faq-a">课程分为三档可见性：体验会员可见入门课，标准会员可见主课与大部分专题（深度学习专题、大语言模型专题、OpenClaw 实战、WorkBuddy 办公智能化、5 大企业场景实战包），旗舰会员可见全部（含目标检测专题）。<a href="membership.html">查看会员权益</a></div>
       </div>
       <div class="faq-item">
         <div class="faq-q">选课之后在哪里学？<span class="faq-a" style="display:none"></span><span class="caret">▾</span></div>
@@ -354,6 +358,9 @@
     who.innerHTML = '👤 <b>' + esc(data.userEmail || '已登录') + '</b>' +
       (data.isAdmin ? ' <span class="cs-plan-badge cs-plan-flagship">管理员</span>' : '') +
       '<span class="cs-plan-badge cs-plan-' + esc(data.plan) + '">' + esc(PLAN_LABEL[data.plan] || data.plan) + '</span>';
+    // 管理员才显示「内容管理」入口（普通会员看不到后台）
+    var adminEntry = document.getElementById('cs-admin-entry');
+    if (adminEntry) adminEntry.style.display = data.isAdmin ? '' : 'none';
 
     // 未登录时给登录引导横幅
     var banner = document.getElementById('cs-banner');
@@ -528,6 +535,8 @@
     <div class="footer-col">
       <h4>专题与资源</h4>
       <a href="dl-course.html">深度学习专题</a>
+      <a href="learn.html?course=llm-fundamentals">大语言模型专题</a>
+      <a href="learn.html?course=openclaw-practice">OpenClaw 实战</a>
       <a href="object-detection.html">目标检测专题</a>
       <a href="learn.html?course=workbuddy-office">WorkBuddy 办公智能化</a>
       <a href="latest.html">最新动态</a>

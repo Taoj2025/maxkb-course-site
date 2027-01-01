@@ -75,7 +75,10 @@ r.get('/manage', async (_req, res, next) => {
               ) AS next_scheduled_at,
               (SELECT sc.action FROM course_publish_schedule sc
                 WHERE sc.course_id = c.id AND sc.executed_at IS NULL AND sc.canceled_at IS NULL
-                ORDER BY sc.run_at ASC LIMIT 1) AS next_scheduled_action
+                ORDER BY sc.run_at ASC LIMIT 1) AS next_scheduled_action,
+              -- 课程标签：市场页卡片与筛选都读它，必须能在后台改
+              (SELECT COALESCE(ARRAY_AGG(t.tag ORDER BY t.sort_order, t.tag), '{}')
+                 FROM course_tags t WHERE t.course_id = c.id) AS tags
          FROM courses c
         ORDER BY c.sort_order ASC, c.created_at DESC`);
 
@@ -97,6 +100,7 @@ r.get('/manage', async (_req, res, next) => {
         contentRate: c.lessons_total > 0
           ? Math.round(c.lessons_with_content / c.lessons_total * 100) : 0,
         students: c.students,
+        tags: c.tags || [],
         nextScheduledAt: c.next_scheduled_at,
         nextScheduledAction: c.next_scheduled_action,
         createdAt: c.created_at, updatedAt: c.updated_at,
@@ -422,6 +426,28 @@ r.put('/manage/:id', async (req, res, next) => {
     }
     if (Object.keys(changed).length) {
       await logAction(req, 'update_meta', cur.id, cur.publish_status, cur.publish_status, changed);
+    }
+
+    // ── 课程标签 ──
+    // 原来标签只能改 SQL：市场页卡片展示 + 筛选都读 course_tags，
+    // 管理员在后台改不了 → 补一个可写路径（整体替换，语义最直观）。
+    if (b.tags !== undefined) {
+      if (!Array.isArray(b.tags)) {
+        return res.status(400).json({ error: '标签必须是数组' });
+      }
+      const tags = [...new Set(b.tags
+        .map(t => String(t || '').trim())
+        .filter(t => t && t.length <= 40))].slice(0, 12);
+      await pool.query(`DELETE FROM course_tags WHERE course_id=$1`, [cur.id]);
+      for (let i = 0; i < tags.length; i++) {
+        await pool.query(
+          `INSERT INTO course_tags (course_id, tag, sort_order) VALUES ($1,$2,$3)
+             ON CONFLICT (course_id, tag) DO UPDATE SET sort_order=EXCLUDED.sort_order`,
+          [cur.id, tags[i], (i + 1) * 10]);
+      }
+      const { rows: oldTags } = await pool.query(
+        `SELECT tag FROM course_tags WHERE course_id=$1 ORDER BY sort_order`, [cur.id]);
+      changed.tags = { from: oldTags.map(t => t.tag), to: tags };
     }
 
     res.json({ ok: true, course: rows[0], changed });

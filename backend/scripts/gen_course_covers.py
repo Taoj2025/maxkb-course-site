@@ -202,6 +202,50 @@ def motif_office(d):
     nodes(d, [(135, 340), (205, 296), (275, 352)], (255, 255, 255, 38), 5)
 
 
+def motif_tokens(d):
+    """分词与注意力 motif —— 大语言模型专题
+
+    左侧一串 token 小方块（长度不一，表示切分不均），右侧三道注意力连线，
+    下方一条自回归箭头 —— 一个「下一个 token」的预测循环。
+    """
+    # token 小方块（长度不一）
+    x = 520
+    for w in (46, 30, 62, 38, 54, 26):
+        d.rounded_rectangle([x, 120, x + w, 152], radius=6,
+                            fill=(255, 255, 255, 34), outline=(255, 255, 255, 96), width=2)
+        x += w + 12
+    # 注意力连线：最后一个 token 连回前面的
+    for sx in (560, 640, 700):
+        d.line([sx, 156, 726, 196], fill=(255, 255, 255, 70), width=2)
+    d.ellipse([716, 186, 740, 210], fill=(255, 255, 255, 150))
+    # 自回归循环箭头
+    d.arc([500, 220, 760, 300], start=200, end=340, fill=(255, 255, 255, 80), width=3)
+    nodes(d, [(135, 340), (205, 296), (275, 352)], (255, 255, 255, 38), 5)
+
+
+def motif_claw(d):
+    """门控 + 渠道 motif —— OpenClaw 实战
+
+    中间一个圆角「Gateway」方块（带天线弧线），四周放射出渠道小图标，
+    右下角一个终端方框表示 CLI —— 一个网关接住所有入口。
+    """
+    # 中央 Gateway
+    d.rounded_rectangle([586, 132, 700, 232], radius=14,
+                        fill=(255, 255, 255, 34), outline=(255, 255, 255, 120), width=3)
+    for i in range(3):
+        d.rounded_rectangle([606 + i * 26, 168, 618 + i * 26, 198], radius=4,
+                            fill=(255, 255, 255, 70))
+    # 天线弧线
+    for r in (34, 52, 70):
+        d.arc([643 - r, 132 - r, 643 + r, 132 + r], start=200, end=340,
+              fill=(255, 255, 255, 70), width=2)
+    # 放射的渠道小方块
+    for (cx, cy) in [(516, 96), (516, 250), (770, 96), (770, 250), (643, 292)]:
+        d.rounded_rectangle([cx - 20, cy - 16, cx + 20, cy + 16], radius=6,
+                            fill=(255, 255, 255, 30), outline=(255, 255, 255, 90), width=2)
+    nodes(d, [(135, 340), (205, 296), (275, 352)], (255, 255, 255, 38), 5)
+
+
 def motif_scenes(d):
     """场景矩阵 motif —— 企业场景包"""
     for r in range(3):
@@ -232,3 +276,13 @@ build('enterprise-scenarios.jpg', (124, 45, 18), (194, 65, 12),
 build('workbuddy.jpg', (14, 39, 92), (79, 70, 229),
       'WorkBuddy 办公智能化', '一句话下达任务 · AI 自主规划交付成果',
       'AI 办公专题', motif_office)
+
+# 大语言模型专题 —— 深蓝紫调（自注意力 / token 链）
+build('llm.jpg', (30, 27, 75), (124, 58, 237),
+      '大语言模型专题', 'Transformer 原理 · 微调 · 评测与安全',
+      '模型专题', motif_tokens)
+
+# OpenClaw 实战 —— 墨黑青调（网关 + 多渠道）
+build('openclaw.jpg', (12, 34, 51), (13, 148, 136),
+      'OpenClaw 实战', '自建 AI 助手 · 渠道接入 · 技能与安全',
+      'Agent 实战', motif_claw)

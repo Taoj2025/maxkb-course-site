@@ -28,7 +28,7 @@
 - 🧪 **7 大实验**（验证性 → 综合性 → 设计性）
 - ⏱️ **54 学时**（18 理论 + 36 实验）
 - 🎨 **紫色 AI 科技风**视觉设计
-- 📚 **60+ PPT 教学页** · **完整源码** · **5 大企业场景实战**
+- 📚 **60+ PPT 教学页** · **完整源码** · **5 大企业场景实战** · **5 大专题课**（深度学习 / 大语言模型 / OpenClaw / WorkBuddy 办公 / 目标检测）
 - 🔌 **Vercel Serverless Functions**（9 个 API 接口）
 - 🛡️ **安全规范 8 条**（参数化 SQL + 输入校验 + Secret 不入代码）
 
@@ -56,6 +56,8 @@
 | **课程市场** | `/market.html` | 课程目录 · 筛选 · 下单 |
 | **课程中心** | `/courses.html` | 全部课程 · 选课 · 进度 |
 | **WorkBuddy 办公智能化** | `/learn.html?course=workbuddy-office` | 腾讯 AI 办公智能体 · 9 章 + 4 大实战场景 |
+| **大语言模型专题** | `/learn.html?course=llm-fundamentals` | 原理 → 微调 → 部署 → 评测 · 9 章 + 10 张自绘图 |
+| **OpenClaw 实战** | `/learn.html?course=openclaw-practice` | 自建 AI 助手 · Gateway 架构 + 渠道 + Skills + 安全 |
 | **学习页** | `/learn.html` | 课时阅读器（图文并茂） |
 | **我的课程** | `/student.html` | 已选课程 · 学习进度 |
 | 订单支付 | `/pay.html` | 扫码付款 · 备注订单号 · 刷新状态 |

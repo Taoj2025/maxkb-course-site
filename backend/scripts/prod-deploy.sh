@@ -223,6 +223,14 @@ seed_once "db:seed:workbuddy" "WorkBuddy 办公智能化课程" \
   "select count(*) from course_lessons l join courses c on c.id = l.course_id
     where c.slug = 'workbuddy-office'"
 
+seed_once "db:seed:llm" "大语言模型专题课程" \
+  "select count(*) from course_lessons l join courses c on c.id = l.course_id
+    where c.slug = 'llm-fundamentals'"
+
+seed_once "db:seed:openclaw" "OpenClaw 实战课程" \
+  "select count(*) from course_lessons l join courses c on c.id = l.course_id
+    where c.slug = 'openclaw-practice'"
+
 # 各门课时的「真实章名 + 配图 + 场景包正文」补齐
 # 守卫条件：目标检测专题的 9 个课时标题还带占位（「检测器架构与论文精读」）就没补过
 seed_once "db:seed:course-content-refs" "各课程章名与配图补齐" \

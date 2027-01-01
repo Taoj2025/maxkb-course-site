@@ -46,6 +46,15 @@
 .ac-lesson .ti { font-size: 13px; color: var(--ink); font-weight: 600; flex: 1; min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ac-lesson .r2 { font-size: 11px; color: var(--gray); margin-top: 3px; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.ac-lesson .r3 { display: flex; gap: 5px; margin-top: 7px; }
+.ac-lesson .r3 button { padding: 2px 8px; font-size: 11px; border-radius: 6px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink-2); cursor: pointer; font-family: inherit; }
+.ac-lesson .r3 button:hover { border-color: var(--purple); color: var(--purple-deep); }
+.ac-lesson .r3 button.del:hover { border-color: #FCA5A5; background: #FEF2F2; color: #B91C1C; }
+.ac-lesson .r3 button:disabled { opacity: .4; cursor: not-allowed; }
+.ac-lesson .r3 .st { margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+.ac-lesson .r3 .st.on { background: #DCFCE7; color: #15803D; }
+.ac-lesson .r3 .st.off { background: #F1F5F9; color: #64748B; }
 .ac-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 .ac-dot.has { background: #10B981; }
 .ac-dot.no { background: #CBD5E1; }
@@ -122,6 +131,14 @@
   background: #F5F3FF; border: 1px solid #DDD6FE; border-radius: 8px; color: var(--purple-deep);
   font-weight: 700; text-decoration: none; font-size: 13.5px; }
 .ac-preview .empty { color: var(--gray); font-size: 13px; text-align: center; padding: 30px 0; }
+
+/* 测验题卡预览 */
+.ac-qlist { margin: 14px 0; }
+.ac-q { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 9px; background: #fff; }
+.ac-q .qn { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.7; }
+.ac-q .ac-opts { list-style: none; padding: 0; margin: 9px 0 0; }
+.ac-q .ac-opts li { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; margin: 4px 0; }
+.ac-q .qa { margin-top: 9px; padding: 7px 10px; border-radius: 7px; background: #ECFDF5; color: #15803D; font-size: 12px; font-weight: 600; }
 
 /* 附件 */
 .ac-atts { display: flex; flex-direction: column; gap: 7px; margin-bottom: 9px; }
@@ -306,6 +323,7 @@
     }
     wrap.innerHTML = state.lessons.map(function (l, i) {
       var t = state.types[l.contentType] || { icon: '📄' };
+      var pub = l.is_published !== false;
       return '<div class="ac-lesson' + (state.lesson && state.lesson.id === l.id ? ' sel' : '') + '" data-lid="' + esc(l.id) + '">' +
         '<div class="r1"><span class="ord">' + (i + 1) + '</span>' +
           '<span class="ti">' + esc(l.title) + '</span></div>' +
@@ -313,6 +331,13 @@
           '<span class="ac-dot ' + (l.hasContent ? 'has' : 'no') + '"></span>' +
           '<span>' + (l.hasContent ? '有内容' : '待填写') + '</span>' +
           (l.duration ? '<span>· ' + esc(l.duration) + '</span>' : '') +
+        '</div>' +
+        '<div class="r3">' +
+          '<button type="button" data-act="up" data-lid="' + esc(l.id) + '"' + (i === 0 ? ' disabled' : '') + ' title="上移">↑</button>' +
+          '<button type="button" data-act="down" data-lid="' + esc(l.id) + '"' + (i === state.lessons.length - 1 ? ' disabled' : '') + ' title="下移">↓</button>' +
+          '<button type="button" data-act="pub" data-lid="' + esc(l.id) + '" title="上架 / 下架">' + (pub ? '👁 上架' : '🚫 下架') + '</button>' +
+          '<button type="button" class="del" data-act="del" data-lid="' + esc(l.id) + '" title="删除该课时">🗑 删除</button>' +
+          '<span class="st ' + (pub ? 'on' : 'off') + '">' + (pub ? '学员可见' : '已下架') + '</span>' +
         '</div></div>';
     }).join('');
     wrap.querySelectorAll('[data-lid]').forEach(function (el) {
@@ -324,6 +349,56 @@
         loadRevisions();
       });
     });
+    // 操作按钮：上移 / 下移 / 上架下架 / 删除
+    wrap.querySelectorAll('[data-act]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        lessonAction(b.getAttribute('data-act'), b.getAttribute('data-lid'));
+      });
+    });
+  }
+
+  // ═══ 课时操作：排序 / 上下架 / 删除 ═══
+  async function lessonAction(act, lid) {
+    if (!state.course) return;
+    var idx = state.lessons.map(function (x) { return x.id; }).indexOf(lid);
+    if (idx < 0) return;
+    try {
+      if (act === 'up' || act === 'down') {
+        var order = state.lessons.map(function (x) { return x.id; });
+        var j = act === 'up' ? idx - 1 : idx + 1;
+        if (j < 0 || j >= order.length) return;
+        var tmp = order[idx]; order[idx] = order[j]; order[j] = tmp;
+        await api('/api/admin/content/course/' + state.course.id + '/lessons/reorder', {
+          method: 'POST', body: JSON.stringify({ order: order }),
+        });
+        await loadLessons(); await loadCourses(); renderLessons();
+        return;
+      }
+      if (act === 'pub') {
+        var cur = state.lessons[idx];
+        var next = cur.is_published === false;
+        await api('/api/admin/content/lesson/' + lid, {
+          method: 'PUT', body: JSON.stringify({ is_published: next }),
+        });
+        await loadLessons(); await loadCourses(); renderLessons();
+        return;
+      }
+      if (act === 'del') {
+        var l = state.lessons[idx];
+        if (!confirm('删除课时「' + l.title + '」？\n该课时的正文、附件与历史版本会一并删除，且不可恢复。')) return;
+        await api('/api/admin/content/lesson/' + lid, { method: 'DELETE' });
+        if (state.lesson && state.lesson.id === lid) {
+          state.lesson = null;
+          document.getElementById('editor').innerHTML =
+            '<div style="text-align:center;padding:50px 20px;color:var(--gray);"><p>该课时已删除，请从左侧选择其它课时</p></div>';
+          document.getElementById('ed-title').textContent = '未选择课时';
+        }
+        await loadLessons(); await loadCourses(); renderLessons();
+      }
+    } catch (e) {
+      alert('操作失败：' + e.message);
+    }
   }
 
   // ═══ 编辑器 ═══
@@ -361,14 +436,23 @@
           '<input type="number" id="f-minutes" value="' + esc(l.estimatedMinutes || 0) + '"></div>' +
       '</div>' +
       '<div class="ac-grid2">' +
-        '<div class="ac-field"><label>课时说明（列表里展示的一句话）</label>' +
-          '<input id="f-desc" value="' + esc(l.description || '') + '"></div>' +
+        '<div class="ac-field"><label>课时时长文案（列表里显示，如 15 分钟）</label>' +
+          '<input id="f-duration" value="' + esc(l.duration || '') + '" placeholder="如 25 分钟"></div>' +
         '<div class="ac-field"><label>学员可见门槛</label>' +
           '<select id="f-plan">' +
             '<option value="free"' + (l.min_plan === 'free' ? ' selected' : '') + '>体验会员（免费用户可见）</option>' +
             '<option value="standard"' + (l.min_plan === 'standard' ? ' selected' : '') + '>标准会员</option>' +
             '<option value="flagship"' + (l.min_plan === 'flagship' ? ' selected' : '') + '>旗舰会员</option>' +
           '</select></div>' +
+      '</div>' +
+      '<div class="ac-grid2">' +
+        '<div class="ac-field"><label>课时说明（列表里展示的一句话）</label>' +
+          '<input id="f-desc" value="' + esc(l.description || '') + '"></div>' +
+        '<div class="ac-field"><label>附件是否允许下载</label>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);font-weight:400;margin-top:6px;">' +
+            '<input type="checkbox" id="f-dl"' + (l.allowDownload !== false ? ' checked' : '') + '> 允许学员直接下载配套资源' +
+          '</label>' +
+          '<div class="tip">关掉后学员端只显示文件名，需联系助教获取</div></div>' +
       '</div>' +
 
       // 内容形态
@@ -441,41 +525,49 @@
         '<div class="ac-grid2">' +
         '<div class="ac-field"><label>语言</label>' +
           '<input id="f-lang" value="' + esc(d.language || 'python') + '" placeholder="python"></div>' +
+        '<div class="ac-field"><label>文件名（可选）</label>' +
+          '<input id="f-filename" value="' + esc(d.filename || '') + '" placeholder="如 train.py"></div>' +
+        '</div>' +
         '<div class="ac-field"><label>仓库地址（可选）</label>' +
-          '<input id="f-repo" value="' + esc(d.repoUrl || '') + '" placeholder="https://github.com/..."></div>' +
-        '</div>';
+          '<input id="f-repo" value="' + esc(d.repo_url || d.repoUrl || '') + '" placeholder="https://github.com/..."></div>';
     } else if (state.contentType === 'practice') {
       h = '<div class="ac-field"><label>实验说明（Markdown）</label>' +
         '<textarea id="f-body" class="body" placeholder="## 实验目标&#10;## 环境准备&#10;## 步骤&#10;## 交付物">' +
-        esc(d.instructions || l.contentBody || '') + '</textarea></div>';
+        esc(d.instructions || l.contentBody || '') + '</textarea>' +
+        '<div class="tip">这段正文会原样显示在学员端，请写清步骤与验收标准</div></div>' +
+        '<div class="ac-field"><label>交付物清单（每行一条，学员端单独成列表）</label>' +
+          '<textarea id="f-deliv" class="body" style="min-height:120px;" placeholder="实验报告 1 份&#10;可运行代码仓库&#10;3 分钟讲解视频">' +
+          esc((d.deliverables || []).join('\n')) + '</textarea></div>';
     } else if (state.contentType === 'quiz') {
-      h = '<div class="ac-field"><label>题目（Markdown，每题一段）</label>' +
+      h = '<div class="ac-field"><label>题面正文（Markdown，可选）</label>' +
         '<textarea id="f-body" class="body" placeholder="1. 下列哪个是残差连接的作用？&#10;   A. 减少参数&#10;   B. 缓解梯度消失&#10;   C. 加速推理&#10;   D. 提高分辨率">' +
         esc(l.contentBody || '') + '</textarea>' +
-        '<div class="tip">也可在下方 JSON 中配置结构化题目</div></div>';
+        '<div class="tip">题面正文会原样显示；下面填结构化题目则额外渲染成题卡</div></div>' +
+        '<div class="ac-field"><label>结构化题目（JSON，学员端渲染成题卡）</label>' +
+          '<textarea id="f-questions" class="code" style="min-height:200px;" placeholder=\'[\n  {\n    "question": "残差连接的作用是？",\n    "options": ["缓解梯度消失", "减少参数量", "提高分辨率"],\n    "answer": "缓解梯度消失"\n  }\n]\'>' +
+          esc(JSON.stringify(d.questions || [], null, 2)) + '</textarea>' +
+          '<div class="tip">格式：[{"question":"题干","options":["A","B"],"answer":"正确答案"}] · 留空数组即不启用</div></div>';
     }
     box.innerHTML = h;
 
-    // 附件（doc / practice 适用）
-    if (state.contentType === 'doc' || state.contentType === 'practice' || state.contentType === 'code') {
-      var atts = l.attachments || [];
-      box.innerHTML += '<div class="ac-field"><label>附件 / 配套资源</label>' +
-        '<div class="ac-atts" id="att-list">' +
-          (atts.length ? atts.map(function (a) {
-            return '<div class="ac-att"><span>📎</span><span class="nm">' + esc(a.name) + '</span>' +
-              '<span class="ur">' + esc(a.url) + '</span>' +
-              '<button type="button" class="ac-btn warn sm" data-rmatt="' + esc(a.url) + '">移除</button></div>';
-          }).join('') : '<div style="color:var(--gray);font-size:12.5px;">暂无附件</div>') +
-        '</div>' +
-        '<div style="display:flex;gap:8px;margin-top:8px;">' +
-          '<input id="f-att-name" placeholder="名称，如 实验数据集.zip">' +
-          '<input id="f-att-url" placeholder="下载地址 https://..." style="flex:1.4">' +
-          '<button type="button" class="ac-btn ghost sm" id="btn-add-att">添加</button>' +
-          '<button type="button" class="ac-btn ghost sm" id="btn-up-att">⬆ 上传文件</button>' +
-          '<input type="file" id="f-att-file" style="display:none">' +
-        '</div>' +
-        '<div class="tip">站内文件可放在 /downloads/ 目录，用相对路径或完整地址</div></div>';
-    }
+    // 附件（所有形态都支持：视频/外链/测验也能挂配套资源）
+    var atts = l.attachments || [];
+    box.innerHTML += '<div class="ac-field"><label>附件 / 配套资源</label>' +
+      '<div class="ac-atts" id="att-list">' +
+        (atts.length ? atts.map(function (a) {
+          return '<div class="ac-att"><span>📎</span><span class="nm">' + esc(a.name) + '</span>' +
+            '<span class="ur">' + esc(a.url) + '</span>' +
+            '<button type="button" class="ac-btn warn sm" data-rmatt="' + esc(a.url) + '">移除</button></div>';
+        }).join('') : '<div style="color:var(--gray);font-size:12.5px;">暂无附件</div>') +
+      '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px;">' +
+        '<input id="f-att-name" placeholder="名称，如 实验数据集.zip">' +
+        '<input id="f-att-url" placeholder="下载地址 https://..." style="flex:1.4">' +
+        '<button type="button" class="ac-btn ghost sm" id="btn-add-att">添加</button>' +
+        '<button type="button" class="ac-btn ghost sm" id="btn-up-att">⬆ 上传文件</button>' +
+        '<input type="file" id="f-att-file" style="display:none">' +
+      '</div>' +
+      '<div class="tip">站内文件可放在 /downloads/ 目录，用相对路径或完整地址</div></div>';
   }
 
   function collectContent() {
@@ -497,12 +589,35 @@
     } else if (type === 'code') {
       body = val('f-body');
       data.language = val('f-lang') || 'python';
+      data.filename = val('f-filename') || null;
       data.repo_url = val('f-repo') || null;
     } else if (type === 'practice') {
       body = val('f-body');
       data.instructions = body;
+      data.deliverables = val('f-deliv').split('\n').map(function (x) { return x.trim(); })
+        .filter(function (x) { return x; });
     } else if (type === 'quiz') {
       body = val('f-body');
+      var raw = val('f-questions');
+      if (raw) {
+        try {
+          var qs = JSON.parse(raw);
+          if (!Array.isArray(qs)) throw new Error('题目必须是数组');
+          data.questions = qs.map(function (q) {
+            return {
+              question: String(q.question || q.title || '').trim(),
+              options: Array.isArray(q.options) ? q.options.map(function (o) {
+                return (o && typeof o === 'object') ? (o.text || o.label || '') : String(o);
+              }) : [],
+              answer: q.answer === undefined ? null : q.answer,
+            };
+          }).filter(function (q) { return q.question; });
+        } catch (e) {
+          throw new Error('结构化题目 JSON 解析失败：' + e.message);
+        }
+      } else {
+        data.questions = [];
+      }
     }
     return { content_type: type, content_body: body, content_json: data, attachments: atts };
   }
@@ -527,9 +642,47 @@
       var ll = (document.getElementById('f-llabel') || {}).value || d.link_label || '打开链接';
       html = lu ? '<a class="extlink" href="' + esc(lu) + '" target="_blank" rel="noopener">🔗 ' + esc(ll) + '</a>'
                 : '<div class="empty">填入链接后这里会显示按钮样式</div>';
+    } else if (type === 'code') {
+      var cb = (document.getElementById('f-body') || {}).value || l.contentBody || '';
+      var lang = (document.getElementById('f-lang') || {}).value || d.language || 'python';
+      var fname = (document.getElementById('f-filename') || {}).value || d.filename || '';
+      var repo = (document.getElementById('f-repo') || {}).value || d.repo_url || d.repoUrl || '';
+      html = cb ? '<pre><code>' + esc(cb) + '</code></pre>' : '<div class="empty">正文为空</div>';
+      if (fname || lang) html += '<p style="font-size:12.5px;color:var(--gray)">文件：' + esc(fname || '-') + ' · 语言：' + esc(lang) + '</p>';
+      if (repo) html += '<a class="extlink" href="' + esc(repo) + '" target="_blank" rel="noopener">💻 打开代码仓库</a>';
     } else {
       var b = (document.getElementById('f-body') || {}).value || l.contentBody || '';
       html = b ? md(b) : '<div class="empty">正文为空</div>';
+      // practice：交付物清单
+      if (type === 'practice') {
+        var dv = (document.getElementById('f-deliv') || {}).value || '';
+        var dlist = dv.split('\n').map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+        if (dlist.length) {
+          html += '<h3>交付物</h3><ul>' + dlist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+        }
+      }
+      // quiz：结构化题目
+      if (type === 'quiz') {
+        var rawq = (document.getElementById('f-questions') || {}).value || '';
+        if (rawq.trim()) {
+          try {
+            var qs = JSON.parse(rawq);
+            if (Array.isArray(qs) && qs.length) {
+              html += '<div class="ac-qlist">' + qs.map(function (q, qi) {
+                var opts = Array.isArray(q.options) ? q.options : [];
+                return '<div class="ac-q"><div class="qn">' + (qi + 1) + '. ' + esc(q.question || q.title || '') + '</div>' +
+                  (opts.length ? '<ul class="ac-opts">' + opts.map(function (o, oi) {
+                    return '<li>' + esc(String.fromCharCode(65 + oi)) + '. ' + esc(o) + '</li>';
+                  }).join('') + '</ul>' : '') +
+                  (q.answer ? '<div class="qa">参考答案：' + esc(q.answer) + '</div>' : '') +
+                  '</div>';
+              }).join('') + '</div>';
+            }
+          } catch (e) {
+            html += '<div class="ac-err" style="margin-top:10px;">JSON 解析失败：' + esc(e.message) + '</div>';
+          }
+        }
+      }
     }
     box.innerHTML = html;
   }
@@ -547,7 +700,8 @@
       });
     });
     // 输入 → 预览
-    ['f-body', 'f-vurl', 'f-lurl', 'f-llabel'].forEach(function (id) {
+    ['f-body', 'f-vurl', 'f-lurl', 'f-llabel', 'f-deliv', 'f-questions',
+     'f-lang', 'f-filename', 'f-repo'].forEach(function (id) {
       var e = document.getElementById(id);
       if (e) e.addEventListener('input', renderPreview);
     });
@@ -645,10 +799,13 @@
     errEl.textContent = ''; okEl.textContent = '';
     var l = state.lesson;
 
-    var payload = collectContent();
-    payload.estimated_minutes = Number((document.getElementById('f-minutes') || {}).value) || 0;
-
     try {
+      // 0) 收集表单（结构化题目 JSON 解析失败会在这里抛出 → 提示而不是静默丢内容）
+      var payload = collectContent();
+      payload.estimated_minutes = Number((document.getElementById('f-minutes') || {}).value) || 0;
+      var dlBox = document.getElementById('f-dl');
+      payload.allow_download = dlBox ? !!dlBox.checked : true;
+
       // 1) 保存内容
       await api('/api/admin/content/lesson/' + l.id + '/content', {
         method: 'PUT', body: JSON.stringify(payload),
@@ -659,6 +816,7 @@
         body: JSON.stringify({
           title: (document.getElementById('f-title') || {}).value,
           description: (document.getElementById('f-desc') || {}).value,
+          duration: (document.getElementById('f-duration') || {}).value,
           min_plan: (document.getElementById('f-plan') || {}).value,
           kind: state.contentType,
         }),
@@ -709,11 +867,19 @@
     if (!state.course) { alert('请先选一门课程'); return; }
     var title = prompt('新课时标题：');
     if (!title || !title.trim()) return;
+    var desc = prompt('课时说明（列表里展示的一句话，可留空）：', '');
     try {
-      await api('/api/admin/content/course/' + state.course.id + '/lessons', {
-        method: 'POST', body: JSON.stringify({ title: title.trim() }),
+      var r = await api('/api/admin/content/course/' + state.course.id + '/lessons', {
+        method: 'POST',
+        body: JSON.stringify({ title: title.trim(), description: (desc || '').trim() || null }),
       });
       await loadLessons(); await loadCourses(); renderCourses();
+      // 建完直接选中新课时，管理员接着写正文
+      var nl = r && r.lesson ? r.lesson : null;
+      if (nl && nl.id) {
+        state.lesson = state.lessons.filter(function (x) { return x.id === nl.id; })[0] || state.lesson;
+      }
+      renderLessons(); renderEditor(); loadRevisions();
     } catch (e) { alert('新增失败：' + e.message); }
   }
 
