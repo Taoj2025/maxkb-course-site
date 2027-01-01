@@ -37,6 +37,11 @@
         window.api.logout();
         return;
       }
+      // ⚠️ 关键（2027-01-01 修复）：api.js 的 login() **只返回 token，不写入 localStorage**
+      //    这里必须显式写入 —— 否则刷新页面后登录态丢失，
+      //    表现为「登录成功 → 刷新又要求登录」。
+      try { window.MAXKB_API_TOKEN.set(r.token); } catch (e) {}
+      try { window.MAXKB_API_USER.set(r.user); } catch (e) {}
       showAdmin();
       await Promise.all([loadStats(), loadUsers(), loadLogs(), loadChatStats(), loadLeads()]);
     } catch (e) {

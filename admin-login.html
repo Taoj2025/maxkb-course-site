@@ -211,7 +211,13 @@
         btn.disabled = false; btn.textContent = '登录后台';
         return;
       }
-      // 缓存用户信息（与 login.html 的 MembershipStore 行为一致，供 script.js 顶部状态条使用）
+      // ⚠️ 关键（2027-01-01 修复）：api.js 的 login() **只返回 token，不写入 localStorage**
+      //    （写入是调用方的责任 —— login.html 走 MembershipStore.login 才写了）
+      //    之前这里漏写 token → 跳转 admin.html 时 localStorage 为空 →
+      //    admin.html 的 MAXKB_API_TOKEN.get() 为空 → 又弹出登录面板 →
+      //    用户在那边再输一次，admin.js 的 doLogin() 同样不写 token → 死循环。
+      //    表现就是「登录成功 → 跳到另一页 → 又要登录 → 提示还不对」。
+      try { window.MAXKB_API_TOKEN.set(r.token); } catch (err) {}
       try { window.MAXKB_API_USER.set(r.user); } catch (err) {}
       try { document.dispatchEvent(new CustomEvent('maxkb:auth:login', { detail: r.user })); } catch (err) {}
       location.href = 'admin.html';
