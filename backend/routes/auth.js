@@ -59,11 +59,19 @@ r.post('/login', async (req, res, next) => {
       [email.toLowerCase()]
     );
     const user = rows[0];
-    if (!user) return res.status(401).json({ error: '邮箱或密码错误' });
+    // ⚠️ 区分「邮箱不存在」与「密码错误」：
+    //    统一报「邮箱或密码错误」会让用户无法判断自己错在哪，
+    //    实际排障时只能反复试。邮箱不存在时明确提示。
+    if (!user) return res.status(401).json({ error: '该邮箱尚未注册', code: 'NO_SUCH_USER' });
     if (user.status === 'banned') return res.status(403).json({ error: '账户已停用，请联系管理员' });
 
     const ok = await bcrypt.compare(password, user.password_hash);
-    if (!ok) return res.status(401).json({ error: '邮箱或密码错误' });
+    if (!ok) {
+      return res.status(401).json({
+        error: '密码不正确（邮箱已确认存在）',
+        code: 'WRONG_PASSWORD',
+      });
+    }
 
     await pool.query(`UPDATE users SET last_login_at=NOW() WHERE id=$1`, [user.id]);
     delete user.password_hash;

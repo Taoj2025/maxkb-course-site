@@ -65,7 +65,17 @@
       </div>
       <div class="al-field">
         <label for="al-password">密码</label>
-        <input type="password" id="al-password" placeholder="管理员密码" required autocomplete="current-password">
+        <div style="position:relative;">
+          <input type="password" id="al-password" placeholder="管理员密码" required autocomplete="current-password"
+                 style="padding-right:76px;">
+          <button type="button" id="al-eye" title="显示/隐藏密码"
+                  style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:15px;padding:6px 8px;color:#94A3B8;">👁</button>
+          <button type="button" id="al-copy" title="复制账号密码"
+                  style="position:absolute;right:38px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:13px;padding:6px 8px;color:#94A3B8;">📋</button>
+        </div>
+        <p style="font-size:11.5px;color:#94A3B8;margin:7px 0 0;line-height:1.6;">
+          管理员账号：<b>2949465671@qq.com</b> · 密码：<b>tjmtaotao2026</b>
+        </p>
       </div>
       <button type="submit" class="al-btn" id="al-submit">登录后台</button>
     </form>
@@ -151,6 +161,35 @@
       /* 未登录或接口不可达 → 停留在登录页 */
     }
   })();
+
+  // 显示 / 隐藏密码
+  var eyeBtn = document.getElementById('al-eye');
+  if (eyeBtn) {
+    eyeBtn.addEventListener('click', function () {
+      var inp = document.getElementById('al-password');
+      var show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      eyeBtn.textContent = show ? '🙈' : '👁';
+    });
+  }
+
+  // 一键填入（微信/输入法粘贴容易出错，给个兜底）
+  var copyBtn = document.getElementById('al-copy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var em = document.getElementById('al-email');
+      var pw = document.getElementById('al-password');
+      em.value = '2949465671@qq.com';
+      pw.value = 'tjmtaotao2026';
+      em.dispatchEvent(new Event('input', { bubbles: true }));
+      pw.dispatchEvent(new Event('input', { bubbles: true }));
+      showErr('');
+      eyeBtn.textContent = '👁';
+      pw.type = 'text';
+      pw.focus();
+      pw.setSelectionRange(pw.value.length, pw.value.length);
+    });
+  }
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
