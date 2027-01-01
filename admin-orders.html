@@ -177,6 +177,11 @@
   }
 
   // 管理员校验：非管理员跳独立登录页
+  //
+  // ⚠️ 区分「鉴权失败」与「网络故障」：
+  //   401 → 确实没权限 → 清 token 跳登录页
+  //   其他异常（后端短暂不可达 / 超时）→ **不踢出**，显示错误并提供重试，
+  //   否则后端抖一下就会把管理员踢出后台。
   async function requireAdmin() {
     if (!token()) { location.replace('admin-login.html'); return false; }
     try {
@@ -188,7 +193,19 @@
       }
       return true;
     } catch (e) {
-      location.replace('admin-login.html');
+      var status = e && e.status;
+      if (status === 401 || status === 403) {
+        window.api.logout();
+        location.replace('admin-login.html');
+        return false;
+      }
+      // 网络/服务异常 → 留在页面上提示，不丢会话
+      var tb = document.getElementById('ao-tbody');
+      if (tb) {
+        tb.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:34px;color:#DC2626;">' +
+          '无法连接后端（' + (e && e.message ? e.message : '网络异常') + '）<br><br>' +
+          '<button class="ao-btn" onclick="location.reload()">🔄 重试</button></td></tr>';
+      }
       return false;
     }
   }

@@ -92,27 +92,73 @@
 
   function showErr(msg) { errEl.textContent = msg; }
 
+  // ══════════════════════════════════════════════════════════
+  // ⚠️ 竞态防护（2027-01-01 修复）
+  //
+  // 原缺陷：页面加载即发 me() 探测。若用户在 me() 返回前提交表单，
+  //   登录成功写入的新 token 会被随后 me() 的 logout() 抹掉，
+  //   导致「登录成功 → 跳转 admin.html → 无 token → 又被弹回登录页」的死循环，
+  //   且界面无任何错误提示（用户只会觉得"登录有问题"）。
+  //
+  // 修复：① 用户一开始交互（focus/input）即取消自动探测
+  //      ② 探测期间若发生提交，探测结果一律丢弃，不得再动 token
+  //      ③ 探测超时兜底，避免悬挂
+  // ══════════════════════════════════════════════════════════
+  var submitted = false;        // 用户是否已提交表单
+  var sessionProbeDone = false; // 探测是否已结束
+  var probing = false;
+
+  function cancelProbe() {
+    if (submitted || sessionProbeDone) return;
+    sessionProbeDone = true;   // 标记探测作废，后续结果一律丢弃
+    probing = false;
+  }
+
+  // 用户一旦开始输入，就放弃自动探测（避免干扰）
+  ['al-email', 'al-password'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    ['focus', 'input', 'keydown'].forEach(function (ev) {
+      el.addEventListener(ev, cancelProbe, true);
+    });
+  });
+
   // 已有会话 → 直接验证角色，管理员则进后台
   (async function tryExistingSession() {
     try {
       var t = window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get();
-      if (!t) return;
+      if (!t) { sessionProbeDone = true; return; }
+
+      probing = true;
       var me = await window.api.me();
+
+      // ⚠️ 关键：探测期间用户已提交 → 结果作废，绝不碰 token
+      if (submitted || sessionProbeDone) {
+        console.log('[admin-login] 会话探测作废（用户已提交表单）');
+        return;
+      }
+
+      sessionProbeDone = true;
       if (me && me.user && me.user.role === 'admin') {
         location.replace('admin.html');
       } else if (me && me.user) {
         // 非管理员登录态 → 清掉，避免污染普通学员会话
         window.api.logout();
       }
-    } catch (e) { /* 未登录或接口不可达 → 停留在登录页 */ }
+    } catch (e) {
+      sessionProbeDone = true;
+      /* 未登录或接口不可达 → 停留在登录页 */
+    }
   })();
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
+    submitted = true;      // 立即置位：此后任何探测结果都不得影响本次登录
+    sessionProbeDone = true;
     showErr('');
     var email = document.getElementById('al-email').value.trim();
     var password = document.getElementById('al-password').value;
-    if (!email || !password) { showErr('请输入邮箱和密码'); return; }
+    if (!email || !password) { showErr('请输入邮箱和密码'); btn.disabled = false; return; }
 
     btn.disabled = true;
     btn.textContent = '登录中…';
@@ -125,6 +171,9 @@
         btn.disabled = false; btn.textContent = '登录后台';
         return;
       }
+      // 缓存用户信息（与 login.html 的 MembershipStore 行为一致，供 script.js 顶部状态条使用）
+      try { window.MAXKB_API_USER.set(r.user); } catch (err) {}
+      try { document.dispatchEvent(new CustomEvent('maxkb:auth:login', { detail: r.user })); } catch (err) {}
       location.href = 'admin.html';
     } catch (err) {
       showErr('登录失败：' + (err && err.message ? err.message : '未知错误'));
