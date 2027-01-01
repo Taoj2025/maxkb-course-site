@@ -241,7 +241,9 @@
               : '';
             return '<div class="st-lesson">' +
               '<button class="ck' + (done ? ' done' : '') + '" data-lesson="' + esc(l.id) + '" title="标记完成">' + (done ? '✓' : '') + '</button>' +
-              '<div class="info"><div class="t">' + esc(l.title) + res + '</div>' +
+              '<div class="info"><div class="t">' + esc(l.title) +
+                ' <a href="learn.html?course=' + encodeURIComponent(c.slug) + '#' + esc(l.id) + '" style="color:var(--purple);font-weight:600;font-size:12px;">学习内容 →</a>' +
+                res + '</div>' +
               (l.description ? '<div class="d">' + esc(l.description) + '</div>' : '') + '</div>' +
               '<div class="aside"><span class="kindtag">' + esc(KIND_ICON[l.kind] || '📄') + '</span>' +
               (l.duration ? '<span class="dur">' + esc(l.duration) + '</span>' : '') + '</div>' +
@@ -258,7 +260,10 @@
             '<div class="st-bar"><i style="width:' + (c.progress || 0) + '%"></i></div>' +
             '<div class="pc">进度 ' + (c.progress || 0) + '% · ' + done + ' / ' + ls.length + ' 课时</div>' +
           '</div>' +
-          '<button class="st-btn st-btn-ghost st-drop" data-drop="' + esc(c.id) + '" type="button">退课</button>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+            '<a class="st-btn" href="learn.html?course=' + encodeURIComponent(c.slug) + '" style="text-decoration:none;">进入课程 →</a>' +
+            '<button class="st-btn st-btn-ghost st-drop" data-drop="' + esc(c.id) + '" type="button">退课</button>' +
+          '</div>' +
         '</div>' +
         '<div class="st-lesson-list">' + lessonsHtml + '</div>' +
       '</div>';

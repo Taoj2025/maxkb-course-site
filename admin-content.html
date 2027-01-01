@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程内容编辑 · 管理后台 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="后台课程内容编辑：图文正文、视频链接、外部文档、代码、练习、测验。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.ac-body { background: #F8FAFC; min-height: 100vh; padding: 24px 20px 60px; }
+.ac-wrap { max-width: 1440px; margin: 0 auto; }
+.ac-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.ac-head h1 { font-size: 21px; color: var(--ink); font-weight: 800; margin: 0; }
+.ac-head .sub { font-size: 13px; color: var(--gray); margin-top: 4px; }
+.ac-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.ac-nav a { padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.ac-nav a:hover { border-color: var(--purple); color: var(--purple-deep); }
+
+.ac-layout { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
+@media (max-width: 1000px) { .ac-layout { grid-template-columns: 1fr; } }
+
+.ac-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.ac-card > h3 { padding: 14px 18px; font-size: 14px; color: var(--ink); font-weight: 800; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; }
+.ac-pad { padding: 18px; }
+
+/* 课程列表 */
+.ac-course { padding: 11px 14px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .16s; }
+.ac-course:last-child { border-bottom: none; }
+.ac-course:hover { background: #FCFCFD; }
+.ac-course.sel { background: #F5F3FF; box-shadow: inset 3px 0 0 var(--purple); }
+.ac-course .t { font-size: 13.5px; color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.ac-course .m { font-size: 11.5px; color: var(--gray); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+.ac-course .m .miss { color: #B45309; font-weight: 700; }
+
+/* 课时列表 */
+.ac-lesson { padding: 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .16s; }
+.ac-lesson:last-child { border-bottom: none; }
+.ac-lesson:hover { background: #FCFCFD; }
+.ac-lesson.sel { background: #F5F3FF; box-shadow: inset 3px 0 0 var(--purple); }
+.ac-lesson .r1 { display: flex; align-items: center; gap: 7px; }
+.ac-lesson .ord { font-size: 10.5px; color: var(--gray); background: #F1F5F9; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+.ac-lesson .ti { font-size: 13px; color: var(--ink); font-weight: 600; flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-lesson .r2 { font-size: 11px; color: var(--gray); margin-top: 3px; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.ac-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.ac-dot.has { background: #10B981; }
+.ac-dot.no { background: #CBD5E1; }
+
+/* 表单 */
+.ac-field { margin-bottom: 15px; }
+.ac-field > label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.ac-field .tip { font-size: 11.5px; color: var(--gray); margin-top: 5px; line-height: 1.55; }
+.ac-field input, .ac-field select, .ac-field textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 13.5px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.ac-field textarea { resize: vertical; min-height: 90px; line-height: 1.7; }
+.ac-field textarea.code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+.ac-field textarea.body { min-height: 340px; }
+.ac-field input:focus, .ac-field select:focus, .ac-field textarea:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,46,191,.1); }
+.ac-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 700px) { .ac-grid2 { grid-template-columns: 1fr; } }
+
+/* 内容类型选择 */
+.ac-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap: 8px; margin-bottom: 16px; }
+.ac-type {
+  padding: 10px; border-radius: 9px; border: 1.5px solid var(--line); background: #fff;
+  cursor: pointer; text-align: center; transition: all .18s; font-family: inherit;
+}
+.ac-type:hover { border-color: #C4B5FD; background: #FDFCFF; }
+.ac-type.active { border-color: var(--purple); background: #F5F3FF; }
+.ac-type .ic { font-size: 21px; display: block; margin-bottom: 4px; }
+.ac-type .nm { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.ac-type.active .nm { color: var(--purple-deep); }
+
+.ac-btn { padding: 9px 17px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: none; font-family: inherit; background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; }
+.ac-btn:hover:not(:disabled) { opacity: .92; }
+.ac-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ac-btn.ghost { background: #F3F4F6; color: #334155; }
+.ac-btn.warn { background: #FEE2E2; color: #B91C1C; }
+.ac-btn.ok { background: #DCFCE7; color: #15803D; }
+.ac-btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+.ac-bar { padding: 13px 18px; border-top: 1px solid var(--line); background: #FCFCFD;
+  display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.ac-bar .sp { flex: 1; }
+
+.ac-err { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 12.5px;
+  padding: 9px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.ac-err:empty { display: none; }
+.ac-ok { background: #F0FDF4; border: 1px solid #86EFAC; color: #15803D; font-size: 12.5px;
+  padding: 9px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.ac-ok:empty { display: none; }
+
+/* 预览 */
+.ac-preview { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: #FCFCFD; min-height: 120px; }
+.ac-preview h1 { font-size: 20px; margin: 14px 0 10px; color: var(--ink); }
+.ac-preview h2 { font-size: 17px; margin: 16px 0 8px; color: var(--ink); }
+.ac-preview h3 { font-size: 15px; margin: 14px 0 7px; color: var(--ink); }
+.ac-preview p { font-size: 13.5px; line-height: 1.85; margin: 8px 0; color: var(--ink-2); }
+.ac-preview ul, .ac-preview ol { font-size: 13.5px; line-height: 1.85; color: var(--ink-2); padding-left: 22px; margin: 8px 0; }
+.ac-preview table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0; }
+.ac-preview th, .ac-preview td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+.ac-preview th { background: #F1F5F9; font-weight: 700; }
+.ac-preview code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 12.5px; }
+.ac-preview pre { background: #0F172A; color: #E2E8F0; padding: 13px 15px; border-radius: 9px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; }
+.ac-preview pre code { background: none; color: inherit; padding: 0; }
+.ac-preview blockquote { border-left: 3px solid var(--purple); padding: 6px 0 6px 14px; margin: 10px 0; color: var(--ink-2); background: #F8FAFC; }
+.ac-preview iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 9px; }
+.ac-preview .extlink { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px;
+  background: #F5F3FF; border: 1px solid #DDD6FE; border-radius: 8px; color: var(--purple-deep);
+  font-weight: 700; text-decoration: none; font-size: 13.5px; }
+.ac-preview .empty { color: var(--gray); font-size: 13px; text-align: center; padding: 30px 0; }
+
+/* 附件 */
+.ac-atts { display: flex; flex-direction: column; gap: 7px; margin-bottom: 9px; }
+.ac-att { display: flex; align-items: center; gap: 9px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; }
+.ac-att .nm { flex: 1; color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-att .ur { color: var(--gray); font-size: 11.5px; }
+
+/* 历史版本 */
+.ac-rev { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12px; align-items: center; }
+.ac-rev:last-child { border-bottom: none; }
+.ac-rev .t { color: var(--ink); font-weight: 600; }
+.ac-rev .m { color: var(--gray); font-size: 11px; }
+
+/* 学员端链接 */
+.ac-viewlink { font-size: 12px; color: var(--gray); }
+.ac-viewlink a { color: var(--purple); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="ac-body">
+  <div class="ac-wrap">
+
+    <div class="ac-head">
+      <div>
+        <h1>📚 课程内容编辑</h1>
+        <div class="sub">后台直接编辑课程内容：图文正文 · 视频链接 · 外部文档 · 代码 · 练习 · 测验</div>
+      </div>
+      <div class="ac-nav">
+        <a href="admin.html">← 管理后台</a>
+        <a href="admin-orders.html">订单管理</a>
+        <a href="admin-password.html">密码管理</a>
+        <a href="admin-login.html">切换账号</a>
+      </div>
+    </div>
+
+    <div class="ac-layout">
+      <!-- 左：课程 + 课时 -->
+      <div>
+        <div class="ac-card" style="margin-bottom:14px;">
+          <h3>📖 课程</h3>
+          <div id="course-list"><div class="ac-pad" style="color:var(--gray);font-size:12.5px;">加载中…</div></div>
+        </div>
+        <div class="ac-card">
+          <h3>📑 课时目录<span style="margin-left:auto;font-size:11px;color:var(--gray);font-weight:500;" id="lesson-count"></span></h3>
+          <div id="lesson-list"><div class="ac-pad" style="color:var(--gray);font-size:12.5px;">先选一门课程</div></div>
+          <div class="ac-bar">
+            <button class="ac-btn ghost sm" id="btn-add-lesson">➕ 新增课时</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：编辑器 -->
+      <div class="ac-card">
+        <h3>
+          ✏️ 内容编辑器
+          <span style="margin-left:auto;font-size:11.5px;color:var(--gray);font-weight:500;" id="ed-title">未选择课时</span>
+        </h3>
+        <div class="ac-pad" id="editor">
+          <div style="text-align:center;padding:50px 20px;color:var(--gray);">
+            <div style="font-size:38px;margin-bottom:12px;opacity:.5;">👈</div>
+            <p>从左侧选择一门课程，再选择课时开始编辑</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = {
+    courses: [], course: null, lessons: [], lesson: null,
+    types: {}, contentType: 'doc', revisions: [],
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() { return (window.MAXKB_CONFIG || {}).API_BASE || ''; }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+  async function api(path, opts = {}) {
+    var res = await fetch(apiBase() + path, Object.assign({
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+    }, opts, { headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders(), opts.headers || {}) }));
+    var d = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(d.error || ('HTTP ' + res.status));
+    return d;
+  }
+
+  // ═══ Markdown 渲染（够用即可，覆盖标题/列表/表格/代码/引用/粗体）═══
+  function md(src) {
+    if (!src) return '';
+    var s = esc(src);
+    // 代码块
+    var blocks = [];
+    s = s.replace(/```(\w*)\n([\s\S]*?)```/g, function (m, lang, code) {
+      blocks.push('<pre><code>' + code.replace(/^\n/, '').replace(/\n$/, '') + '</code></pre>');
+      return ' BLOCK' + (blocks.length - 1) + ' ';
+    });
+    // 行内代码
+    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    // 表格
+    s = s.replace(/^\|([^\n]+)\|\n\|([-:\s|]+)\|\n((?:\|[^\n]*\|\n?)+)/gm, function (m, head, sep, body) {
+      var ths = head.split('|').filter(Boolean).map(function (x) { return '<th>' + x.trim() + '</th>'; }).join('');
+      var tds = body.trim().split('\n').map(function (row) {
+        return '<tr>' + row.split('|').filter(Boolean).map(function (x) { return '<td>' + x.trim() + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      return '<table><thead><tr>' + ths + '</tr></thead><tbody>' + tds + '</tbody></table>';
+    });
+    var lines = s.split('\n');
+    var out = [], inUl = false, inOl = false;
+    function closeLists() {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (inOl) { out.push('</ol>'); inOl = false; }
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var hm = ln.match(/^(#{1,4})\s+(.*)$/);
+      var ul = ln.match(/^\s*[-*]\s+(.*)$/);
+      var ol = ln.match(/^\s*\d+\.\s+(.*)$/);
+      var bq = ln.match(/^>\s?(.*)$/);
+      if (hm) { closeLists(); var lv = Math.min(hm[1].length, 4); out.push('<h' + lv + '>' + hm[2] + '</h' + lv + '>'); }
+      else if (bq) { closeLists(); out.push('<blockquote>' + bq[1] + '</blockquote>'); }
+      else if (ul) { if (inOl) { out.push('</ol>'); inOl = false; } if (!inUl) { out.push('<ul>'); inUl = true; } out.push('<li>' + ul[1] + '</li>'); }
+      else if (ol) { if (inUl) { out.push('</ul>'); inUl = false; } if (!inOl) { out.push('<ol>'); inOl = true; } out.push('<li>' + ol[1] + '</li>'); }
+      else if (!ln.trim()) { closeLists(); }
+      else { closeLists(); out.push('<p>' + ln + '</p>'); }
+    }
+    closeLists();
+    var html = out.join('\n');
+    html = html.replace(/ BLOCK(\d+) /g, function (m, i) { return blocks[+i]; });
+    // 粗体
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return html;
+  }
+
+  // ═══ 管理员工厂 ═══
+  async function requireAdmin() {
+    if (!token()) { location.replace('admin-login.html'); return false; }
+    try {
+      var me = await window.api.me();
+      if (!me || !me.user || me.user.role !== 'admin') {
+        window.api.logout(); location.replace('admin-login.html'); return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function loadCourses() {
+    var r = await api('/api/admin/content/courses');
+    state.courses = r.items || [];
+    var wrap = document.getElementById('course-list');
+    if (!state.courses.length) {
+      wrap.innerHTML = '<div class="ac-pad" style="color:var(--gray);font-size:12.5px;">暂无课程</div>';
+      return;
+    }
+    wrap.innerHTML = state.courses.map(function (c) {
+      var missing = (c.lessons_count || 0) - (c.with_content_count || 0);
+      return '<div class="ac-course' + (state.course && state.course.id === c.id ? ' sel' : '') + '" data-cid="' + esc(c.id) + '">' +
+        '<div class="t">' + esc(c.icon || '📘') + ' ' + esc(c.title) + '</div>' +
+        '<div class="m">' +
+          '<span>' + (c.lessons_count || 0) + ' 课时</span>' +
+          '<span>' + (c.with_content_count || 0) + ' 有内容</span>' +
+          (missing > 0 ? '<span class="miss">' + missing + ' 待补</span>' : '<span style="color:#15803D;font-weight:700">✓ 完备</span>') +
+        '</div></div>';
+    }).join('');
+    wrap.querySelectorAll('[data-cid]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var cid = el.getAttribute('data-cid');
+        var c = state.courses.filter(function (x) { return x.id === cid; })[0];
+        state.course = c;
+        loadLessons();
+        renderCourses();
+      });
+    });
+  }
+
+  function renderCourses() {
+    document.querySelectorAll('[data-cid]').forEach(function (el) {
+      el.classList.toggle('sel', state.course && el.getAttribute('data-cid') === state.course.id);
+    });
+  }
+
+  async function loadLessons() {
+    if (!state.course) return;
+    var r = await api('/api/admin/content/course/' + state.course.id);
+    state.lessons = r.lessons || [];
+    state.types = r.types || {};
+    renderLessons();
+  }
+
+  function renderLessons() {
+    var wrap = document.getElementById('lesson-list');
+    document.getElementById('lesson-count').textContent = state.lessons.length + ' 个';
+    if (!state.lessons.length) {
+      wrap.innerHTML = '<div class="ac-pad" style="color:var(--gray);font-size:12.5px;">该课程还没有课时，点下方「新增课时」</div>';
+      return;
+    }
+    wrap.innerHTML = state.lessons.map(function (l, i) {
+      var t = state.types[l.contentType] || { icon: '📄' };
+      return '<div class="ac-lesson' + (state.lesson && state.lesson.id === l.id ? ' sel' : '') + '" data-lid="' + esc(l.id) + '">' +
+        '<div class="r1"><span class="ord">' + (i + 1) + '</span>' +
+          '<span class="ti">' + esc(l.title) + '</span></div>' +
+        '<div class="r2"><span>' + t.icon + ' ' + esc(t.label || l.contentType) + '</span>' +
+          '<span class="ac-dot ' + (l.hasContent ? 'has' : 'no') + '"></span>' +
+          '<span>' + (l.hasContent ? '有内容' : '待填写') + '</span>' +
+          (l.duration ? '<span>· ' + esc(l.duration) + '</span>' : '') +
+        '</div></div>';
+    }).join('');
+    wrap.querySelectorAll('[data-lid]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var lid = el.getAttribute('data-lid');
+        state.lesson = state.lessons.filter(function (x) { return x.id === lid; })[0];
+        renderLessons();
+        renderEditor();
+        loadRevisions();
+      });
+    });
+  }
+
+  // ═══ 编辑器 ═══
+  function typeOptions() {
+    return Object.keys(state.types).map(function (k) {
+      var t = state.types[k];
+      return '<button type="button" class="ac-type' + (state.contentType === k ? ' active' : '') + '" data-ctype="' + esc(k) + '">' +
+        '<span class="ic">' + t.icon + '</span><span class="nm">' + esc(t.label) + '</span></button>';
+    }).join('');
+  }
+
+  function renderEditor() {
+    var ed = document.getElementById('editor');
+    var l = state.lesson;
+    if (!l) {
+      ed.innerHTML = '<div style="text-align:center;padding:50px 20px;color:var(--gray);"><p>请选择一个课时</p></div>';
+      document.getElementById('ed-title').textContent = '未选择课时';
+      return;
+    }
+    state.contentType = l.contentType || 'doc';
+    document.getElementById('ed-title').textContent = l.title;
+
+    var d = l.contentData || {};
+    var t = state.types[state.contentType] || { hint: '' };
+
+    ed.innerHTML =
+      '<div class="ac-err" id="ed-err"></div>' +
+      '<div class="ac-ok" id="ed-ok"></div>' +
+
+      // 课时元信息
+      '<div class="ac-grid2">' +
+        '<div class="ac-field"><label>课时标题</label>' +
+          '<input id="f-title" value="' + esc(l.title) + '"></div>' +
+        '<div class="ac-field"><label>预计时长（分钟）</label>' +
+          '<input type="number" id="f-minutes" value="' + esc(l.estimatedMinutes || 0) + '"></div>' +
+      '</div>' +
+      '<div class="ac-grid2">' +
+        '<div class="ac-field"><label>课时说明（列表里展示的一句话）</label>' +
+          '<input id="f-desc" value="' + esc(l.description || '') + '"></div>' +
+        '<div class="ac-field"><label>学员可见门槛</label>' +
+          '<select id="f-plan">' +
+            '<option value="free"' + (l.min_plan === 'free' ? ' selected' : '') + '>体验会员（免费用户可见）</option>' +
+            '<option value="standard"' + (l.min_plan === 'standard' ? ' selected' : '') + '>标准会员</option>' +
+            '<option value="flagship"' + (l.min_plan === 'flagship' ? ' selected' : '') + '>旗舰会员</option>' +
+          '</select></div>' +
+      '</div>' +
+
+      // 内容形态
+      '<div class="ac-field"><label>内容形态</label>' +
+        '<div class="ac-types" id="type-picker">' + typeOptions() + '</div>' +
+        '<div class="tip">' + esc(t.hint || '') + '</div></div>' +
+
+      // 各形态的专属字段
+      '<div id="type-fields"></div>' +
+
+      // 保存栏
+      '<div class="ac-bar" style="margin:18px -18px -18px;border-top:1px solid var(--line);border-radius:0;">' +
+        '<button class="ac-btn" id="btn-save">💾 保存内容</button>' +
+        '<button class="ac-btn ghost" id="btn-parse-video" style="display:none;">🔍 解析视频链接</button>' +
+        '<span class="sp"></span>' +
+        '<span class="ac-viewlink" id="view-link"></span>' +
+      '</div>' +
+
+      // 预览
+      '<div class="ac-field"><label>学员端预览</label>' +
+        '<div class="ac-preview" id="preview"></div></div>' +
+
+      // 历史
+      '<div class="ac-field" id="rev-wrap" style="display:none">' +
+        '<label>历史版本（可回滚）</label><div id="rev-list"></div></div>';
+
+    renderTypeFields();
+    renderPreview();
+    syncParseBtn();
+    bindEditor();
+
+    // 学员端查看链接
+    var vl = document.getElementById('view-link');
+    if (vl && state.course) {
+      vl.innerHTML = '学员端：<a href="learn.html?course=' + esc(state.course.slug) + '" target="_blank">打开课程学习页 →</a>';
+    }
+  }
+
+  function syncParseBtn() {
+    var b = document.getElementById('btn-parse-video');
+    if (b) b.style.display = (state.contentType === 'video') ? '' : 'none';
+  }
+
+  function renderTypeFields() {
+    var l = state.lesson;
+    var d = l.contentData || {};
+    var box = document.getElementById('type-fields');
+    var h = '';
+
+    if (state.contentType === 'doc') {
+      h = '<div class="ac-field"><label>正文（Markdown）</label>' +
+        '<textarea id="f-body" class="body" placeholder="## 小节标题&#10;&#10;正文段落，支持 **粗体**、列表、表格、代码块、$公式$">' +
+        esc(l.contentBody || '') + '</textarea>' +
+        '<div class="tip">支持：# 标题、- 列表、| 表格 |、``` 代码块 ```、> 引用、**粗体**、`行内代码`</div></div>';
+    } else if (state.contentType === 'video') {
+      h = '<div class="ac-field"><label>视频链接</label>' +
+        '<input id="f-vurl" value="' + esc(d.video_url || '') + '" placeholder="粘贴 B站 / YouTube / 腾讯视频 / 直链 mp4 地址">' +
+        '<div class="tip" id="vparse-hint">保存时自动解析为可嵌入播放的地址</div></div>' +
+        '<div class="ac-field"><label>视频时长（可选，如 25:30）</label>' +
+        '<input id="f-vdur" value="' + esc(d.duration || '') + '"></div>';
+    } else if (state.contentType === 'link') {
+      h = '<div class="ac-field"><label>外部文档地址</label>' +
+        '<input id="f-lurl" value="' + esc(d.link_url || '') + '" placeholder="https://语雀/飞书/Notion/GitHub 等">' +
+        '<div class="tip">必须以 http:// 或 https:// 开头</div></div>' +
+        '<div class="ac-field"><label>按钮文案</label>' +
+        '<input id="f-llabel" value="' + esc(d.link_label || '打开链接') + '"></div>';
+    } else if (state.contentType === 'code') {
+      h = '<div class="ac-field"><label>代码内容</label>' +
+        '<textarea id="f-body" class="code" placeholder="粘贴代码">' + esc(l.contentBody || '') + '</textarea></div>' +
+        '<div class="ac-grid2">' +
+        '<div class="ac-field"><label>语言</label>' +
+          '<input id="f-lang" value="' + esc(d.language || 'python') + '" placeholder="python"></div>' +
+        '<div class="ac-field"><label>仓库地址（可选）</label>' +
+          '<input id="f-repo" value="' + esc(d.repoUrl || '') + '" placeholder="https://github.com/..."></div>' +
+        '</div>';
+    } else if (state.contentType === 'practice') {
+      h = '<div class="ac-field"><label>实验说明（Markdown）</label>' +
+        '<textarea id="f-body" class="body" placeholder="## 实验目标&#10;## 环境准备&#10;## 步骤&#10;## 交付物">' +
+        esc(d.instructions || l.contentBody || '') + '</textarea></div>';
+    } else if (state.contentType === 'quiz') {
+      h = '<div class="ac-field"><label>题目（Markdown，每题一段）</label>' +
+        '<textarea id="f-body" class="body" placeholder="1. 下列哪个是残差连接的作用？&#10;   A. 减少参数&#10;   B. 缓解梯度消失&#10;   C. 加速推理&#10;   D. 提高分辨率">' +
+        esc(l.contentBody || '') + '</textarea>' +
+        '<div class="tip">也可在下方 JSON 中配置结构化题目</div></div>';
+    }
+    box.innerHTML = h;
+
+    // 附件（doc / practice 适用）
+    if (state.contentType === 'doc' || state.contentType === 'practice' || state.contentType === 'code') {
+      var atts = l.attachments || [];
+      box.innerHTML += '<div class="ac-field"><label>附件 / 配套资源</label>' +
+        '<div class="ac-atts" id="att-list">' +
+          (atts.length ? atts.map(function (a) {
+            return '<div class="ac-att"><span>📎</span><span class="nm">' + esc(a.name) + '</span>' +
+              '<span class="ur">' + esc(a.url) + '</span>' +
+              '<button type="button" class="ac-btn warn sm" data-rmatt="' + esc(a.url) + '">移除</button></div>';
+          }).join('') : '<div style="color:var(--gray);font-size:12.5px;">暂无附件</div>') +
+        '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:8px;">' +
+          '<input id="f-att-name" placeholder="名称，如 实验数据集.zip">' +
+          '<input id="f-att-url" placeholder="下载地址 https://..." style="flex:1.4">' +
+          '<button type="button" class="ac-btn ghost sm" id="btn-add-att">添加</button>' +
+        '</div>' +
+        '<div class="tip">站内文件可放在 /downloads/ 目录，用相对路径或完整地址</div></div>';
+    }
+  }
+
+  function collectContent() {
+    var l = state.lesson;
+    var type = state.contentType;
+    var body = null, data = {};
+    var atts = (l.attachments || []).slice();
+
+    function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+
+    if (type === 'doc') {
+      body = val('f-body');
+    } else if (type === 'video') {
+      data.video_url = val('f-vurl');
+      data.duration = val('f-vdur') || null;
+    } else if (type === 'link') {
+      data.link_url = val('f-lurl');
+      data.link_label = val('f-llabel') || '打开链接';
+    } else if (type === 'code') {
+      body = val('f-body');
+      data.language = val('f-lang') || 'python';
+      data.repo_url = val('f-repo') || null;
+    } else if (type === 'practice') {
+      body = val('f-body');
+      data.instructions = body;
+    } else if (type === 'quiz') {
+      body = val('f-body');
+    }
+    return { content_type: type, content_body: body, content_json: data, attachments: atts };
+  }
+
+  function renderPreview() {
+    var box = document.getElementById('preview');
+    if (!box) return;
+    var l = state.lesson;
+    var type = state.contentType;
+    var d = l.contentData || {};
+    var html = '';
+
+    if (type === 'video') {
+      var url = (document.getElementById('f-vurl') || {}).value || d.video_url || '';
+      if (!url) { html = '<div class="empty">填入视频链接后这里会显示播放预览</div>'; }
+      else {
+        html = '<p style="font-size:12.5px;color:var(--gray)">链接：' + esc(url) + '</p>';
+        html += '<div style="margin-top:10px;font-size:12.5px;color:var(--gray)">保存后系统自动解析为可嵌入地址</div>';
+      }
+    } else if (type === 'link') {
+      var lu = (document.getElementById('f-lurl') || {}).value || d.link_url || '';
+      var ll = (document.getElementById('f-llabel') || {}).value || d.link_label || '打开链接';
+      html = lu ? '<a class="extlink" href="' + esc(lu) + '" target="_blank" rel="noopener">🔗 ' + esc(ll) + '</a>'
+                : '<div class="empty">填入链接后这里会显示按钮样式</div>';
+    } else {
+      var b = (document.getElementById('f-body') || {}).value || l.contentBody || '';
+      html = b ? md(b) : '<div class="empty">正文为空</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function bindEditor() {
+    // 类型切换
+    document.querySelectorAll('[data-ctype]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ct = b.getAttribute('data-ctype');
+        if (ct === state.contentType) return;
+        if (!confirm('切换内容形态会清空当前未保存的表单内容，继续？')) return;
+        state.contentType = ct;
+        state.lesson.contentType = ct;
+        renderEditor();
+      });
+    });
+    // 输入 → 预览
+    ['f-body', 'f-vurl', 'f-lurl', 'f-llabel'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e) e.addEventListener('input', renderPreview);
+    });
+    // 附件
+    var addAtt = document.getElementById('btn-add-att');
+    if (addAtt) {
+      addAtt.addEventListener('click', function () {
+        var n = document.getElementById('f-att-name').value.trim();
+        var u = document.getElementById('f-att-url').value.trim();
+        if (!n || !u) { alert('名称和地址都要填'); return; }
+        var l = state.lesson;
+        l.attachments = (l.attachments || []).concat([{ name: n, url: u }]);
+        renderTypeFields(); bindEditor();
+      });
+    }
+    document.querySelectorAll('[data-rmatt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var u = b.getAttribute('data-rmatt');
+        state.lesson.attachments = (state.lesson.attachments || []).filter(function (a) { return a.url !== u; });
+        renderTypeFields(); bindEditor();
+      });
+    });
+
+    // 保存
+    document.getElementById('btn-save').addEventListener('click', saveContent);
+    // 预览视频解析
+    var vb = document.getElementById('btn-parse-video');
+    if (vb) vb.addEventListener('click', parseVideo);
+  }
+
+  async function parseVideo() {
+    var url = (document.getElementById('f-vurl') || {}).value.trim();
+    if (!url) return;
+    try {
+      var r = await api('/api/admin/content/parse-video', {
+        method: 'POST', body: JSON.stringify({ url: url }),
+      });
+      var hint = document.getElementById('vparse-hint');
+      if (hint) hint.textContent = '✓ 解析成功：' + r.provider + ' · ' + (r.note || '');
+    } catch (e) {
+      var h2 = document.getElementById('vparse-hint');
+      if (h2) h2.textContent = '✗ ' + e.message;
+    }
+  }
+
+  async function saveContent() {
+    var errEl = document.getElementById('ed-err');
+    var okEl = document.getElementById('ed-ok');
+    errEl.textContent = ''; okEl.textContent = '';
+    var l = state.lesson;
+
+    var payload = collectContent();
+    payload.estimated_minutes = Number((document.getElementById('f-minutes') || {}).value) || 0;
+
+    try {
+      // 1) 保存内容
+      await api('/api/admin/content/lesson/' + l.id + '/content', {
+        method: 'PUT', body: JSON.stringify(payload),
+      });
+      // 2) 保存课时元信息
+      await api('/api/admin/content/lesson/' + l.id, {
+        method: 'PUT',
+        body: JSON.stringify({
+          title: (document.getElementById('f-title') || {}).value,
+          description: (document.getElementById('f-desc') || {}).value,
+          min_plan: (document.getElementById('f-plan') || {}).value,
+          kind: state.contentType,
+        }),
+      });
+      okEl.textContent = '✅ 已保存，学员端立即可见';
+      await loadLessons();
+      await loadCourses();
+      renderLessons();
+      state.lesson = state.lessons.filter(function (x) { return x.id === l.id; })[0] || state.lesson;
+      renderEditor();
+      loadRevisions();
+    } catch (e) {
+      errEl.textContent = '保存失败：' + e.message;
+    }
+  }
+
+  async function loadRevisions() {
+    if (!state.lesson) return;
+    try {
+      var r = await api('/api/admin/content/lesson/' + state.lesson.id + '/revisions');
+      state.revisions = r.items || [];
+      var wrap = document.getElementById('rev-wrap');
+      var list = document.getElementById('rev-list');
+      if (!wrap || !list) return;
+      if (!state.revisions.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = '';
+      list.innerHTML = state.revisions.map(function (v) {
+        return '<div class="ac-rev"><div><span class="t">' + esc(v.content_type || '-') + '</span>' +
+          '<span class="m"> · ' + esc(v.edited_by || '—') + ' · ' + (v.created_at ? new Date(v.created_at).toLocaleString('zh-CN', { hour12: false }) : '') +
+          (v.note ? ' · ' + esc(v.note) : '') + '</span></div>' +
+          '<button type="button" class="ac-btn ghost sm" data-restore="' + esc(v.id) + '">回滚</button></div>';
+      }).join('');
+      list.querySelectorAll('[data-restore]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          if (!confirm('确认回滚到该版本？当前版本会先自动备份。')) return;
+          try {
+            await api('/api/admin/content/revision/' + b.getAttribute('data-restore') + '/restore', { method: 'POST' });
+            alert('已回滚');
+            await loadLessons(); await loadCourses(); renderLessons(); renderEditor(); loadRevisions();
+          } catch (e) { alert('回滚失败：' + e.message); }
+        });
+      });
+    } catch (e) { /* ignore */ }
+  }
+
+  // 新增课时
+  async function addLesson() {
+    if (!state.course) { alert('请先选一门课程'); return; }
+    var title = prompt('新课时标题：');
+    if (!title || !title.trim()) return;
+    try {
+      await api('/api/admin/content/course/' + state.course.id + '/lessons', {
+        method: 'POST', body: JSON.stringify({ title: title.trim() }),
+      });
+      await loadLessons(); await loadCourses(); renderCourses();
+    } catch (e) { alert('新增失败：' + e.message); }
+  }
+
+  document.getElementById('btn-add-lesson').addEventListener('click', addLesson);
+
+  (async function init() {
+    if (!await requireAdmin()) return;
+    await loadCourses();
+    // 载入内容形态元数据
+    try {
+      var t = await api('/api/content/types');
+      state.types = t.types || {};
+    } catch (e) {}
+    if (state.courses.length) {
+      state.course = state.courses[0];
+      renderCourses();
+      await loadLessons();
+    }
+  })();
+})();
+</script>
+</body>
+</html>

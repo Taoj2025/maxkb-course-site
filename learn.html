@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程学习 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="课程学习页：图文、视频、代码、练习多形态内容。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%235B2EBF'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.ln-body { background: #F8FAFC; min-height: 100vh; }
+.ln-head { background: linear-gradient(135deg,#1E1B4B,#4C1D95); color: #fff; padding: 22px 24px; }
+.ln-head-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ln-head h1 { font-size: 19px; font-weight: 800; margin: 0; }
+.ln-head .meta { font-size: 12.5px; opacity: .85; margin-top: 4px; }
+.ln-head .sp { flex: 1; }
+.ln-head a { color: rgba(255,255,255,.85); font-size: 13px; text-decoration: none; font-weight: 600; }
+.ln-head a:hover { color: #fff; text-decoration: underline; }
+.ln-progress { width: 180px; }
+.ln-progress .bar { height: 6px; background: rgba(255,255,255,.25); border-radius: 3px; overflow: hidden; margin-top: 5px; }
+.ln-progress .bar i { display: block; height: 100%; background: linear-gradient(90deg,#A78BFA,#60A5FA); border-radius: 3px; }
+.ln-progress .t { font-size: 11.5px; opacity: .9; }
+
+.ln-layout { max-width: 1280px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .ln-layout { grid-template-columns: 1fr; } }
+
+.ln-side { background: #fff; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; position: sticky; top: 16px; }
+.ln-side h3 { padding: 14px 16px; font-size: 13px; font-weight: 800; border-bottom: 1px solid var(--line); color: var(--ink); margin: 0; }
+.ln-lesson { padding: 11px 16px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .16s; }
+.ln-lesson:last-child { border-bottom: none; }
+.ln-lesson:hover { background: #FCFCFD; }
+.ln-lesson.active { background: #F5F3FF; box-shadow: inset 3px 0 0 var(--purple); }
+.ln-lesson .r1 { display: flex; align-items: center; gap: 8px; }
+.ln-lesson .num { width: 21px; height: 21px; border-radius: 6px; background: #F1F5F9; color: var(--gray);
+  font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ln-lesson.done .num { background: #DCFCE7; color: #15803D; }
+.ln-lesson.active .num { background: #5B2EBF; color: #fff; }
+.ln-lesson .ti { font-size: 13px; color: var(--ink); font-weight: 600; line-height: 1.45; flex: 1; min-width: 0; }
+.ln-lesson .r2 { font-size: 11px; color: var(--gray); margin-top: 4px; padding-left: 29px; display: flex; gap: 8px; flex-wrap: wrap; }
+.ln-lock { color: #B45309; font-weight: 700; }
+
+.ln-main { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.ln-title-bar { padding: 20px 26px; border-bottom: 1px solid var(--line); }
+.ln-title-bar .cat { font-size: 11.5px; font-weight: 700; color: var(--purple); letter-spacing: .5px; margin-bottom: 5px; }
+.ln-title-bar h2 { font-size: 21px; color: var(--ink); font-weight: 800; margin: 0 0 7px; line-height: 1.4; }
+.ln-title-bar .desc { font-size: 13.5px; color: var(--gray); line-height: 1.7; }
+.ln-title-bar .tags { display: flex; gap: 7px; margin-top: 11px; flex-wrap: wrap; }
+.ln-title-bar .tags span { font-size: 11.5px; padding: 3px 9px; border-radius: 6px; background: #F3F4F6; color: var(--ink-2); font-weight: 600; }
+
+.ln-content { padding: 26px; }
+.ln-content h1 { font-size: 22px; margin: 20px 0 12px; color: var(--ink); }
+.ln-content h2 { font-size: 19px; margin: 22px 0 10px; color: var(--ink); }
+.ln-content h3 { font-size: 16px; margin: 18px 0 9px; color: var(--ink); }
+.ln-content p { font-size: 14.5px; line-height: 1.9; margin: 11px 0; color: var(--ink-2); }
+.ln-content ul, .ln-content ol { font-size: 14.5px; line-height: 1.95; color: var(--ink-2); padding-left: 24px; margin: 11px 0; }
+.ln-content li { margin: 5px 0; }
+.ln-content table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0; }
+.ln-content th, .ln-content td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+.ln-content th { background: #F8FAFC; font-weight: 700; color: var(--ink); }
+.ln-content code { background: #F1F5F9; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 13px; color: #7C3AED; }
+.ln-content pre { background: #0F172A; color: #E2E8F0; padding: 17px 20px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.7; margin: 14px 0; }
+.ln-content pre code { background: none; color: inherit; padding: 0; font-size: 13px; }
+.ln-content blockquote { border-left: 3px solid var(--purple); padding: 10px 0 10px 16px; margin: 14px 0; color: var(--ink-2); background: #F8FAFC; border-radius: 0 8px 8px 0; }
+.ln-content blockquote p { margin: 4px 0; }
+.ln-content iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 10px; margin: 14px 0; background: #0F172A; }
+.ln-content .extlink { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; margin: 12px 0;
+  background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; border-radius: 10px; font-weight: 700;
+  text-decoration: none; font-size: 14.5px; }
+.ln-content .extlink:hover { opacity: .92; }
+
+.ln-atts { margin: 18px 0; }
+.ln-atts h4 { font-size: 13px; color: var(--ink-2); margin: 0 0 9px; font-weight: 700; }
+.ln-att { display: flex; align-items: center; gap: 11px; padding: 11px 14px; border: 1px solid var(--line);
+  border-radius: 9px; margin-bottom: 7px; text-decoration: none; color: var(--ink); transition: all .18s; }
+.ln-att:hover { border-color: var(--purple); background: #FDFCFF; }
+.ln-att .ic { font-size: 19px; }
+.ln-att .nm { flex: 1; font-size: 13.5px; font-weight: 600; }
+.ln-att .dl { font-size: 12px; color: var(--purple); font-weight: 700; }
+
+.ln-empty { text-align: center; padding: 60px 24px; color: var(--gray); }
+.ln-empty .ic { font-size: 42px; margin-bottom: 13px; opacity: .5; }
+.ln-empty h3 { font-size: 16px; color: var(--ink); margin-bottom: 8px; }
+.ln-empty p { font-size: 13.5px; line-height: 1.8; }
+
+.ln-foot { padding: 16px 26px; border-top: 1px solid var(--line); background: #FCFCFD;
+  display: flex; gap: 11px; align-items: center; flex-wrap: wrap; }
+.ln-btn { padding: 10px 20px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  border: none; font-family: inherit; background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; text-decoration: none; display: inline-block; }
+.ln-btn:hover { opacity: .92; color: #fff; }
+.ln-btn.ghost { background: #F3F4F6; color: #334155; }
+.ln-btn.ok { background: #DCFCE7; color: #15803D; }
+.ln-foot .sp { flex: 1; }
+
+.ln-lockbox { background: linear-gradient(135deg,#FEF3C7,#FDE68A); border: 1px solid #FCD34D;
+  border-radius: 12px; padding: 26px; text-align: center; }
+.ln-lockbox .ic { font-size: 34px; margin-bottom: 11px; }
+.ln-lockbox h3 { font-size: 16.5px; color: #78350F; margin: 0 0 9px; font-weight: 800; }
+.ln-lockbox p { font-size: 13.5px; color: #92400E; line-height: 1.8; margin: 0 0 18px; }
+</style>
+</head>
+<body>
+
+<div class="ln-body">
+  <div class="ln-head">
+    <div class="ln-head-inner">
+      <div>
+        <h1 id="ln-course">课程学习</h1>
+        <div class="meta" id="ln-meta">加载中…</div>
+      </div>
+      <div class="sp"></div>
+      <div class="ln-progress" id="ln-prog">
+        <div class="t">学习进度 —</div>
+        <div class="bar"><i style="width:0"></i></div>
+      </div>
+      <a href="student.html">我的课程</a>
+      <a href="market.html">课程市场</a>
+    </div>
+  </div>
+
+  <div class="ln-layout">
+    <aside class="ln-side">
+      <h3>课程目录</h3>
+      <div id="ln-list"><div style="padding:20px;color:var(--gray);font-size:13px;">加载中…</div></div>
+    </aside>
+    <main class="ln-main" id="ln-main">
+      <div class="ln-empty"><div class="ic">📖</div><p>加载中…</p></div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = { course: null, lessons: [], current: null, data: null };
+  var slug = new URLSearchParams(location.search).get('course');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() { return (window.MAXKB_CONFIG || {}).API_BASE || ''; }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+
+  // ── Markdown 渲染（与后台预览一致）──
+  function md(src) {
+    if (!src) return '';
+    var s = esc(src);
+    var blocks = [];
+    s = s.replace(/```(\w*)\n([\s\S]*?)```/g, function (m, lang, code) {
+      blocks.push('<pre><code>' + code.replace(/^\n/, '').replace(/\n$/, '') + '</code></pre>');
+      return 'BLOCK' + (blocks.length - 1) + '';
+    });
+    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    s = s.replace(/^\|([^\n]+)\|\n\|([-:\s|]+)\|\n((?:\|[^\n]*\|\n?)+)/gm, function (m, head, sep, body) {
+      var ths = head.split('|').filter(Boolean).map(function (x) { return '<th>' + x.trim() + '</th>'; }).join('');
+      var tds = body.trim().split('\n').map(function (row) {
+        return '<tr>' + row.split('|').filter(Boolean).map(function (x) { return '<td>' + x.trim() + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      return '<table><thead><tr>' + ths + '</tr></thead><tbody>' + tds + '</tbody></table>';
+    });
+    var lines = s.split('\n'), out = [], inUl = false, inOl = false;
+    function closeLists() {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (inOl) { out.push('</ol>'); inOl = false; }
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var hm = ln.match(/^(#{1,4})\s+(.*)$/);
+      var ul = ln.match(/^\s*[-*]\s+(.*)$/);
+      var ol = ln.match(/^\s*\d+\.\s+(.*)$/);
+      var bq = ln.match(/^>\s?(.*)$/);
+      if (hm) { closeLists(); var lv = Math.min(hm[1].length, 4); out.push('<h' + lv + '>' + hm[2] + '</h' + lv + '>'); }
+      else if (bq) { closeLists(); out.push('<blockquote>' + bq[1] + '</blockquote>'); }
+      else if (ul) { if (inOl) { out.push('</ol>'); inOl = false; } if (!inUl) { out.push('<ul>'); inUl = true; } out.push('<li>' + ul[1] + '</li>'); }
+      else if (ol) { if (inUl) { out.push('</ul>'); inUl = false; } if (!inOl) { out.push('<ol>'); inOl = true; } out.push('<li>' + ol[1] + '</li>'); }
+      else if (!ln.trim()) { closeLists(); }
+      else { closeLists(); out.push('<p>' + ln + '</p>'); }
+    }
+    closeLists();
+    var html = out.join('\n').replace(/BLOCK(\d+)/g, function (m, i) { return blocks[+i]; });
+    return html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function toast(msg, kind) {
+    var el = document.createElement('div');
+    el.textContent = msg;
+    el.style.cssText = 'position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:' +
+      (kind === 'err' ? '#DC2626' : '#059669') + ';color:#fff;padding:12px 22px;border-radius:10px;' +
+      'font-size:14px;font-weight:600;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.3)';
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2600);
+  }
+
+  // ── 载入课程目录 ──
+  async function loadCourse() {
+    if (!slug) {
+      document.getElementById('ln-main').innerHTML =
+        '<div class="ln-empty"><div class="ic">❓</div><h3>缺少课程参数</h3>' +
+        '<p>请从「课程市场」或「我的课程」进入。</p></div>';
+      return;
+    }
+    var res = await fetch(apiBase() + '/api/content/course/' + encodeURIComponent(slug), { headers: authHeaders() });
+    var d = await res.json();
+    if (!d.ok) throw new Error(d.error || '加载失败');
+    state.data = d;
+    state.course = d.course;
+    state.lessons = d.lessons || [];
+
+    document.getElementById('ln-course').textContent = d.course.title;
+    var done = state.lessons.filter(function (l) { return l.completed; }).length;
+    document.getElementById('ln-meta').textContent =
+      state.lessons.length + ' 个课时 · 已完成 ' + done + ' 个' + (d.unlocked ? '' : ' · 未解锁');
+
+    var pct = state.lessons.length ? Math.round(done / state.lessons.length * 100) : 0;
+    document.getElementById('ln-prog').innerHTML =
+      '<div class="t">学习进度 ' + pct + '%</div><div class="bar"><i style="width:' + pct + '%"></i></div>';
+
+    renderList();
+
+    if (!d.unlocked) { renderLocked(d); return; }
+
+    // 优先打开 URL hash 指定的课时（student.html 的「学习内容 →」会带 #lessonId）
+    var hash = (location.hash || '').replace('#', '');
+    var target = null;
+    if (hash) {
+      target = state.lessons.filter(function (l) { return l.id === hash; })[0] || null;
+    }
+    // 否则打开第一个未完成的课时
+    if (!target) {
+      target = state.lessons.filter(function (l) { return !l.completed; })[0] || state.lessons[0];
+    }
+    if (target) openLesson(target.id);
+    else renderEmpty();
+  }
+
+  function renderList() {
+    var list = document.getElementById('ln-list');
+    list.innerHTML = state.lessons.map(function (l, i) {
+      var icons = { doc: '📄', video: '🎬', link: '🔗', code: '💻', practice: '🛠️', quiz: '📝' };
+      return '<div class="ln-lesson' + (l.completed ? ' done' : '') + (state.current === l.id ? ' active' : '') + '" data-lid="' + esc(l.id) + '">' +
+        '<div class="r1"><span class="num">' + (l.completed ? '✓' : (i + 1)) + '</span>' +
+        '<span class="ti">' + esc(l.title) + '</span></div>' +
+        '<div class="r2"><span>' + (icons[l.contentType] || '📄') + '</span>' +
+        (l.locked ? '<span class="ln-lock">🔒 需解锁</span>' :
+          (l.hasContent ? '<span>' + esc(l.estimatedMinutes) + ' 分钟</span>' : '<span style="color:#B45309">内容待补充</span>')) +
+        '</div></div>';
+    }).join('');
+    list.querySelectorAll('[data-lid]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var lid = el.getAttribute('data-lid');
+        var l = state.lessons.filter(function (x) { return x.id === lid; })[0];
+        if (l && l.locked) { toast('该课时需要更高权限', 'err'); return; }
+        openLesson(lid);
+      });
+    });
+  }
+
+  function renderLocked(d) {
+    document.getElementById('ln-main').innerHTML =
+      '<div class="ln-lockbox" style="margin:26px">' +
+        '<div class="ic">🔒</div>' +
+        '<h3>本课程内容尚未解锁</h3>' +
+        '<p>课程目录可见，完整内容需登录并具备相应会员等级或已购买本课程。<br>' +
+        '当前状态：' + (d.loggedIn ? '已登录' : '未登录') + '</p>' +
+        '<a class="ln-btn" href="' + (d.loggedIn ? 'membership.html' : 'login.html?next=learn.html?course=' + encodeURIComponent(slug)) + '">' +
+        (d.loggedIn ? '查看会员权益' : '登录后查看') + '</a>' +
+      '</div>';
+  }
+
+  function renderEmpty() {
+    document.getElementById('ln-main').innerHTML =
+      '<div class="ln-empty"><div class="ic">📭</div><h3>该课程暂无课时</h3>' +
+      '<p>管理员还没有添加内容。</p></div>';
+  }
+
+  // ── 打开单个课时 ──
+  async function openLesson(lessonId) {
+    state.current = lessonId;
+    renderList();
+    var main = document.getElementById('ln-main');
+    main.innerHTML = '<div class="ln-empty"><div class="ic">⏳</div><p>加载中…</p></div>';
+
+    var res = await fetch(apiBase() + '/api/content/lesson/' + encodeURIComponent(lessonId), { headers: authHeaders() });
+    var d = await res.json();
+    if (!d.ok) {
+      main.innerHTML = '<div class="ln-empty"><div class="ic">🔒</div><h3>' + esc(d.error || '无法打开') + '</h3>' +
+        '<p>' + (d.code === 'NEED_LOGIN' ? '请先登录后查看内容。' :
+          d.code === 'NEED_UPGRADE' ? '需要「' + esc(d.required_plan) + '」权限，或单独购买本课程。' : '') + '</p>' +
+        '<a class="ln-btn" href="' + (d.code === 'NEED_LOGIN' ? 'login.html?next=learn.html?course=' + encodeURIComponent(slug) : 'membership.html') + '">' +
+        (d.code === 'NEED_LOGIN' ? '去登录' : '查看会员权益') + '</a></div>';
+      return;
+    }
+
+    var L = d.lesson, C = d.content;
+    var html = '';
+
+    html += '<div class="ln-title-bar">' +
+      '<div class="cat">第 ' + (L.sort_order / 10) + ' 课时</div>' +
+      '<h2>' + esc(L.title) + '</h2>' +
+      (L.description ? '<div class="desc">' + esc(L.description) + '</div>' : '') +
+      '<div class="tags">' +
+        '<span>' + esc({ doc: '图文正文', video: '视频', link: '外部链接', code: '代码', practice: '练习实验', quiz: '测验' }[C.type] || C.type) + '</span>' +
+        (C.estimatedMinutes ? '<span>约 ' + esc(C.estimatedMinutes) + ' 分钟</span>' : '') +
+        (L.duration ? '<span>' + esc(L.duration) + '</span>' : '') +
+        (L.completed ? '<span style="background:#DCFCE7;color:#15803D">已完成</span>' : '') +
+      '</div></div>';
+
+    html += '<div class="ln-content">';
+
+    if (C.type === 'video') {
+      var vd = C.data || {};
+      if (vd.embedUrl) {
+        html += '<iframe src="' + esc(vd.embedUrl) + '" allowfullscreen allow="encrypted-media; picture-in-picture" referrerpolicy="no-referrer"></iframe>';
+      } else {
+        html += '<a class="extlink" href="' + esc(vd.pageUrl || vd.video_url) + '" target="_blank" rel="noopener">🎬 在新窗口打开视频</a>';
+      }
+      if (vd.note) html += '<p style="font-size:12.5px;color:#64748B">' + esc(vd.note) + '</p>';
+    } else if (C.type === 'link') {
+      var ld = C.data || {};
+      html += '<a class="extlink" href="' + esc(ld.link_url) + '" target="_blank" rel="noopener">🔗 ' + esc(ld.link_label || '打开链接') + '</a>';
+      html += '<p style="font-size:12.5px;color:#64748B">该内容托管于外部平台，如需登录或无法访问请直接打开原链接。</p>';
+    } else if (C.type === 'code') {
+      var cd = C.data || {};
+      html += '<pre><code>' + esc(C.body || '') + '</code></pre>';
+      if (cd.filename) html += '<p style="font-size:12.5px;color:#64748B">文件：' + esc(cd.filename) + ' · 语言：' + esc(cd.language || '-') + '</p>';
+      if (cd.repoUrl) html += '<a class="extlink" href="' + esc(cd.repoUrl) + '" target="_blank" rel="noopener">💻 打开代码仓库</a>';
+    } else {
+      html += C.body ? md(C.body) : '<div style="color:#94A3B8;text-align:center;padding:40px 0;font-size:14px">该课时内容还在编写中…</div>';
+      if (C.type === 'practice' && C.data && C.data.deliverables && C.data.deliverables.length) {
+        html += '<h3>交付物</h3><ul>' + C.data.deliverables.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      }
+    }
+
+    // 附件
+    if (C.attachments && C.attachments.length) {
+      html += '<div class="ln-atts"><h4>📎 配套资源</h4>' +
+        C.attachments.map(function (a) {
+          return '<a class="ln-att" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
+            '<span class="ic">📄</span><span class="nm">' + esc(a.name) + '</span>' +
+            '<span class="dl">下载</span></a>';
+        }).join('') + '</div>';
+    }
+
+    html += '</div>';
+
+    // 底部操作
+    html += '<div class="ln-foot">' +
+      '<button class="ln-btn ' + (L.completed ? 'ok' : '') + '" id="ln-mark">' +
+      (L.completed ? '✓ 已完成（点击取消）' : '标记为已完成') + '</button>' +
+      '<span class="sp"></span>' +
+      '<button class="ln-btn ghost" id="ln-prev">← 上一课时</button>' +
+      '<button class="ln-btn ghost" id="ln-next">下一课时 →</button>' +
+      '</div>';
+
+    main.innerHTML = html;
+
+    document.getElementById('ln-mark').addEventListener('click', async function () {
+      try {
+        var r = await fetch(apiBase() + '/api/content/lesson/' + encodeURIComponent(lessonId) + '/progress', {
+          method: 'POST',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+          body: JSON.stringify({ completed: !L.completed }),
+        });
+        var jd = await r.json();
+        if (!r.ok) { toast(jd.error || '操作失败', 'err'); return; }
+        toast('进度已更新（' + jd.progress + '%）', 'ok');
+        // 局部刷新状态
+        var l = state.lessons.filter(function (x) { return x.id === lessonId; })[0];
+        if (l) l.completed = !L.completed;
+        L.completed = !L.completed;
+        renderList();
+        var pct = state.lessons.length ? Math.round(state.lessons.filter(function (x) { return x.completed; }).length / state.lessons.length * 100) : 0;
+        document.getElementById('ln-prog').innerHTML =
+          '<div class="t">学习进度 ' + pct + '%</div><div class="bar"><i style="width:' + pct + '%"></i></div>';
+        openLesson(lessonId);
+      } catch (e) { toast('网络异常', 'err'); }
+    });
+
+    document.getElementById('ln-prev').addEventListener('click', function () { step(-1); });
+    document.getElementById('ln-next').addEventListener('click', function () { step(1); });
+  }
+
+  function step(dir) {
+    var idx = state.lessons.findIndex(function (l) { return l.id === state.current; });
+    var next = state.lessons[idx + dir];
+    if (next) openLesson(next.id);
+    else toast(dir > 0 ? '已是最后一课时' : '已是第一课时');
+  }
+
+  (async function init() {
+    if (!token()) {
+      location.replace('login.html?next=' + encodeURIComponent(location.pathname + location.search));
+      return;
+    }
+    try { await loadCourse(); }
+    catch (e) {
+      document.getElementById('ln-main').innerHTML =
+        '<div class="ln-empty"><div class="ic">⚠️</div><h3>加载失败</h3><p>' + esc(e.message) + '</p></div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

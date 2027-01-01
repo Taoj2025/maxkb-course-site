@@ -23,6 +23,8 @@ import adminCoursesRouter from './routes/admin-courses.js';
 import marketRouter  from './routes/market.js';
 import adminOrdersRouter from './routes/admin-orders.js';
 import adminPasswordRouter from './routes/admin-password.js';
+import contentRouter     from './routes/content.js';
+import adminContentRouter from './routes/admin-content.js';
 
 const app = express();
 
@@ -58,6 +60,7 @@ app.use('/api/dl-course', dlCourseRouter);
 app.use('/api/chat',      chatRouter);
 app.use('/api/courses',   coursesRouter);
 app.use('/api/market',    marketRouter);
+app.use('/api/content',   contentRouter);
 // ⚠️ 必须在 adminRouter 之前挂载 —— adminRouter 内部有 notFound 兜底，
 //    若 admin-orders 先落到它，订单接口会被吃掉（返回 404 而非 401/数据）
 app.use('/api/admin',     adminOrdersRouter);
@@ -65,6 +68,7 @@ app.use('/api/admin',     adminOrdersRouter);
 //    （若挂在 /api/admin 下，r.get('/users') 会变成 /api/admin/users，
 //      与 admin.js 已有的用户列表接口冲突 → 被抢占或误伤）
 app.use('/api/admin/password', adminPasswordRouter);
+app.use('/api/admin/content',  adminContentRouter);
 app.use('/api/admin', adminCoursesRouter);  // ⚠️ 必须早于下方 adminRouter
 // 路由内部路径已是 /courses、/lessons，故挂载点用 /api/admin
 app.use('/api/admin',     adminRouter);
