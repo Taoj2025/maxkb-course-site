@@ -17,7 +17,20 @@
     "db:import-aihot": "node scripts/import-aihot.js",
     "init:admin": "node scripts/init-admin.js",
     "db:schema:courses": "node scripts/run-sql.js db/schema-courses.sql",
-    "db:seed:courses": "node scripts/run-sql.js db/seed-courses.sql"
+    "db:seed:courses": "node scripts/run-sql.js db/seed-courses.sql",
+    "db:schema:marketplace": "node scripts/run-sql.js db/schema-marketplace.sql",
+    "db:schema:lesson-content": "node scripts/run-sql.js db/schema-lesson-content.sql",
+    "db:schema:publish": "node scripts/run-sql.js db/schema-course-publish.sql",
+    "db:schema:access-logs": "node scripts/run-sql.js db/schema-access-logs.sql",
+    "db:schema:password": "node scripts/run-sql.js db/schema-password.sql",
+    "db:schema:site-settings": "node scripts/run-sql.js db/schema-site-settings.sql",
+    "db:schema:course-media": "node scripts/run-sql.js db/schema-course-media.sql",
+    "db:seed:marketplace": "node scripts/run-sql.js db/seed-marketplace.sql",
+    "db:seed:course-media": "node scripts/run-sql.js db/seed-course-media.sql",
+    "db:seed:deep-learning-lessons": "node scripts/run-sql.js db/seed-deep-learning-lessons.sql",
+    "db:seed:lesson-content": "node scripts/run-sql.js db/seed-lesson-content.sql",
+    "db:seed:lesson-content:all": "node scripts/run-sql.js db/seed-lesson-content-all.sql",
+    "db:seed:lesson-content:od": "node scripts/run-sql.js db/seed-lesson-content-od.sql"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

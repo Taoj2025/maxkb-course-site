@@ -35,6 +35,14 @@ PAGES = [p for p in sorted(os.listdir(ROOT))
 # 插在它们前面才能保证全局变量已经就位。
 STD_SCRIPTS = [
     'config.js', 'api.js', 'membership.js', 'script.js',
+    # 共享 Markdown 渲染器 —— 智能体挂件 / 学习页 / 后台内容预览三处共用。
+    # 此前这三处各有一份独立副本，已分叉（占位符哨兵不同、能力集不同）。
+    'markdown.js',
+    # 访问记录埋点 —— 2027-01-01 补：此前只有 learn / market / student 三页
+    # 挂了 tracker.js，营销页、交易页全无埋点，后台「访问记录」看板
+    # 看不到全站流量。现在由外壳统一挂载。
+    # （admin-* 是后台页，不在 shell 管辖范围内，刻意不埋点。）
+    'tracker.js',
 ]
 STD_TAG = '<script src="assets/js/%s"></script>'
 
@@ -55,30 +63,65 @@ OLD_NAVLINKS_CSS = re.compile(
 # 每条规则负责一个区域。正则要能同时干掉两种形态：
 #   1) 带 <!-- site:xxx --> 标记的（新版）
 #   2) 没有标记的历史遗留版（改版前各页面各写一份的老样子）
+#
+# 遗留版用「起始标签 + 配对闭合标签」定位，不能用 `.*?</div>` 这种非贪婪匹配 ——
+# 吸底 CTA 内部还有嵌套 div（mcta-info > mcta-price / mcta-note），
+# 非贪婪会在第一个 </div> 就停，留下半截残块。
+# 早期版本把 mcta 和 to-top 绑成一条正则（要求两块紧挨着）来绕开这个问题，
+# 但 solutions.html 的遗留吸底 CTA 没有配对的返回顶部按钮 → 剥不掉 →
+# 同步后会留下两份吸底 CTA（重复 id + fixed 完全重叠，截图上看不出来）。
+# 现在改成按标签配对计数，逐个区域独立剥离。
 LEGACY = [
-    # 区域名, 遗留版正则
-    ("statusbar", re.compile(r'<div id="top-status-bar"[^>]*>.*?</div>\s*', re.S)),
-    ("nav", re.compile(r'<nav class="navbar"[^>]*>.*?</nav>\s*', re.S)),
-    ("crumb", re.compile(r'<nav class="crumb"[^>]*>.*?</nav>\s*', re.S)),
-    ("footer", re.compile(r'<footer[^>]*>.*?</footer>\s*', re.S)),
-    # 吸底 CTA 和返回顶部是成对的，一起删（遗留版它们总是紧挨着）
-    ("mcta", re.compile(
-        r'<div class="mcta">.*?</div>\s*'
-        r'<button class="to-top"[^>]*>.*?</button>\s*', re.S)),
-    ("totop", re.compile(r'<button class="to-top"[^>]*>.*?</button>\s*', re.S)),
+    # 区域名, 起始标签正则, 标签名
+    ("statusbar", re.compile(r'<div id="top-status-bar"[^>]*>'), "div"),
+    ("nav", re.compile(r'<nav class="navbar"[^>]*>'), "nav"),
+    ("crumb", re.compile(r'<nav class="crumb"[^>]*>'), "nav"),
+    ("footer", re.compile(r'<footer[^>]*>'), "footer"),
+    ("mcta", re.compile(r'<div class="mcta"[^>]*>'), "div"),
+    ("totop", re.compile(r'<button class="to-top"[^>]*>'), "button"),
 ]
+
+
+def _remove_element(s, start_pat, tag):
+    """删掉 start_pat 命中的元素，连同它的配对闭合标签（按嵌套深度计数）。
+
+    返回 (新字符串, 是否删掉了东西)。找不到起始标签就原样返回。
+    """
+    m = start_pat.search(s)
+    if not m:
+        return s, False
+    start = m.start()
+    depth = 0
+    end = None
+    for mm in re.finditer(r'<%s\b[^>]*>|</%s\s*>' % (tag, tag), s[start:]):
+        if mm.group(0).startswith("</"):
+            depth -= 1
+            if depth == 0:
+                end = start + mm.end()
+                break
+        else:
+            depth += 1
+    if end is None:
+        # 没找到配对闭合标签（页面被截断过）——只去掉起始标签，别留半个元素
+        end = m.end()
+    return s[:start] + s[end:], True
 
 
 def strip_regions(s):
     """删掉所有外壳区域（不管有几份、哪种写法）。"""
-    for name, legacy in LEGACY:
+    for name, legacy, tag in LEGACY:
         # 先删带标记的
         marked = re.compile(
             r"<!--\s*site:%s\s*-->.*?<!--\s*/site:%s\s*-->\s*" % (name, name),
             re.S)
         s = marked.sub("", s)
-        # 再删遗留的
-        s = legacy.sub("", s)
+        # 再删遗留的 —— 一份不漏（同一个区域可能有多份副本）
+        while True:
+            s, removed = _remove_element(s, legacy, tag)
+            if not removed:
+                break
+        # 删完顺手清掉残留的空行
+        s = re.sub(r"\n{3,}", "\n\n", s)
     return s
 
 

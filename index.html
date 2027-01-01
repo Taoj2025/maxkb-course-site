@@ -37,7 +37,7 @@
 <!-- site:statusbar -->
 <div id="top-status-bar" class="site-statusbar">
   <span id="status-text">💎 未登录 · 访问全部资源需会员</span>
-  <a href="membership.html">👤 登录 / 注册</a>
+  <a href="login.html">👤 登录 / 注册</a>
 </div>
 <!-- /site:statusbar -->
 
@@ -86,6 +86,7 @@
       <a href="enterprise.html">企业服务</a>
       <a href="solutions.html">AI 落地方案</a>
       <a href="about.html">关于我们</a>
+      <a href="student.html" class="nav-member" hidden>我的课程</a>
       <a href="trial.html" class="nav-cta">预约演示 →</a>
     </div>
   </div>
@@ -717,6 +718,8 @@ model_name: deepseek-chat</div>
     <a href="membership.html" onclick="document.getElementById('welcome-guide').style.display='none'" class="btn btn-primary" style="display:block; text-align:center; padding: 14px;">立即注册体验</a>
   </div>
 </div>
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/markdown.js"></script>
 <script>
 // 首访引导逻辑
 if (!localStorage.getItem('maxkb_guide_dismissed')) {

@@ -17,7 +17,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICP = ""
 
 EMAIL = "2949465671@qq.com"
-WECHAT = "2949465671"
+WECHAT = "TJMtaotao"
+
+# 联系方式走 data-site 占位符 —— 后台「站点设置」改一次全站即时生效。
+# 这里的值只是接口没回来时的兜底（site-settings.js 非阻塞加载），必须与站内实际值一致。
+# ⚠️ 2027-01-01 修：原来这里写死旧值 2949465671，跑一次 sync 就会把
+#    全站微信号从 TJMtaotao 打回数字 ID。
+EMAIL_PLACEHOLDER = '<a href="mailto:%s" data-site-link="contact_email">%s</a>' % (EMAIL, EMAIL)
+WECHAT_PLACEHOLDER = '<span data-site="contact_wechat">%s</span>' % WECHAT
 
 # ── 导航结构 ──
 # 下拉组：标题 + (链接, 名称, 一句话说明)
@@ -43,23 +50,43 @@ NAV_GROUPS = [
     ]),
 ]
 
-# 平铺项：课程页之外的 4 个入口
+# 首页之后的两个主入口 —— 排在三个下拉组之前（线上 15 页一致的位置）
+NAV_TOP = [
+    ("market.html", "课程市场"),
+    ("courses.html", "课程中心"),
+]
+
+# 下拉组之后的平铺项
+# ⚠️ 2027-01-01 修：原来只有 4 项，缺 solutions，
+#    跑一次 sync 会把「AI 落地方案」从全站导航里抹掉。
 NAV_FLAT = [
     ("cases.html", "客户案例"),
     ("membership.html", "会员价格"),
     ("enterprise.html", "企业服务"),
+    ("solutions.html", "AI 落地方案"),
     ("about.html", "关于我们"),
 ]
 
+# 仅登录后显示的入口（默认 hidden，由 script.js 按登录态放开）
+# ⚠️ 「我的课程」原来只出现在 courses/market/student 三个新页面的手写导航里，
+#    15 个标准外壳页都没有 —— 迁移那 3 页后它会全站失联，所以收进外壳。
+#    游客不该看到「我的课程」，所以默认 hidden。
+NAV_MEMBER = [
+    ("student.html", "我的课程"),
+]
+
 # 每个页面的中文名，用于面包屑
+# ⚠️ 2027-01-01 补齐：原来只有 16 项，新页面灌进外壳后面包屑只会显示「页面」。
 PAGE_TITLE = {
     "index.html": "首页",
     "syllabus.html": "课程大纲",
     "dl-course.html": "深度学习专题",
     "object-detection.html": "目标检测专题",
     "cases.html": "客户案例",
+    "case-deep-learning.html": "深度学习实战案例",
     "membership.html": "会员价格",
     "enterprise.html": "企业服务",
+    "solutions.html": "AI 落地方案",
     "about.html": "关于我们",
     "trial.html": "预约演示",
     "faq.html": "常见问题",
@@ -69,10 +96,33 @@ PAGE_TITLE = {
     "fde-knowledge.html": "FDE 知识库",
     "user.html": "个人中心",
     "article.html": "文章详情",
+    "courses.html": "课程中心",
+    "market.html": "课程市场",
+    "student.html": "我的课程",
 }
 
-# 不灌外壳的页面（后台控制台等独立页面）
-SKIP = {"admin.html"}
+# 不灌外壳的页面
+# ⚠️ 2027-01-01 修：原来只有 {"admin.html"}，而 sync-shell.py 会处理所有
+#    顶层 .html —— 跑一次 sync 就会往 8 个后台页和登录/支付页里
+#    强插导航 + 页脚 + 移动端吸底 CTA（吸底 CTA 会正好挡住支付按钮）。
+#    后台页有自己的 at- 设计系统，登录/支付/学习页是全屏流程页，都不该套营销外壳。
+SKIP = {
+    # 后台：独立 admin-* 设计系统
+    "admin.html",
+    "admin-login.html",
+    "admin-courses.html",
+    "admin-content.html",
+    "admin-orders.html",
+    "admin-password.html",
+    "admin-settings.html",
+    "admin-track.html",
+    "admin-media.html",
+    # 全屏流程页：登录 / 改密 / 支付 / 课程播放器
+    "login.html",
+    "password.html",
+    "pay.html",
+    "learn.html",
+}
 
 
 def _norm_href(href):
@@ -118,6 +168,10 @@ def build_nav(page):
     parts.append('      <a href="index.html"%s>首页</a>'
                  % (' class="active"' if page == "index.html" else ''))
 
+    for href, name in NAV_TOP:
+        active = ' class="active"' if href == page else ''
+        parts.append('      <a href="%s"%s>%s</a>' % (href, active, name))
+
     for gi, (label, items) in enumerate(NAV_GROUPS):
         group_active = any(_norm_href(link(h)) == page for h, _, _ in items)
         parts.append('      <div class="nav-item has-drop">')
@@ -135,6 +189,10 @@ def build_nav(page):
         active = ' class="active"' if href == page else ''
         parts.append('      <a href="%s"%s>%s</a>' % (href, active, name))
 
+    # 仅登录后显示的入口：默认 hidden，script.js 按登录态放开
+    for href, name in NAV_MEMBER:
+        parts.append('      <a href="%s" class="nav-member" hidden>%s</a>' % (href, name))
+
     parts.append('      <a href="trial.html" class="nav-cta">预约演示 →</a>')
     parts.append('    </div>')
     parts.append('  </div>')
@@ -144,11 +202,16 @@ def build_nav(page):
 
 
 def build_statusbar():
-    """顶部会员状态条。script.js 会按登录状态改写它的内容。"""
+    """顶部会员状态条。script.js 会按登录状态改写它的内容。
+
+    ⚠️ 2027-01-01 修：登录入口原来指向 membership.html（会员价格页），
+       点「👤 登录 / 注册」却落在价格页上。新页面（courses/market/student）
+       用的都是 login.html —— 全站统一到真正的登录页。
+    """
     return _region("statusbar",
                    '<div id="top-status-bar" class="site-statusbar">\n'
                    '  <span id="status-text">💎 未登录 · 访问全部资源需会员</span>\n'
-                   '  <a href="membership.html">👤 登录 / 注册</a>\n'
+                   '  <a href="login.html">👤 登录 / 注册</a>\n'
                    '</div>')
 
 
@@ -186,6 +249,7 @@ def build_totop():
 
 FOOTER_COLS = [
     ("课程", [
+        ("market.html", "课程市场"),
         ("index.html#course", "课程总览"),
         ("syllabus.html", "完整课程大纲"),
         ("index.html#practice", "6 步实操"),
@@ -230,8 +294,8 @@ def build_footer():
     p.append('      <p>基于 1Panel-dev/MaxKB 的开源企业级智能体平台教学课程。'
              '理论 30% + 实操 50% + 场景 20% 三段式教学，配套课件、源码与部署文档。</p>')
     p.append('      <div class="footer-contact">')
-    p.append('        <div>📧 邮箱：<a href="mailto:%s">%s</a></div>' % (EMAIL, EMAIL))
-    p.append('        <div>💬 微信：%s</div>' % WECHAT)
+    p.append('        <div>📧 邮箱：%s</div>' % EMAIL_PLACEHOLDER)
+    p.append('        <div>💬 微信：%s</div>' % WECHAT_PLACEHOLDER)
     p.append('        <div>🌐 开源项目：'
              '<a href="https://github.com/1Panel-dev/MaxKB" target="_blank" rel="noopener">1Panel-dev/MaxKB</a></div>')
     p.append('      </div>')

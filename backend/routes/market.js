@@ -427,8 +427,15 @@ r.post('/orders', authRequired, async (req, res, next) => {
 
 /**
  * POST /api/market/orders/:orderNo/pay
- * 支付确认（接入真实支付网关前，此处为模拟确认接口）。
- * ⚠️ 生产环境应由支付网关异步回调触发，此接口仅作演示/手动确认。
+ * 发起支付 —— 当前形态是线下收款（微信转账 → 管理员核对到账 → 自动开通）。
+ *
+ * ⚠️ 2027-01-01 修：原来这个接口直接 UPDATE status='paid' 并当场开通课程，
+ *    等于「点一下『确认支付』就白拿付费课」—— 任何登录用户都能 0 元开通。
+ *    现在它只返回线下收款指引，订单保持 pending。
+ *    真正开通走管理员核对：POST /api/admin/orders/:orderNo/confirm
+ *    （那里有 fulfillOrder()，带操作审计、退款对账、统计计数）。
+ *    将来接入微信支付商户号时，只要改这一个接口（改成下单给网关、
+ *    由网关异步回调走 confirm），前端不用动。
  */
 r.post('/orders/:orderNo/pay', authRequired, async (req, res, next) => {
   try {
@@ -448,22 +455,17 @@ r.post('/orders/:orderNo/pay', authRequired, async (req, res, next) => {
       `SELECT title FROM courses WHERE id=$1`, [order.course_id]);
     const courseTitle = cr[0]?.title || '课程';
 
-    await pool.query(
-      `UPDATE course_orders SET status='paid', paid_at=NOW(), pay_method='manual', updated_at=NOW()
-        WHERE id=$1`, [order.id]);
-
-    // 支付成功 → 自动开通课程
-    await pool.query(
-      `INSERT INTO enrollments (user_id, course_id)
-       VALUES ($1,$2)
-       ON CONFLICT (user_id, course_id) DO UPDATE SET status='active', updated_at=NOW()`,
-      [order.user_id, order.course_id]);
-
-    await pool.query(
-      `UPDATE course_stats SET sales = sales + 1, enrollments = enrollments + 1, updated_at=NOW()
-        WHERE course_id=$1`, [order.course_id]);
-
-    res.json({ ok: true, paid: true, orderNo: order.order_no, courseTitle, enrolled: true });
+    // 不在这里开通课程 —— 收款未发生，开通就是白送。
+    res.json({
+      ok: true,
+      needsPayment: true,
+      method: 'offline_manual',
+      orderNo: order.order_no,
+      courseTitle,
+      amount: order.amount / 100,
+      payPage: `/pay.html?order=${encodeURIComponent(order.order_no)}`,
+      message: '请按订单号备注完成微信转账，管理员核对到账后自动开通课程。',
+    });
   } catch (e) { next(e); }
 });
 

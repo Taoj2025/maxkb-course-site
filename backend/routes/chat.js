@@ -21,12 +21,15 @@ import { memberRequired, checkMemberAccess, MIN_PLAN } from '../middleware/chat-
 
 const r = Router();
 
-const chatLimiter = require_limiter();
+const chatLimiter = require_limiter(30);
+const leadLimiter = require_limiter(5, '提交过于频繁，请稍后再试');
 
-function require_limiter() {
+function require_limiter(MAX, msg) {
   // 聊天限流：每 IP 每分钟 30 条，防止刷 API 额度
+  // 留资限流：每 IP 每分钟 5 条（留资是人工跟进的动作，刷多了是噪音）
   const buckets = new Map();
-  const WINDOW = 60_000, MAX = 30;
+  const WINDOW = 60_000;
+  const errMsg = msg || '对话过于频繁，请稍后再试';
   return (req, res, next) => {
     const ip = req.ip || 'unknown';
     const now = Date.now();
@@ -37,7 +40,7 @@ function require_limiter() {
     }
     b.count++;
     if (b.count > MAX) {
-      return res.status(429).json({ error: '对话过于频繁，请稍后再试', error_code: 'RATE_LIMITED' });
+      return res.status(429).json({ error: errMsg, error_code: 'RATE_LIMITED' });
     }
     // 顺手清理过期桶，防止 Map 无限增长
     if (buckets.size > 5000) {
@@ -47,15 +50,28 @@ function require_limiter() {
   };
 }
 
+/**
+ * 解析本次请求的 visitorId 作用域。
+ *
+ * ⚠️ 2027-01-01 修：原来直接信任客户端传来的 visitorId（前端 localStorage
+ *    里一个随机串）。后果是任何付费会员都能：
+ *      · 传别人的 visitorId → 列出/读取别人的会话
+ *      · 传别人的 visitorId → 删除别人的长期记忆
+ *      · 直接传任意 session id → 读该会话的全部消息（这条连 visitorId 都没校验）
+ *    现在归属权以登录身份为准：会员只能访问自己名下的数据。
+ *
+ * 客户端传的 visitorId 一律忽略（不报错，避免打断正在进行的会话）。
+ */
+function scopedVisitorId(req) {
+  return `u:${req.member.id}`;
+}
+
 // ---------- 核心：发送消息 ----------
 // ⚠️ 会员门禁（2027-01-01）：智能体仅会员可用，后端强制
 r.post('/message', memberRequired(), chatLimiter, async (req, res, next) => {
   try {
-    const { visitorId, sessionId, message, pagePath = null } = req.body || {};
+    const { sessionId, message, pagePath = null } = req.body || {};
 
-    if (!visitorId || !String(visitorId).trim()) {
-      return res.status(400).json({ error: 'visitorId 必填', error_code: 'BAD_REQUEST' });
-    }
     if (!message || !String(message).trim()) {
       return res.status(400).json({ error: '消息内容不能为空', error_code: 'BAD_REQUEST' });
     }
@@ -69,7 +85,7 @@ r.post('/message', memberRequired(), chatLimiter, async (req, res, next) => {
       });
     }
 
-    const uid = String(visitorId).trim().slice(0, 64);
+    const uid = scopedVisitorId(req);
     const sid = await ensureSession({ visitorId: uid, sessionId, source: 'widget', pagePath });
 
     // 用户消息入库
@@ -130,21 +146,31 @@ r.post('/message', memberRequired(), chatLimiter, async (req, res, next) => {
 // ---------- 会话列表 ----------
 r.get('/sessions', memberRequired(), async (req, res, next) => {
   try {
-    const { visitorId } = req.query;
-    if (!visitorId) return res.status(400).json({ error: 'visitorId 必填' });
+    const uid = scopedVisitorId(req);
     const { rows } = await pool.query(
       `SELECT id, title, message_count, last_active_at, created_at
          FROM chat_sessions WHERE visitor_id = $1
         ORDER BY last_active_at DESC LIMIT 20`,
-      [String(visitorId).slice(0, 64)]
+      [uid]
     );
     res.json({ ok: true, sessions: rows });
   } catch (e) { next(e); }
 });
 
 // ---------- 会话历史 ----------
+// ⚠️ 2027-01-01 修：原来只按 session_id 查，登录会员传任意 id 就能读到
+//    别人的整段对话。现在先校验会话归属，且对不属于自己的会话返回 404
+//    （不用 403，避免泄露「这个 id 确实存在」）。
 r.get('/sessions/:id/messages', memberRequired(), async (req, res, next) => {
   try {
+    const uid = scopedVisitorId(req);
+    const { rows: owned } = await pool.query(
+      `SELECT id FROM chat_sessions WHERE id = $1 AND visitor_id = $2`,
+      [req.params.id, uid]
+    );
+    if (!owned.length) {
+      return res.status(404).json({ error: '会话不存在', error_code: 'NOT_FOUND' });
+    }
     const { rows } = await pool.query(
       `SELECT id, role, content, is_fallback, created_at
          FROM chat_messages WHERE session_id = $1 ORDER BY id ASC LIMIT 200`,
@@ -157,24 +183,24 @@ r.get('/sessions/:id/messages', memberRequired(), async (req, res, next) => {
 // ---------- 长期记忆 ----------
 r.get('/memories', memberRequired(), async (req, res, next) => {
   try {
-    const { visitorId } = req.query;
-    if (!visitorId) return res.status(400).json({ error: 'visitorId 必填' });
-    res.json({ ok: true, memories: await listMemories(String(visitorId).slice(0, 64)) });
+    const uid = scopedVisitorId(req);
+    res.json({ ok: true, memories: await listMemories(uid) });
   } catch (e) { next(e); }
 });
 
 // 清除记忆（访客行使「被遗忘权」）
 r.delete('/memories', memberRequired(), async (req, res, next) => {
   try {
-    const { visitorId } = req.query;
-    if (!visitorId) return res.status(400).json({ error: 'visitorId 必填' });
-    const deleted = await clearMemories(String(visitorId).slice(0, 64));
+    const uid = scopedVisitorId(req);
+    const deleted = await clearMemories(uid);
     res.json({ ok: true, deleted });
   } catch (e) { next(e); }
 });
 
 // ---------- 留资 ----------
-r.post('/lead', async (req, res, next) => {
+// ⚠️ 2027-01-01 加限流：这个端点不需要登录（游客也能留资），
+//    原来完全不限流 → 可被脚本刷出成堆垃圾留资，把后台看板淹掉。
+r.post('/lead', leadLimiter, async (req, res, next) => {
   try {
     const { visitorId, sessionId, name, email, phone, company, intent, budget, note, source } = req.body || {};
     if (!name && !email && !phone) {

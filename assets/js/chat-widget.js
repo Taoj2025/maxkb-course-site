@@ -58,9 +58,16 @@
 
   async function chatApi(path, body) {
     const base = await apiBase();
+    // ⚠️ 2027-01-01 修：这里原来没带 Authorization 头，
+    //    而 /api/chat/message 是会员专属（后端 memberRequired 强制校验），
+    //    结果是智能体对所有人一律 401 —— 挂件等于坏的。
+    //    现在按 api.js 的同一套约定带上 Bearer token。
+    const token = window.MAXKB_API_TOKEN ? window.MAXKB_API_TOKEN.get() : '';
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = 'Bearer ' + token;
     const res = await fetch(base + path, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: headers,
       body: JSON.stringify(body),
     });
     let data = null;
@@ -180,42 +187,20 @@
   function escapeHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
+  /**
+   * Markdown 渲染 —— 2027-01-01 改为共用 assets/js/markdown.js
+   *
+   * 此前这里有一份独立副本，已与后台预览 / 学习页那份分叉：
+   *   · 缺图片与表格支持（AI 回复里放不出图和表）
+   *   · 占位符哨兵与另外两份不一致
+   *   · 列表的 <ul> 包裹靠一条脆弱的正则拼出来，边界情况会散架
+   * 现在三处共用同一份渲染器，输出结果一致。
+   */
   function renderMarkdown(src) {
-    let t = escapeHtml(src);
-    // 代码块
-    const blocks = [];
-    t = t.replace(/```(\w*)\n([\s\S]*?)```/g, function (m, lang, code) {
-      blocks.push('<pre><code>' + code.replace(/\n$/, '') + '</code></pre>');
-      return ' BLOCK' + (blocks.length - 1) + ' ';
-    });
-    // 行内代码
-    t = t.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-    // 标题
-    t = t.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
-    t = t.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
-    t = t.replace(/^#\s+(.+)$/gm, '<h1>$1</h1>');
-    // 引用
-    t = t.replace(/^&gt;\s+(.+)$/gm, '<blockquote>$1</blockquote>');
-    // 分割线
-    t = t.replace(/^---+$/gm, '<hr>');
-    // 无序列表
-    t = t.replace(/^[-*]\s+(.+)$/gm, '<li>$1</li>');
-    t = t.replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, function (m, g) {
-      return '<ul>' + g + '</ul>';
-    });
-    // 有序列表
-    t = t.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
-    // 粗体 / 斜体
-    t = t.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-    t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
-    // 链接
-    t = t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    // 段落换行
-    t = t.replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
-    t = '<p>' + t + '</p>';
-    t = t.replace(/<p><\/p>/g, '');
-    t = t.replace(/ BLOCK(\d+) /g, function (m, i) { return blocks[Number(i)]; });
-    return t;
+    var M = window.MaxKBMarkdown;
+    if (M && typeof M.render === 'function') return M.render(src);
+    // 兜底：共享模块没加载时，至少别把原始 HTML 注入出去
+    return '<p>' + escapeHtml(src).replace(/\n/g, '<br>') + '</p>';
   }
 
   // ---------- DOM 构建 ----------

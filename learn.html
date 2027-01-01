@@ -161,51 +161,17 @@
   }
 
   // ── Markdown 渲染（与后台预览一致）──
+  /**
+   * Markdown 渲染 —— 2027-01-01 改为共用 assets/js/markdown.js
+   *
+   * 此前这里有一份独立副本（与 chat-widget.js 那份、后台预览那份共三份），
+   * 三份已分叉：占位符哨兵不一致、能力集不一致。
+   * 现在统一走共享渲染器，三处输出完全一致。
+   */
   function md(src) {
-    if (!src) return '';
-    var s = esc(src);
-    var blocks = [];
-    s = s.replace(/```(\w*)\n([\s\S]*?)```/g, function (m, lang, code) {
-      blocks.push('<pre><code>' + code.replace(/^\n/, '').replace(/\n$/, '') + '</code></pre>');
-      return 'BLOCK' + (blocks.length - 1) + '';
-    });
-    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-    // ★ 图片：![alt](url) —— 课程内容「图文并茂」的关键
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
-      function (m, alt, url) {
-        return '<figure class="md-figure"><img src="' + url + '" alt="' + alt +
-               '" loading="lazy" onerror="this.outerHTML=\'<div class=\"md-figure-fail\">🖼️ 图片加载失败：' + alt + '</div>\'">' +
-               (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>';
-      });
-
-    s = s.replace(/^\|([^\n]+)\|\n\|([-:\s|]+)\|\n((?:\|[^\n]*\|\n?)+)/gm, function (m, head, sep, body) {
-      var ths = head.split('|').filter(Boolean).map(function (x) { return '<th>' + x.trim() + '</th>'; }).join('');
-      var tds = body.trim().split('\n').map(function (row) {
-        return '<tr>' + row.split('|').filter(Boolean).map(function (x) { return '<td>' + x.trim() + '</td>'; }).join('') + '</tr>';
-      }).join('');
-      return '<table><thead><tr>' + ths + '</tr></thead><tbody>' + tds + '</tbody></table>';
-    });
-    var lines = s.split('\n'), out = [], inUl = false, inOl = false;
-    function closeLists() {
-      if (inUl) { out.push('</ul>'); inUl = false; }
-      if (inOl) { out.push('</ol>'); inOl = false; }
-    }
-    for (var i = 0; i < lines.length; i++) {
-      var ln = lines[i];
-      var hm = ln.match(/^(#{1,4})\s+(.*)$/);
-      var ul = ln.match(/^\s*[-*]\s+(.*)$/);
-      var ol = ln.match(/^\s*\d+\.\s+(.*)$/);
-      var bq = ln.match(/^>\s?(.*)$/);
-      if (hm) { closeLists(); var lv = Math.min(hm[1].length, 4); out.push('<h' + lv + '>' + hm[2] + '</h' + lv + '>'); }
-      else if (bq) { closeLists(); out.push('<blockquote>' + bq[1] + '</blockquote>'); }
-      else if (ul) { if (inOl) { out.push('</ol>'); inOl = false; } if (!inUl) { out.push('<ul>'); inUl = true; } out.push('<li>' + ul[1] + '</li>'); }
-      else if (ol) { if (inUl) { out.push('</ul>'); inUl = false; } if (!inOl) { out.push('<ol>'); inOl = true; } out.push('<li>' + ol[1] + '</li>'); }
-      else if (!ln.trim()) { closeLists(); }
-      else { closeLists(); out.push('<p>' + ln + '</p>'); }
-    }
-    closeLists();
-    var html = out.join('\n').replace(/BLOCK(\d+)/g, function (m, i) { return blocks[+i]; });
-    return html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    var M = window.MaxKBMarkdown;
+    if (M && typeof M.render === 'function') return M.render(src);
+    return esc(src);   // 共享模块没加载时的兜底：至少不注入原始 HTML
   }
 
   function toast(msg, kind) {

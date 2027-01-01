@@ -53,6 +53,15 @@
 | FDE 知识库 | `/fde-knowledge.html` | 6 大知识域 + 精选文章 |
 | 招聘需求 | `/fde-jobs.html` | 岗位画像与技能要求 |
 | 资源下载 | `/downloads/` | 教学资源 · 工具 · 案例 |
+| **课程市场** | `/market.html` | 课程目录 · 筛选 · 下单 |
+| **课程中心** | `/courses.html` | 全部课程 · 选课 · 进度 |
+| **学习页** | `/learn.html` | 课时阅读器（图文并茂） |
+| **我的课程** | `/student.html` | 已选课程 · 学习进度 |
+| 订单支付 | `/pay.html` | 扫码付款 · 备注订单号 · 刷新状态 |
+| 登录 / 改密 | `/login.html` `/password.html` | 学员账号 |
+| AI 落地方案 | `/solutions.html` | 企业 AI 落地案例与需求登记 |
+| 深度学习案例 | `/case-deep-learning.html` | 长尾单页案例 |
+| **管理后台** | `/admin-login.html` | 订单 / 课程 / 内容 / 密码 / 设置 / 访问记录 / 媒体 |
 
 ---
 
@@ -129,27 +138,24 @@ bash scripts/fde-daily/daily.sh jobs
 
 ---
 
-## 🔌 API 接口（Vercel Serverless）
+## 🔌 API 接口
 
-| 端点 | 用途 |
-|------|------|
-| `GET /api/articles` | 文章列表 |
-| `GET /api/article/:slug` | 单篇文章详情 |
-| `GET /api/articles/featured` | 精选文章 |
-| `POST /api/auth` | 管理员登录（JWT）|
-| `GET /api/comments/:articleId` | 文章评论 |
-| `GET /api/membership` | 会员信息 |
-| `GET /api/admin-list` | 管理员列表 |
-| `POST /api/save` | 文章保存 |
-| `POST /api/upload` | 文件上传（OSS 签名）|
-| `GET /api/dl-course` | **深度学习课程数据** |
-| `GET /api/dl-course/chapters` | 9 章节详情 |
-| `GET /api/dl-course/experiments` | 7 实验详情 |
-| `GET /api/dl-course/projects` | 学生项目集 |
-| `GET /api/dl-course/videos` | 抖音短视频 |
-| `GET /api/dl-course/ppt` | 18 页 PPT |
+> ⚠️ 2027-01-01 更正：README 此前列的「Vercel Serverless Functions」是旧架构。
+> 现在 **Vercel 上没有任何业务代码** —— 只有 `proxy.js`（Routing Middleware）
+> 把 `/api/*` 转发回源站，真正的 API 由 `backend/`（Express + PostgreSQL）提供。
 
----
+| 分组 | 端点 | 用途 |
+|------|------|------|
+| 账号 | `POST /api/auth/register` `login` `change-password` · `GET /api/auth/me` `password-history` | 注册 / 登录 / 改密（改密会作废旧 token）|
+| 内容 | `GET /api/articles` `/api/articles/:slug` · `GET /api/chapters` | 文章与章节 |
+| 课程 | `GET /api/courses` `/api/courses/:slug` · `GET /api/market/courses` `/api/market/meta` | 课程列表 / 详情 / 市场筛选 |
+| 订单 | `POST /api/market/orders` · `/orders/:orderNo/pay` `/cancel` · `GET /api/market/orders` | 下单 / 发起支付 / 取消 / 我的订单 |
+| 内容后台 | `GET/POST/PUT/DELETE /api/admin/content/**` | 课时增删改、排序、内容多形态保存、版本回滚 |
+| 发布管理 | `GET/POST/PUT /api/admin/courses/manage/**` | 状态机流转 / 发布前检查 / 定时发布 / 历史审计 |
+| 访问记录 | `POST /api/track` · `GET /api/admin/track/overview` `trend` `content` `users` `logs` | 埋点上报与后台看板 |
+| 站点设置 | `GET /api/site/settings` · `PUT /api/site/settings` · `GET /api/site/health` | 联系方式 / SEO / 功能开关，全站即时生效 |
+| 智能体 | `POST /api/chat/message` · `GET /api/chat/status` · `POST /api/chat/lead` | AI 问答（会员专属）/ 权限探测 / 留资 |
+| 付费墙 | `GET /api/download/:id` · `GET /api/content/lesson/:lessonId` | 下载与课时正文，后端强制校验会员等级 |
 
 ## 🚀 技术栈
 
@@ -188,22 +194,22 @@ Domain: maxkb-edu.com / taotaoedu.ltd
 # 1. 克隆仓库
 git clone https://github.com/Taoj2025/maxkb-course-site.git
 
-# 2. 安装依赖
+# 2. 前端：零构建，本地起个静态服务器即可
 cd maxkb-course-site
+npx serve .          # 或 python -m http.server 8080
+
+# 3. 后端（另开一个目录）
+cd backend
 npm install
+cp .env.example .env        # 填 PG 连接 / JWT_SECRET / MINIMAX_API_KEY
+npm run db:schema           # 建表（其余 schema 见 package.json 的 db:schema:* ）
+npm run db:seed             # 种子数据
+npm run init:admin          # 建管理员（必须给 ADMIN_DEFAULT_PASSWORD 环境变量）
+npm run dev                 # 监听 3001
 
-# 3. 配置环境变量
-cp .env.example .env
-# 编辑 .env 填入数据库 / JWT / OSS 凭证
-
-# 4. 数据库初始化
-node scripts/migrate-articles.js
-
-# 5. 启动开发服务器
-npm run dev
-
-# 6. 访问
-open http://localhost:3000
+# 4. 全站外壳同步（改了 scripts/shell.py 之后）
+python scripts/sync-shell.py          # 写文件
+python scripts/sync-shell.py --check  # 只检查（CI 用，有差异退出码 1）
 ```
 
 ---
@@ -212,6 +218,7 @@ open http://localhost:3000
 
 | 版本 | 日期 | 主要变更 |
 |------|------|---------|
+| **v3.4.0** | 2027-01-01 | 商业化平台化：课程市场 / 订单 / 学习端 / 内容后台 / 发布管理 / 访问记录 / 站点设置 / 智能体会员门禁；本轮另修 6 项线上问题（公开的管理员明文口令、模拟支付可 0 元开通、7 组 schema 缺席部署链路、定时发布无 cron、chat 会话越权读取、外壳模板落后于页面）|
 | **v3.3.0** | 2026-10-30 | FDE 招聘数据实时刷新：多源公开职位板 API + 页面全动态渲染 |
 | **v3.2.0** | 2026-10-30 | 全站商业化改版：统一外壳模板 + 分区节奏 + 转化组件 + 布局体检脚本 |
 | **v3.1.1** | 2026-09-19 | 清理院校标识字段（用户硬约束）|

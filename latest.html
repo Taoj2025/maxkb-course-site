@@ -305,7 +305,7 @@
 <!-- site:statusbar -->
 <div id="top-status-bar" class="site-statusbar">
   <span id="status-text">💎 未登录 · 访问全部资源需会员</span>
-  <a href="membership.html">👤 登录 / 注册</a>
+  <a href="login.html">👤 登录 / 注册</a>
 </div>
 <!-- /site:statusbar -->
 
@@ -354,6 +354,7 @@
       <a href="enterprise.html">企业服务</a>
       <a href="solutions.html">AI 落地方案</a>
       <a href="about.html">关于我们</a>
+      <a href="student.html" class="nav-member" hidden>我的课程</a>
       <a href="trial.html" class="nav-cta">预约演示 →</a>
     </div>
   </div>
@@ -539,6 +540,8 @@
 </div>
 
 <!-- ============ Footer ============ -->
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/markdown.js"></script>
 <script>
   // 内容由机器人每小时从第三方 RSS 抓回来，标题/摘要里可能带 <、& 之类字符。
   // 直接拼进 innerHTML 会破坏页面结构，恶意源甚至能注入脚本 —— 统一转义。
@@ -704,7 +707,6 @@
   });
 </script>
 
-
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/api.js" defer></script>
 <script src="assets/js/site-settings.js" defer></script>
@@ -728,6 +730,7 @@
     </div>
     <div class="footer-col">
       <h4>课程</h4>
+      <a href="market.html">课程市场</a>
       <a href="index.html#course">课程总览</a>
       <a href="syllabus.html">完整课程大纲</a>
       <a href="index.html#practice">6 步实操</a>

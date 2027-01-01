@@ -9,15 +9,28 @@
  */
 
 (function () {
+  // ============ 仅登录后可见的导航项 ============
+  // 「我的课程」是个人页，游客看到没意义 —— 外壳里默认 hidden，
+  // 这里按登录态放开。登录/登出都要跟着变。
+  function refreshNavMember() {
+    const loggedIn = !!window.MAXKB_API_TOKEN.get();
+    document.querySelectorAll('.nav-member').forEach((el) => {
+      if (loggedIn) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', '');
+    });
+  }
+
   // ============ 顶部会员状态条 ============
   async function refreshTopStatusBar() {
     const bar = document.getElementById('top-status-bar');
     if (!bar) return;
 
+    refreshNavMember();
+
     if (!window.MAXKB_API_TOKEN.get()) {
       bar.style.background = 'rgba(0,0,0,0.25)';
       bar.innerHTML = '<span id="status-text">💎 未登录 · 访问全部资源需会员</span>'
-        + '<a href="membership.html" style="color: #FCD34D; text-decoration: none; margin-left: 12px; font-weight: 600;">👤 登录 / 注册</a>';
+        + '<a href="login.html" style="color: #FCD34D; text-decoration: none; margin-left: 12px; font-weight: 600;">👤 登录 / 注册</a>';
       return;
     }
 
@@ -269,11 +282,12 @@
   // ============ 资源下载鉴权（事件委托）============
   async function initResourceGating() {
     refreshTopStatusBar();
+    refreshNavMember();
     updateDownloadHint();
 
     // 监听登录/登出事件，刷新状态条
-    document.addEventListener('maxkb:auth:login',  refreshTopStatusBar);
-    document.addEventListener('maxkb:auth:logout', () => { window.MAXKB_API_USER.set(null); refreshTopStatusBar(); updateDownloadHint(); });
+    document.addEventListener('maxkb:auth:login',  () => { refreshTopStatusBar(); refreshNavMember(); });
+    document.addEventListener('maxkb:auth:logout', () => { window.MAXKB_API_USER.set(null); refreshTopStatusBar(); refreshNavMember(); updateDownloadHint(); });
 
     document.addEventListener('click', async (e) => {
       const link = e.target.closest('a[data-need-membership="true"]');
@@ -480,6 +494,7 @@
     renderChapters,
     renderArticles,
     refreshTopStatusBar,
+    refreshNavMember,
     updateDownloadHint,
   };
 })();

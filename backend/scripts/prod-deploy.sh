@@ -139,11 +139,85 @@ ensure_bcrypt || exit 1
 
 # ============ 4. 数据库迁移（幂等）============
 log "执行数据库迁移…"
+
+env_get() { grep -m1 "^$1=" "$BACKEND_DIR/.env" | cut -d= -f2-; }
+
+psql_count() {
+  PGPASSWORD="$(env_get PGPASSWORD)" \
+  psql -h "$(env_get PGHOST)" -p "$(env_get PGPORT)" -U "$(env_get PGUSER)" \
+       -d "$(env_get PGDATABASE)" -tAc "$1" 2>/dev/null || echo ""
+}
+
+# 4.1 建表 —— 全部是 CREATE TABLE IF NOT EXISTS，重复执行无害。
+#
+# ⚠️ 2027-01-01 补：原来这里只跑了 3 个 schema 文件。商业化改造新增的 7 组
+#    schema（市场 / 课时内容 / 发布管理 / 访问记录 / 密码 / 站点设置 / 课程媒体）
+#    都不在自动部署链路上，只有独立的 apply-*.mjs 或手工执行才能建表。
+#    后果：新机器部署、或数据库重建后，服务能起来但相关接口全部报
+#    "relation does not exist" —— 而且是静默的（建表脚本压根没跑）。
 npm run --silent db:schema
 npm run --silent db:schema:chat
 npm run --silent db:schema:courses
+npm run --silent db:schema:marketplace
+npm run --silent db:schema:lesson-content
+npm run --silent db:schema:publish
+npm run --silent db:schema:access-logs
+npm run --silent db:schema:password
+npm run --silent db:schema:site-settings
+npm run --silent db:schema:course-media
+
+# 4.2 种子数据
+#
+# db:seed / db:seed:courses 每次都跑：前者只 INSERT（管理员那行是
+# ON CONFLICT DO NOTHING，不会覆盖密码），后者只更新派生的 lessons_count。
 npm run --silent db:seed:courses
 npm run --silent db:seed
+
+# 下面这几个种子脚本里带 ON CONFLICT DO UPDATE / DELETE+INSERT —— 每次部署
+# 都跑会覆盖管理员在后台改过的内容（定价、简介、课时正文、课时本身，
+# 甚至会级联删掉学员的学习进度）。所以改成「数据缺失时才灌一次」：
+# 首次部署铺数据，之后一律以后台为准。
+#
+# $1 = npm script   $2 = 说明   $3 = 判断「是否已就绪」的 SQL（行数 > 0 即已就绪）
+seed_once() {
+  local script="$1" label="$2" ready_sql="$3"
+  local n
+  n=$(psql_count "$ready_sql")
+  if [ -z "$n" ] || [ "$n" = "0" ]; then
+    log "  $label 尚未就绪，执行 $script…"
+    npm run --silent "$script" || log "⚠️  $script 执行失败（不影响服务启动）"
+  else
+    log "  $label 已就绪（$n），跳过 $script"
+  fi
+}
+
+seed_once "db:seed:marketplace" "课程市场定价与标签" \
+  "select count(*) from course_tags"
+
+seed_once "db:seed:course-media" "课程媒体（介绍视频/图集）" \
+  "select count(*) from course_media"
+
+seed_once "db:seed:deep-learning-lessons" "深度学习 9 章真实课时" \
+  "select count(*) from course_lessons l join courses c on c.id = l.course_id
+     where c.slug = 'deep-learning-special' and l.title like '第 %章%'"
+
+seed_once "db:seed:lesson-content" "深度学习课时正文" \
+  "select count(*) from course_lesson_contents cc
+     join course_lessons l on l.id = cc.lesson_id
+     join courses c on c.id = l.course_id
+    where c.slug = 'deep-learning-special'"
+
+seed_once "db:seed:lesson-content:all" "主课与场景包课时正文" \
+  "select count(*) from course_lesson_contents cc
+     join course_lessons l on l.id = cc.lesson_id
+     join courses c on c.id = l.course_id
+    where c.slug in ('maxkb-fde-basic', 'enterprise-scenarios')"
+
+seed_once "db:seed:lesson-content:od" "目标检测课时正文" \
+  "select count(*) from course_lesson_contents cc
+     join course_lessons l on l.id = cc.lesson_id
+     join courses c on c.id = l.course_id
+    where c.slug = 'object-detection-special'"
 
 # 文章表以 articles.json 为准做全量对齐 —— 内容机器人每天往清单里加文章，
 # 不同步的话 /api/articles 会一直返回旧列表，首页资讯点进去全是 404。
@@ -152,20 +226,14 @@ npm run --silent db:import-articles || log "⚠️  文章同步失败（不影�
 
 # 管理员账号只做检查、不自动重置 —— 避免覆盖用户自己改过的密码。
 # 需要重置时手动执行： cd /opt/maxkb-api/backend && npm run init:admin
-env_get() { grep -m1 "^$1=" "$BACKEND_DIR/.env" | cut -d= -f2-; }
-ADMIN_ROWS=$(PGPASSWORD="$(env_get PGPASSWORD)" \
-  psql -h "$(env_get PGHOST)" -p "$(env_get PGPORT)" -U "$(env_get PGUSER)" \
-       -d "$(env_get PGDATABASE)" -tAc \
-  "select count(*) from users where role='admin' and password_hash <> '__INIT_VIA_SCRIPT__'" 2>/dev/null || echo "")
+ADMIN_ROWS=$(psql_count \
+  "select count(*) from users where role='admin' and password_hash <> '__INIT_VIA_SCRIPT__'")
 if [ "$ADMIN_ROWS" = "0" ] || [ -z "$ADMIN_ROWS" ]; then
   log "⚠️  管理员账号未初始化或仍是占位密码，请手动执行： npm run init:admin"
 fi
 
 # AI 热点表：只在空表时从静态 JSON 灌一次，避免每次部署都重写
-AIHOT_ROWS=$(PGPASSWORD="$(env_get PGPASSWORD)" \
-  psql -h "$(env_get PGHOST)" -p "$(env_get PGPORT)" -U "$(env_get PGUSER)" \
-       -d "$(env_get PGDATABASE)" -tAc \
-  "select count(*) from aihot_items" 2>/dev/null || echo "")
+AIHOT_ROWS=$(psql_count "select count(*) from aihot_items")
 if [ "$AIHOT_ROWS" = "0" ]; then
   log "AI 热点表为空，从静态 JSON 导入…"
   npm run --silent db:import-aihot
@@ -174,6 +242,33 @@ fi
 # ============ 5. 重启服务 ============
 log "重启 systemd 服务…"
 systemctl restart "$SERVICE"
+
+# ============ 5.5 定时发布 cron ============
+# 课程发布管理支持「定时发布 / 定时下架」，执行器是 scripts/run-publish-schedule.mjs
+# （直连数据库，不需要 admin token）。
+#
+# ⚠️ 2027-01-01 补：仓库里从来没有引用过这个脚本 —— 管理员在后台排了定时发布，
+#    状态会一直卡在「定时中」等到有人手动点「立即执行」。
+#    用 /etc/cron.d/ 落盘（幂等：先删同名文件再写）。
+#
+# 跑 www-data 而不是 root：.env 是 600 且属 www-data，root 也能读，
+#    但用服务账号更贴近真实运行身份。
+CRON_FILE="/etc/cron.d/maxkb-publish-schedule"
+if [ -d /etc/cron.d ] && [ -w /etc/cron.d ]; then
+  mkdir -p "$BACKEND_DIR/.logs"
+  chown www-data:www-data "$BACKEND_DIR/.logs" 2>/dev/null || true
+  cat > "$CRON_FILE" <<EOF
+# MaxKB 课程定时发布执行器 · 由 prod-deploy.sh 自动维护，请勿手改
+# 每 5 分钟扫一次到期的发布 / 下架任务
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+*/5 * * * * www-data cd $BACKEND_DIR && /usr/bin/node scripts/run-publish-schedule.mjs >> $BACKEND_DIR/.logs/publish-schedule.log 2>&1
+EOF
+  chmod 644 "$CRON_FILE"
+  log "✅ 定时发布 cron 已就位：$CRON_FILE（每 5 分钟）"
+else
+  log "⚠️  /etc/cron.d 不可写，定时发布不会自动执行，请手动配置 cron"
+fi
 
 # ============ 6. 健康检查 ============
 log "等待服务启动…"

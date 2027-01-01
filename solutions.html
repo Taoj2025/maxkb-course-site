@@ -265,12 +265,12 @@
 }
 </style>
 </head>
-<body class="has-statusbar">
+<body class="has-statusbar has-mcta">
 
 <!-- site:statusbar -->
 <div id="top-status-bar" class="site-statusbar">
   <span id="status-text">💎 未登录 · 访问全部资源需会员</span>
-  <a href="membership.html">👤 登录 / 注册</a>
+  <a href="login.html">👤 登录 / 注册</a>
 </div>
 <!-- /site:statusbar -->
 
@@ -284,6 +284,8 @@
     <button class="hamburger" id="nav-hamburger" aria-label="展开菜单" aria-expanded="false">☰</button>
     <div class="nav-links" id="nav-links">
       <a href="index.html">首页</a>
+      <a href="market.html">课程市场</a>
+      <a href="courses.html">课程中心</a>
       <div class="nav-item has-drop">
         <button class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">课程体系 <span class="caret">▾</span></button>
         <div class="nav-drop">
@@ -304,20 +306,36 @@
         </div>
       </div>
       <div class="nav-item has-drop">
-        <button class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">资源 <span class="caret">▾</span></button>
+        <button class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">资源中心 <span class="caret">▾</span></button>
         <div class="nav-drop">
-          <a href="latest.html"><b>最新动态</b><span>课程与文章更新</span></a>
-          <a href="index.html#news"><b>教学文章</b><span>技术长文与实践记录</span></a>
-          <a href="index.html#download"><b>资料下载</b><span>课件 / 讲义 / 源码</span></a>
-          <a href="object-detection.html#papers"><b>论文精读</b><span>30 篇目标检测论文</span></a>
+          <a href="index.html#news"><b>教学文章</b><span>持续更新的实战文章</span></a>
+          <a href="latest.html"><b>最新动态</b><span>AI 热点与课程更新</span></a>
+          <a href="index.html#download"><b>资料下载</b><span>PPT / 讲义 / 源码</span></a>
+          <a href="faq.html"><b>常见问题</b><span>学员最关心的问题</span></a>
         </div>
       </div>
-      <a href="membership.html" class="nav-cta">会员价格</a>
-      <a href="solutions.html" class="nav-cta nav-cta-primary">企业服务</a>
+      <a href="cases.html">客户案例</a>
+      <a href="membership.html">会员价格</a>
+      <a href="enterprise.html">企业服务</a>
+      <a href="solutions.html" class="active">AI 落地方案</a>
+      <a href="about.html">关于我们</a>
+      <a href="student.html" class="nav-member" hidden>我的课程</a>
+      <a href="trial.html" class="nav-cta">预约演示 →</a>
     </div>
   </div>
+  <div class="scroll-progress" id="scroll-progress"></div>
 </nav>
 <!-- /site:nav -->
+
+<!-- site:crumb -->
+<nav class="crumb" aria-label="面包屑">
+  <a href="index.html">首页</a>
+  <span class="sep">/</span>
+  <span class="cur">AI 落地方案</span>
+</nav>
+<!-- /site:crumb -->
+
+
 
 <!-- ============ Hero ============ -->
 <section class="sol-hero">
@@ -638,81 +656,14 @@
 </section>
 
 <!-- ============ 底部 ============ -->
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/markdown.js"></script>
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/api.js" defer></script>
 <script src="assets/js/site-settings.js" defer></script>
 <script src="assets/js/membership.js" defer></script>
 <script src="assets/js/script.js" defer></script>
 <script src="assets/js/chat-widget.js" defer></script>
-
-<!-- site:footer -->
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-brand">
-      <div class="nav-logo">
-        <span class="logo-dot">M</span>
-        <span>MaxKB · FDE 教学</span>
-      </div>
-      <p>基于 1Panel-dev/MaxKB 的开源企业级智能体平台教学课程。理论 30% + 实操 50% + 场景 20% 三段式教学，配套课件、源码与部署文档。</p>
-      <div class="footer-contact">
-        <div>📧 邮箱：<a href="mailto:2949465671@qq.com" data-site-link="contact_email">2949465671@qq.com</a></div>
-        <div>💬 微信：<span data-site="contact_wechat">TJMtaotao</span></div>
-        <div>🌐 开源项目：<a href="https://github.com/1Panel-dev/MaxKB" target="_blank" rel="noopener">1Panel-dev/MaxKB</a></div>
-      </div>
-    </div>
-    <div class="footer-col">
-      <h4>课程</h4>
-      <a href="index.html#course">课程总览</a>
-      <a href="syllabus.html">完整课程大纲</a>
-      <a href="index.html#practice">6 步实操</a>
-      <a href="index.html#scenarios">5 大企业场景</a>
-      <a href="membership.html">会员价格与权益</a>
-    </div>
-    <div class="footer-col">
-      <h4>专题与资源</h4>
-      <a href="dl-course.html">深度学习专题</a>
-      <a href="object-detection.html">目标检测专题</a>
-      <a href="latest.html">最新动态</a>
-      <a href="index.html#news">教学文章</a>
-      <a href="index.html#download">资料下载</a>
-    </div>
-    <div class="footer-col">
-      <h4>支持与合作</h4>
-      <a href="solutions.html">企业 AI 落地方案</a>
-      <a href="enterprise.html">企业服务</a>
-      <a href="cases.html">客户案例</a>
-      <a href="trial.html">预约演示</a>
-      <a href="faq.html">常见问题</a>
-      <a href="about.html">关于小陶老师</a>
-    </div>
-  </div>
-  <div class="footer-trust">
-    <span class="ft-item">🛡 <b>7 天无理由退款</b></span>
-    <span class="ft-item">💬 <b>工作日 24h 答疑</b></span>
-    <span class="ft-item">🧾 <b>支持企业发票</b></span>
-    <span class="ft-item">🔓 <b>GPL v3 可商用</b></span>
-    <span class="ft-item">🔒 <b>数据本地存储</b></span>
-  </div>
-  <div class="footer-legal">
-    <span>© 2026 小陶老师 · 由 AI 小 Q 辅助设计 · 课程资料基于 GPL v3 开源</span>
-    <span class="dot">·</span>
-    <a href="faq.html">购买须知</a>
-    <span class="dot">·</span>
-    <a href="about.html">关于小陶老师</a>
-  </div>
-</footer>
-<!-- /site:footer -->
-
-<!-- site:mcta -->
-<div class="mcta">
-  <div class="mcta-info">
-    <div class="mcta-price">24h 响应</div>
-    <div class="mcta-note">需求登记 · 工作日必回</div>
-  </div>
-  <button class="btn btn-primary" type="button" data-open-lead>登记需求</button>
-  <a href="membership.html" class="btn btn-secondary">个人课程</a>
-</div>
-<!-- /site:mcta -->
 
 <script>
 // ======== 商业化页交互 ========
@@ -810,5 +761,78 @@
   }
 })();
 </script>
+<!-- site:footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <span class="logo-dot">M</span>
+        <span>MaxKB · FDE 教学</span>
+      </div>
+      <p>基于 1Panel-dev/MaxKB 的开源企业级智能体平台教学课程。理论 30% + 实操 50% + 场景 20% 三段式教学，配套课件、源码与部署文档。</p>
+      <div class="footer-contact">
+        <div>📧 邮箱：<a href="mailto:2949465671@qq.com" data-site-link="contact_email">2949465671@qq.com</a></div>
+        <div>💬 微信：<span data-site="contact_wechat">TJMtaotao</span></div>
+        <div>🌐 开源项目：<a href="https://github.com/1Panel-dev/MaxKB" target="_blank" rel="noopener">1Panel-dev/MaxKB</a></div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>课程</h4>
+      <a href="market.html">课程市场</a>
+      <a href="index.html#course">课程总览</a>
+      <a href="syllabus.html">完整课程大纲</a>
+      <a href="index.html#practice">6 步实操</a>
+      <a href="index.html#scenarios">5 大企业场景</a>
+      <a href="membership.html">会员价格与权益</a>
+    </div>
+    <div class="footer-col">
+      <h4>专题与资源</h4>
+      <a href="dl-course.html">深度学习专题</a>
+      <a href="object-detection.html">目标检测专题</a>
+      <a href="latest.html">最新动态</a>
+      <a href="index.html#news">教学文章</a>
+      <a href="index.html#download">资料下载</a>
+    </div>
+    <div class="footer-col">
+      <h4>支持与合作</h4>
+      <a href="enterprise.html">企业服务</a>
+      <a href="cases.html">客户案例</a>
+      <a href="trial.html">预约演示</a>
+      <a href="faq.html">常见问题</a>
+      <a href="about.html">关于小陶老师</a>
+    </div>
+  </div>
+  <div class="footer-trust">
+    <span class="ft-item">🛡 <b>7 天无理由退款</b></span>
+    <span class="ft-item">💬 <b>工作日 24h 答疑</b></span>
+    <span class="ft-item">🧾 <b>支持企业发票</b></span>
+    <span class="ft-item">🔓 <b>GPL v3 可商用</b></span>
+    <span class="ft-item">🔒 <b>数据本地存储</b></span>
+  </div>
+  <div class="footer-legal">
+    <span>© 2026 小陶老师 · 由 AI 小 Q 辅助设计 · 课程资料基于 GPL v3 开源</span>
+    <span class="dot">·</span>
+    <a href="faq.html">购买须知</a>
+    <span class="dot">·</span>
+    <a href="about.html">关于小陶老师</a>
+  </div>
+</footer>
+<!-- /site:footer -->
+
+<!-- site:mcta -->
+<div class="mcta">
+  <div class="mcta-info">
+    <div class="mcta-price">¥99 / 年起</div>
+    <div class="mcta-note">标准会员 · 7 天无理由退款</div>
+  </div>
+  <a href="membership.html" class="btn btn-primary">开通会员</a>
+  <a href="trial.html" class="btn btn-secondary">预约演示</a>
+</div>
+<!-- /site:mcta -->
+
+<!-- site:totop -->
+<button class="to-top" id="to-top" type="button" aria-label="返回顶部">↑</button>
+<!-- /site:totop -->
+
 </body>
 </html>
