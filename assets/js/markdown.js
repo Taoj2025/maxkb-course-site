@@ -85,7 +85,8 @@
         return '<tr>' + row.split('|').filter(Boolean)
           .map(function (x) { return '<td>' + x.trim() + '</td>'; }).join('') + '</tr>';
       }).join('');
-      return '<table><thead><tr>' + ths + '</tr></thead><tbody>' + tds + '</tbody></table>';
+      // class="table" —— 全站表格基线样式（style.css 的 .table）
+      return '<table class="table"><thead><tr>' + ths + '</tr></thead><tbody>' + tds + '</tbody></table>';
     });
 
     // 6) 逐行处理：标题 / 引用 / 列表 / 分隔线 / 段落

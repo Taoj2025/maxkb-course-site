@@ -1543,3 +1543,79 @@ textarea:focus-visible, select:focus-visible {
   transform: translateY(-4px); box-shadow: var(--shadow-md);
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   基础组件原语 · 2027-01-01
+   ───────────────────────────────────────────────────────────
+   全站此前有 6 套各自为政的卡片实现（.case-card / .testimonial-card /
+   .chapter-card / .mk-card / .at-card / .paper-card）、4 套表格实现
+   （.comparison-table / .cmp / .admin-table / .bib-list），以及若干
+   散落的代码块样式。
+
+   这里给出一套基线原语：新写的组件优先用它们。
+   存量页面暂不强改 —— 那是纯视觉回归风险，换不到用户可见的收益。
+
+   ⚠️ 有一处是**立刻生效**的：Markdown 渲染器输出的 <table> 和
+   <figure class="md-figure"> 此前在全站 CSS 里根本没有对应规则 ——
+   课程内容里的表格是浏览器默认样式（无边框、无内边距），
+   图片的图注也没有排版。这两个类一直是被"写出来但没人管"的。
+   ═══════════════════════════════════════════════════════════ */
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card-title { font-size: 17px; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+.card-body  { font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+.card-hover { transition: transform .22s ease, box-shadow .22s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+/* ---------- 徽章 ---------- */
+.badge {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1.65; white-space: nowrap;
+}
+.badge-purple { background: #F5F3FF; color: var(--purple-deep); }
+.badge-blue   { background: #EFF6FF; color: var(--blue-deep); }
+.badge-green  { background: var(--success-bg); color: var(--success); }
+.badge-orange { background: #FFF7ED; color: var(--warning); }
+.badge-red    { background: var(--danger-bg); color: var(--danger); }
+.badge-gray   { background: var(--gray-light); color: var(--gray); }
+
+/* ---------- 表格 ---------- */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+.table th, .table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--line);
+  text-align: left; vertical-align: top; color: var(--ink-2);
+}
+.table th {
+  background: var(--gray-light); color: var(--ink);
+  font-weight: 700; white-space: nowrap;
+}
+.table tbody tr:hover { background: #FAFAFC; }
+.table tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- 代码块 ---------- */
+.code {
+  background: var(--dark); color: #E5E7EB; border-radius: 10px;
+  padding: 15px 17px; font-family: "Fira Code", monospace;
+  font-size: 13px; line-height: 1.65; overflow-x: auto;
+}
+
+/* ---------- Markdown 渲染出的图片（此前完全没有样式）---------- */
+.md-figure { margin: 18px 0; text-align: center; }
+.md-figure img {
+  max-width: 100%; height: auto; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--white);
+}
+.md-figure figcaption {
+  margin-top: 9px; font-size: 12.5px; color: var(--gray); line-height: 1.6;
+}
+.md-figure-fail {
+  padding: 26px 16px; border: 1px dashed var(--line); border-radius: 12px;
+  background: var(--gray-light); color: var(--gray);
+  font-size: 13px; text-align: center;
+}
