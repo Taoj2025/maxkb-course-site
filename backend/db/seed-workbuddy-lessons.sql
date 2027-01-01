@@ -146,11 +146,7 @@ UPDATE courses c
 -- 每张配图同时做两件事：
 --   · course_lesson_media —— 后台「课程内容」里能看到每课的插图
 --   · 正文里的 ![](...) 引用 —— 学习页渲染成 figure（带图注、懒加载、加载失败兜底）
-INSERT INTO course_lesson_media (lesson_id, image_url, caption, anchor, sort_order)
-SELECT l.id, v.img, v.cap, v.anchor, v.so
-  FROM course_lessons l
-  JOIN courses c ON c.id = l.course_id
-  JOIN (VALUES
+WITH vb(so, img, cap, anchor, ord) AS (VALUES
     (10, 'assets/images/wb-01_能力全景.png',            'WorkBuddy 能力全景：三个产品形态共用一套底座',  '能力全景', 10),
     (20, 'assets/images/wb-02_工作台界面地图.png',        '工作台界面地图：左侧导航与输入区的「+」菜单',  '界面地图', 10),
     (20, 'assets/images/wb-03_四种模式对比.png',          '四种工作模式：默认 / 计划 / 仅问答 / 仅阅读',      '四种模式', 20),
@@ -161,8 +157,12 @@ SELECT l.id, v.img, v.cap, v.anchor, v.so
     (70, 'assets/images/wb-06_定时任务四要素.png',        '定时任务四要素与本地 / 云端任务边界',            '定时任务', 10),
     (80, 'assets/images/wb-07_企业级三层安全.png',        '行为可控 · 过程可溯 · 数据可管',                  '企业级安全', 10),
     (90, 'assets/images/wb-08_四大实战场景.png',          '四大场景的同一套骨架：输入 → 处理 → 产物 → 验收',  '四大场景', 10)
-  ) AS v(so, img, cap, anchor, so2)
+)
+INSERT INTO course_lesson_media (lesson_id, image_url, caption, anchor, sort_order)
+SELECT l.id, v.img, v.cap, v.anchor, v.ord
+  FROM course_lessons l
+  JOIN courses c ON c.id = l.course_id
+  JOIN vb v ON v.so = l.sort_order
  WHERE c.slug = 'workbuddy-office'
-   AND l.sort_order = v.so
 ON CONFLICT (lesson_id, image_url) DO UPDATE SET
   caption = EXCLUDED.caption, anchor = EXCLUDED.anchor, sort_order = EXCLUDED.sort_order;
