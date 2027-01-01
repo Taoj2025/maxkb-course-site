@@ -34,6 +34,7 @@
     "db:seed:workbuddy": "node scripts/run-sql.js db/seed-workbuddy-lessons.sql",
     "db:seed:llm": "node scripts/run-sql.js db/seed-llm-lessons.sql",
     "db:seed:openclaw": "node scripts/run-sql.js db/seed-openclaw-lessons.sql",
+    "db:seed:ml": "node scripts/run-sql.js db/seed-ml-lessons.sql",
     "db:seed:course-content-refs": "node scripts/run-sql.js db/seed-course-content-refs.sql"
   },
   "dependencies": {

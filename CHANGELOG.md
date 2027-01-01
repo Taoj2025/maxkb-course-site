@@ -1,8 +1,17 @@
 # MaxKB 课程站 · Changelog
 
-## [v3.6.0] - 2027-01-02 - 新增大语言模型专题 + OpenClaw 实战 + 课程后台编辑补齐
+## [v3.6.0] - 2027-01-02 - 新增大语言模型 / 机器学习 / OpenClaw 三门专题 + 课程后台编辑补齐
 
 ### Added
+- 📈 **《机器学习专题》**（`machine-learning`，¥299 / 标准会员起）
+  - 9 章 + 9 张自绘原理图：泛化与三类范式 → 数据切分与特征泄漏 → 线性模型与正则化 →
+    树模型与 GBDT（XGBoost / LightGBM / CatBoost）→ 概率视角（似然 / 贝叶斯）→
+    神经网络训练闭环与四件防过拟合装备 → 无监督三件套 → 交叉验证与业务成本导向的指标 →
+    特征库、在线服务与漂移监控
+  - **公开资料完善**：正文引用 scikit-learn、XGBoost / LightGBM / CatBoost、d2l-zh、
+    PyTorch Lightning、MLflow、Feast、Evidently、SHAP、Optuna 等经核对的公开仓库，
+    以及 Gitee 上的中文教程（动手学数据分析 / 李宏毅机器学习 / 南瓜书 / 集成学习 / 数据挖掘组队学习）
+  - 配图脚本 `scripts/make-ml-diagrams.py`（9 张）+ 封面 `assets/images/courses/ml.jpg`
 - 🧠 **《大语言模型专题》**（`llm-fundamentals`，¥299 / 标准会员起）
   - 9 章 + 10 张自绘原理图：语言模型（下一个词的概率）→ 分词与成本 → Transformer 架构
     解剖与注意力手算 → 预训练与缩放定律 → 后训练三件套（SFT / LoRA / 偏好对齐）→

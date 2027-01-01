@@ -63,6 +63,7 @@ COURSE_SLUGS = [
     ("workbuddy-office", "WorkBuddy 办公智能化"),
     ("llm-fundamentals", "大语言模型专题"),
     ("openclaw-practice", "OpenClaw 实战"),
+    ("machine-learning", "机器学习专题"),
     ("deep-learning-special", "深度学习专题"),
     ("object-detection-special", "目标检测专题"),
 ]

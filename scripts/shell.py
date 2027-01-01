@@ -46,6 +46,7 @@ NAV_GROUPS = [
         # 同理：正文在数据库，学习页按 slug 加载。
         ("learn.html?course=llm-fundamentals", "大语言模型专题", "原理 → 微调 → 部署 → 评测"),
         ("learn.html?course=openclaw-practice", "OpenClaw 实战", "自建 AI 助手 · 9 章"),
+        ("learn.html?course=machine-learning", "机器学习专题", "泛化 · GBDT · 上线闭环"),
         ("fde-knowledge.html", "FDE 知识库", "6 大知识域 + 精选文章"),
         ("fde-skills.html", "FDE 技能图谱", "能力矩阵与自评"),
         ("fde-jobs.html", "招聘需求", "岗位画像与技能要求"),
@@ -268,6 +269,7 @@ FOOTER_COLS = [
         ("dl-course.html", "深度学习专题"),
         ("learn.html?course=llm-fundamentals", "大语言模型专题"),
         ("learn.html?course=openclaw-practice", "OpenClaw 实战"),
+        ("learn.html?course=machine-learning", "机器学习专题"),
         ("object-detection.html", "目标检测专题"),
         ("learn.html?course=workbuddy-office", "WorkBuddy 办公智能化"),
         ("latest.html", "最新动态"),
