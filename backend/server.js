@@ -25,6 +25,7 @@ import adminOrdersRouter from './routes/admin-orders.js';
 import adminPasswordRouter from './routes/admin-password.js';
 import contentRouter     from './routes/content.js';
 import adminContentRouter from './routes/admin-content.js';
+import uploadRouter from './routes/upload.js';
 import trackRouter      from './routes/track.js';
 import adminTrackRouter from './routes/admin-track.js';
 import adminCoursesManageRouter from './routes/admin-courses-manage.js';
@@ -79,6 +80,8 @@ app.use('/api/admin',     adminOrdersRouter);
 //      与 admin.js 已有的用户列表接口冲突 → 被抢占或误伤）
 app.use('/api/admin/password', adminPasswordRouter);
 app.use('/api/admin/content',  adminContentRouter);
+// 资料上传（管理员上传）/ 资料下载（需登录）
+app.use('/api/upload', uploadRouter);
 app.use('/api/admin/track',    adminTrackRouter);
 // ⚠️ 挂 /api/admin/courses/manage —— 注意与 admin-courses.js 的 /courses 不冲突
 //    （前者路径更深，Express 按注册顺序匹配，manage 段不会被 /courses 吞掉）

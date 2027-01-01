@@ -471,6 +471,8 @@
           '<input id="f-att-name" placeholder="名称，如 实验数据集.zip">' +
           '<input id="f-att-url" placeholder="下载地址 https://..." style="flex:1.4">' +
           '<button type="button" class="ac-btn ghost sm" id="btn-add-att">添加</button>' +
+          '<button type="button" class="ac-btn ghost sm" id="btn-up-att">⬆ 上传文件</button>' +
+          '<input type="file" id="f-att-file" style="display:none">' +
         '</div>' +
         '<div class="tip">站内文件可放在 /downloads/ 目录，用相对路径或完整地址</div></div>';
     }
@@ -561,6 +563,52 @@
         renderTypeFields(); bindEditor();
       });
     }
+    // 上传本地文件 → 后台上传接口 → 变成附件
+    var upBtn = document.getElementById('btn-up-att');
+    var fileInp = document.getElementById('f-att-file');
+    if (upBtn && fileInp) {
+      upBtn.addEventListener('click', function () { fileInp.click(); });
+      fileInp.addEventListener('change', function () {
+        var file = fileInp.files && fileInp.files[0];
+        if (!file) return;
+        if (file.size > 12 * 1024 * 1024) { alert('文件超过 12 MB 上限'); return; }
+        upBtn.disabled = true;
+        upBtn.textContent = '上传中…';
+        var reader = new FileReader();
+        reader.onload = function () {
+          var res = fetch('/api/upload/upload', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + (window.MAXKB_API_TOKEN.get() || ''),
+            },
+            body: JSON.stringify({ name: file.name, data: String(reader.result) }),
+          });
+          res.then(function (r) { return r.json(); })
+             .then(function (d) {
+               upBtn.disabled = false;
+               upBtn.textContent = '⬆ 上传文件';
+               fileInp.value = '';
+               if (!d || !d.ok) { alert('上传失败：' + ((d && d.error) || '未知错误')); return; }
+               var l = state.lesson;
+               l.attachments = (l.attachments || []).concat([{ name: d.name, url: d.url }]);
+               renderTypeFields(); bindEditor();
+             })
+             .catch(function (e) {
+               upBtn.disabled = false;
+               upBtn.textContent = '⬆ 上传文件';
+               fileInp.value = '';
+               alert('上传失败：' + e.message);
+             });
+        };
+        reader.onerror = function () {
+          upBtn.disabled = false; upBtn.textContent = '⬆ 上传文件'; fileInp.value = '';
+          alert('读取文件失败');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     document.querySelectorAll('[data-rmatt]').forEach(function (b) {
       b.addEventListener('click', function () {
         var u = b.getAttribute('data-rmatt');

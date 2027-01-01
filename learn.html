@@ -27,7 +27,8 @@
 
 .ln-side { background: #fff; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; position: sticky; top: 16px; }
 .ln-side h3 { padding: 14px 16px; font-size: 13px; font-weight: 800; border-bottom: 1px solid var(--line); color: var(--ink); margin: 0; }
-.ln-lesson { padding: 11px 16px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .16s; }
+.ln-lesson { display: block; padding: 11px 16px; border-bottom: 1px solid var(--line); cursor: pointer;
+  transition: background .16s; text-decoration: none; color: inherit; }
 .ln-lesson:last-child { border-bottom: none; }
 .ln-lesson:hover { background: #FCFCFD; }
 .ln-lesson.active { background: #F5F3FF; box-shadow: inset 3px 0 0 var(--purple); }
@@ -130,10 +131,10 @@
     </aside>
     <div class="ln-wrap">
       <div id="ln-media"></div>
+      <main class="ln-main" id="ln-main">
+        <div class="ln-empty"><div class="ic">📖</div><p>加载中…</p></div>
+      </main>
     </div>
-    <main class="ln-main" id="ln-main">
-      <div class="ln-empty"><div class="ic">📖</div><p>加载中…</p></div>
-    </main>
   </div>
 </div>
 
@@ -214,11 +215,15 @@
 
     if (!d.unlocked) { renderLocked(d); return; }
 
-    // 优先打开 URL hash 指定的课时（student.html 的「学习内容 →」会带 #lessonId）
+    // 优先打开 URL 指定的课时：
+    //   ?lesson=<id>  —— 新形式，可分享、可收藏（每个课时都有独立页面地址）
+    //   #<id>         —— 旧形式，student.html 的「学习内容 →」在用，继续兼容
+    var qid = new URLSearchParams(location.search).get('lesson') || '';
     var hash = (location.hash || '').replace('#', '');
+    var want = qid || hash;
     var target = null;
-    if (hash) {
-      target = state.lessons.filter(function (l) { return l.id === hash; })[0] || null;
+    if (want) {
+      target = state.lessons.filter(function (l) { return l.id === want; })[0] || null;
     }
     // 否则打开第一个未完成的课时
     if (!target) {
@@ -283,19 +288,30 @@
     var list = document.getElementById('ln-list');
     list.innerHTML = state.lessons.map(function (l, i) {
       var icons = { doc: '📄', video: '🎬', link: '🔗', code: '💻', practice: '🛠️', quiz: '📝' };
-      return '<div class="ln-lesson' + (l.completed ? ' done' : '') + (state.current === l.id ? ' active' : '') + '" data-lid="' + esc(l.id) + '">' +
+      // 用 <a> 而不是 <div>：每个课时因此有独立可分享的地址，
+      // 右键能「在新标签页打开」，中键也能 —— 与站内其它可点内容一致
+      return '<a class="ln-lesson' + (l.completed ? ' done' : '') + (state.current === l.id ? ' active' : '') +
+        '" data-lid="' + esc(l.id) + '" href="?course=' + encodeURIComponent(slug) +
+        '&lesson=' + encodeURIComponent(l.id) + '">' +
         '<div class="r1"><span class="num">' + (l.completed ? '✓' : (i + 1)) + '</span>' +
         '<span class="ti">' + esc(l.title) + '</span></div>' +
         '<div class="r2"><span>' + (icons[l.contentType] || '📄') + '</span>' +
         (l.locked ? '<span class="ln-lock">🔒 需解锁</span>' :
           (l.hasContent ? '<span>' + esc(l.estimatedMinutes) + ' 分钟</span>' : '<span style="color:#B45309">内容待补充</span>')) +
-        '</div></div>';
+        '</div></a>';
     }).join('');
     list.querySelectorAll('[data-lid]').forEach(function (el) {
-      el.addEventListener('click', function () {
+      el.addEventListener('click', function (e) {
         var lid = el.getAttribute('data-lid');
         var l = state.lessons.filter(function (x) { return x.id === lid; })[0];
-        if (l && l.locked) { toast('该课时需要更高权限', 'err'); return; }
+        if (l && l.locked) {
+          e.preventDefault();
+          toast('该课时需要更高权限', 'err');
+          return;
+        }
+        // 左键在当前页切换；Ctrl/⌘/中键 交给浏览器新开标签
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
         openLesson(lid);
       });
     });
@@ -322,6 +338,14 @@
   // ── 打开单个课时 ──
   async function openLesson(lessonId) {
     state.current = lessonId;
+    // 地址栏跟着当前课时走：用户可以直接复制地址发给同学，
+    // 刷新也停在同一课时（?lesson= 参数）
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('course', slug);
+      u.searchParams.set('lesson', lessonId);
+      history.replaceState(null, '', u.toString());
+    } catch (e) { /* 老浏览器不支持就算了 */ }
     renderList();
     var main = document.getElementById('ln-main');
     main.innerHTML = '<div class="ln-empty"><div class="ic">⏳</div><p>加载中…</p></div>';

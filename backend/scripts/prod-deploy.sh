@@ -223,6 +223,12 @@ seed_once "db:seed:workbuddy" "WorkBuddy 办公智能化课程" \
   "select count(*) from course_lessons l join courses c on c.id = l.course_id
     where c.slug = 'workbuddy-office'"
 
+# 各门课时的「真实章名 + 配图 + 场景包正文」补齐
+# 守卫条件：目标检测专题的 9 个课时标题还带占位（「检测器架构与论文精读」）就没补过
+seed_once "db:seed:course-content-refs" "各课程章名与配图补齐" \
+  "select count(*) from course_lessons l join courses c on c.id = l.course_id
+    where c.slug = 'object-detection-special' and l.title like '%检测器通用架构%'"
+
 # 文章表以 articles.json 为准做全量对齐 —— 内容机器人每天往清单里加文章，
 # 不同步的话 /api/articles 会一直返回旧列表，首页资讯点进去全是 404。
 log "同步文章清单到数据库…"
@@ -242,6 +248,11 @@ if [ "$AIHOT_ROWS" = "0" ]; then
   log "AI 热点表为空，从静态 JSON 导入…"
   npm run --silent db:import-aihot
 fi
+
+# 上传目录（管理员上传的课程资料）—— 必须在 web root 之外
+mkdir -p "${UPLOAD_DIR:-/opt/maxkb-api/uploads}"
+chown www-data:www-data "${UPLOAD_DIR:-/opt/maxkb-api/uploads}" 2>/dev/null || true
+chmod 755 "${UPLOAD_DIR:-/opt/maxkb-api/uploads}" 2>/dev/null || true
 
 # ============ 5. 重启服务 ============
 log "重启 systemd 服务…"
