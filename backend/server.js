@@ -27,6 +27,7 @@ import contentRouter     from './routes/content.js';
 import adminContentRouter from './routes/admin-content.js';
 import trackRouter      from './routes/track.js';
 import adminTrackRouter from './routes/admin-track.js';
+import adminCoursesManageRouter from './routes/admin-courses-manage.js';
 
 const app = express();
 
@@ -73,6 +74,9 @@ app.use('/api/admin',     adminOrdersRouter);
 app.use('/api/admin/password', adminPasswordRouter);
 app.use('/api/admin/content',  adminContentRouter);
 app.use('/api/admin/track',    adminTrackRouter);
+// ⚠️ 挂 /api/admin/courses/manage —— 注意与 admin-courses.js 的 /courses 不冲突
+//    （前者路径更深，Express 按注册顺序匹配，manage 段不会被 /courses 吞掉）
+app.use('/api/admin/courses', adminCoursesManageRouter);
 app.use('/api/admin', adminCoursesRouter);  // ⚠️ 必须早于下方 adminRouter
 // 路由内部路径已是 /courses、/lessons，故挂载点用 /api/admin
 app.use('/api/admin',     adminRouter);

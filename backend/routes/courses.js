@@ -126,7 +126,7 @@ r.post('/lessons/:id/progress', authRequired, async (req, res, next) => {
          FROM course_lessons l
          LEFT JOIN lesson_progress lp
                 ON lp.lesson_id = l.id AND lp.user_id = $2
-        WHERE l.course_id = $1 AND l.is_published = TRUE`,
+        WHERE l.course_id = $1 AND l.is_published = TRUE AND l.publish_status = 'published'`,
       [lesson.course_id, req.user.sub]);
     const total = cnt[0].total || 0;
     const done = cnt[0].done || 0;
@@ -169,7 +169,7 @@ r.get('/', async (req, res, next) => {
     const { category, level, enrolled } = req.query;
 
     const args = [];
-    const conds = [`c.is_published = TRUE`];
+    const conds = [`c.is_published = TRUE AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW()) AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW())`];
 
     if (category && category !== 'all') { args.push(category); conds.push(`c.category = $${args.length}`); }
     if (level && level !== 'all')     { args.push(level);     conds.push(`c.level = $${args.length}`); }
@@ -223,6 +223,7 @@ r.get('/', async (req, res, next) => {
                 resource_slug, min_plan, sort_order
            FROM course_lessons
           WHERE course_id = ANY($1::uuid[]) AND is_published = TRUE
+            AND publish_status = 'published'
           ORDER BY course_id, sort_order ASC, id ASC`, [unlocked.map(c => c.id)]);
       const byCourse = {};
       for (const l of ls) (byCourse[l.course_id] ||= []).push(l);
@@ -246,7 +247,10 @@ r.get('/:slug', async (req, res, next) => {
   try {
     const user = await currentUser(req);
     const { rows } = await pool.query(
-      `SELECT * FROM courses WHERE slug=$1 AND is_published=TRUE`, [req.params.slug]);
+      // 可见性规则（与 market.js 一致）：已发布 + 状态为 published + 定时上线时间已到
+      `SELECT * FROM courses
+        WHERE slug=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published'
+          AND (publish_at IS NULL OR publish_at <= NOW())`, [req.params.slug]);
     const c = rows[0];
     if (!c) return res.status(404).json({ error: '课程不存在或已下架' });
 
@@ -258,7 +262,7 @@ r.get('/:slug', async (req, res, next) => {
     if (!locked) {
       const { rows: ls } = await pool.query(
         `SELECT id, title, description, kind, content_url, duration, resource_slug, min_plan, sort_order
-           FROM course_lessons WHERE course_id=$1 AND is_published=TRUE
+           FROM course_lessons WHERE course_id=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published'
           ORDER BY sort_order ASC, id ASC`, [c.id]);
       lessons = ls;
       if (user) {
@@ -306,7 +310,7 @@ r.post('/:id/enroll', authRequired, async (req, res, next) => {
     }
 
     const { rows: crows } = await pool.query(
-      `SELECT id, slug, title, min_plan, price FROM courses WHERE id=$1 AND is_published=TRUE`,
+      `SELECT id, slug, title, min_plan, price FROM courses WHERE id=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published' AND (publish_at IS NULL OR publish_at <= NOW())`,
       [req.params.id]);
     const course = crows[0];
     if (!course) return res.status(404).json({ error: '课程不存在或已下架' });

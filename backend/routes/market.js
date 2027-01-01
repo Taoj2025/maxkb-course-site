@@ -67,14 +67,17 @@ r.get('/meta', async (_req, res, next) => {
   try {
     const { rows: cats } = await pool.query(
       `SELECT c.category, COUNT(*)::int AS n
-         FROM courses c WHERE c.is_published = TRUE
+         FROM courses c
+        WHERE c.is_published = TRUE AND c.publish_status = 'published'
+          AND (c.publish_at IS NULL OR c.publish_at <= NOW())
         GROUP BY c.category ORDER BY c.category`);
 
     const { rows: tags } = await pool.query(
       `SELECT t.tag, COUNT(*)::int AS n
          FROM course_tags t
          JOIN courses c ON c.id = t.course_id
-        WHERE c.is_published = TRUE
+        WHERE c.is_published = TRUE AND c.publish_status = 'published'
+          AND (c.publish_at IS NULL OR c.publish_at <= NOW())
         GROUP BY t.tag ORDER BY n DESC, t.tag LIMIT 40`);
 
     const { rows: agg } = await pool.query(
@@ -84,14 +87,14 @@ r.get('/meta', async (_req, res, next) => {
           COUNT(*) FILTER (WHERE price > 0)::int AS paid_courses,
           COALESCE(SUM(lessons_count), 0)::int AS total_lessons,
           COALESCE(MAX(price), 0)::int AS max_price
-         FROM courses WHERE is_published = TRUE`);
+         FROM courses WHERE is_published=TRUE AND publish_status='published' AND (publish_at IS NULL OR publish_at <= NOW())`);
 
     const { rows: sagg } = await pool.query(
       `SELECT COALESCE(SUM(s.sales),0)::int AS total_sales,
               COALESCE(SUM(s.views),0)::int AS total_views
          FROM course_stats s
          JOIN courses c ON c.id = s.course_id
-        WHERE c.is_published = TRUE`);
+        WHERE c.is_published = TRUE AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW())`);
 
     res.json({
       ok: true,
@@ -135,7 +138,7 @@ r.get('/courses', async (req, res, next) => {
     const { category, level, tag, plan, price, sort = 'latest', enrolled, q } = req.query;
 
     const args = [];
-    const conds = [`c.is_published = TRUE`];
+    const conds = [`c.is_published = TRUE AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW()) AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW())`];
 
     if (category && category !== 'all') { args.push(category); conds.push(`c.category = $${args.length}`); }
     if (level && level !== 'all')     { args.push(level);     conds.push(`c.level = $${args.length}`); }
@@ -263,7 +266,7 @@ r.get('/courses/:slug', async (req, res, next) => {
               COALESCE(s.rating,5.0) AS rating, COALESCE(s.rating_count,0) AS rating_count
          FROM courses c
          LEFT JOIN course_stats s ON s.course_id = c.id
-        WHERE c.slug=$1 AND c.is_published=TRUE`, [req.params.slug]);
+        WHERE c.slug=$1 AND c.is_published = TRUE AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW()) AND c.publish_status = 'published' AND (c.publish_at IS NULL OR c.publish_at <= NOW())`, [req.params.slug]);
     const c = rows[0];
     if (!c) return res.status(404).json({ error: '课程不存在或已下架' });
 
@@ -292,7 +295,7 @@ r.get('/courses/:slug', async (req, res, next) => {
     if (unlocked) {
       const { rows: ls } = await pool.query(
         `SELECT id, title, description, kind, content_url, duration, resource_slug, min_plan, sort_order
-           FROM course_lessons WHERE course_id=$1 AND is_published=TRUE
+           FROM course_lessons WHERE course_id=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published'
           ORDER BY sort_order ASC, id ASC`, [c.id]);
       lessons = ls;
 
@@ -362,7 +365,7 @@ r.post('/orders', authRequired, async (req, res, next) => {
     if (!u || u.status !== 'active') return res.status(403).json({ error: '账户不可用' });
 
     const { rows: crows } = await pool.query(
-      `SELECT id, slug, title, min_plan, price FROM courses WHERE id=$1 AND is_published=TRUE`,
+      `SELECT id, slug, title, min_plan, price FROM courses WHERE id=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published' AND (publish_at IS NULL OR publish_at <= NOW())`,
       [courseId]);
     const course = crows[0];
     if (!course) return res.status(404).json({ error: '课程不存在或已下架' });
@@ -544,7 +547,7 @@ r.post('/lessons/:id/progress', authRequired, async (req, res, next) => {
     const { completed = true } = req.body || {};
 
     const { rows: lrows } = await pool.query(
-      `SELECT id, course_id, min_plan FROM course_lessons WHERE id=$1 AND is_published=TRUE`,
+      `SELECT id, course_id, min_plan FROM course_lessons WHERE id=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published' AND (publish_at IS NULL OR publish_at <= NOW())`,
       [req.params.id]);
     const lesson = lrows[0];
     if (!lesson) return res.status(404).json({ error: '课时不存在' });
@@ -586,7 +589,7 @@ r.post('/lessons/:id/progress', authRequired, async (req, res, next) => {
          FROM course_lessons l
          LEFT JOIN lesson_progress lp
                 ON lp.lesson_id = l.id AND lp.user_id = $2
-        WHERE l.course_id = $1 AND l.is_published = TRUE`,
+        WHERE l.course_id = $1 AND l.is_published = TRUE AND l.publish_status = 'published'`,
       [lesson.course_id, u.id]);
     const total = cnt[0].total || 0;
     const done = cnt[0].done || 0;

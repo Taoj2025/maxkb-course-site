@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程管理 · 管理后台 · MaxKB FDE 教学</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="课程发布管理：草稿/定时发布/已发布/归档状态机，元信息修改，发布前检查，历史审计。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+<style>
+.cm-body { background: #F8FAFC; min-height: 100vh; padding: 24px 20px 60px; }
+.cm-wrap { max-width: 1400px; margin: 0 auto; }
+.cm-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.cm-head h1 { font-size: 21px; color: var(--ink); font-weight: 800; margin: 0; }
+.cm-head .sub { font-size: 13px; color: var(--gray); margin-top: 4px; }
+.cm-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.cm-nav a { padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.cm-nav a:hover { border-color: var(--purple); color: var(--purple-deep); }
+
+.cm-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 16px; }
+.cm-card > h3 { padding: 14px 18px; font-size: 14px; color: var(--ink); font-weight: 800; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; }
+.cm-card > h3 .hint { margin-left: auto; font-size: 11.5px; color: var(--gray); font-weight: 500; }
+.cm-pad { padding: 18px; }
+
+/* 状态徽章 */
+.cm-status { display: inline-block; padding: 3px 11px; border-radius: 20px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.cm-status.draft { background: #F1F5F9; color: #64748B; }
+.cm-status.scheduled { background: #FEF3C7; color: #B45309; }
+.cm-status.published { background: #DCFCE7; color: #15803D; }
+.cm-status.archived { background: #EDE9FE; color: #6D28D9; }
+
+/* 课程列表 */
+.cm-item { border-bottom: 1px solid var(--line); padding: 16px 18px; }
+.cm-item:last-child { border-bottom: none; }
+.cm-item:hover { background: #FCFCFD; }
+.cm-item .top { display: flex; align-items: flex-start; gap: 13px; flex-wrap: wrap; }
+.cm-item .ic { width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg,#EDE9FE,#DBEAFE);
+  display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
+.cm-item .ti { flex: 1; min-width: 200px; }
+.cm-item .ti h4 { font-size: 15.5px; color: var(--ink); font-weight: 700; margin: 0 0 4px; }
+.cm-item .ti .sub { font-size: 12.5px; color: var(--gray); line-height: 1.6; }
+.cm-item .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+.cm-item .meta .m { font-size: 11.5px; color: var(--gray); background: #F8FAFC; border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 6px; }
+.cm-item .meta .m.warn { background: #FFFBEB; color: #92400E; border-color: #FDE68A; font-weight: 700; }
+.cm-item .meta .m.ok { background: #F0FDF4; color: #15803D; border-color: #86EFAC; font-weight: 700; }
+.cm-item .acts { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+
+.cm-btn { padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  border: none; font-family: inherit; background: #F3F4F6; color: #334155; }
+.cm-btn:hover { background: #E8EAF0; }
+.cm-btn.primary { background: linear-gradient(135deg,#5B2EBF,#3B82F6); color: #fff; }
+.cm-btn.primary:hover { opacity: .92; }
+.cm-btn.ok { background: #DCFCE7; color: #15803D; }
+.cm-btn.warn { background: #FEF3C7; color: #B45309; }
+.cm-btn.danger { background: #FEE2E2; color: #B91C1C; }
+.cm-btn.sm { padding: 5px 10px; font-size: 11.5px; border-radius: 6px; }
+.cm-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 内容完备度条 */
+.cm-rate { display: flex; align-items: center; gap: 8px; }
+.cm-rate .bar { width: 90px; height: 6px; background: #E8EAF0; border-radius: 3px; overflow: hidden; }
+.cm-rate .bar i { display: block; height: 100%; border-radius: 3px; }
+.cm-rate .txt { font-size: 11.5px; color: var(--gray); font-weight: 700; }
+
+/* 检查项 */
+.cm-check { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.cm-check:last-child { border-bottom: none; }
+.cm-check .ic { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+.cm-check .ic.pass { background: #DCFCE7; color: #15803D; }
+.cm-check .ic.fail { background: #FEE2E2; color: #B91C1C; }
+.cm-check .ic.warn { background: #FEF3C7; color: #B45309; }
+.cm-check .lbl { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.cm-check .msg { font-size: 12.5px; color: var(--gray); margin-top: 2px; line-height: 1.6; }
+
+/* 表单 */
+.cm-field { margin-bottom: 14px; }
+.cm-field > label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.cm-field input, .cm-field select, .cm-field textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 13.5px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.cm-field textarea { resize: vertical; min-height: 80px; line-height: 1.7; }
+.cm-field input:focus, .cm-field select:focus, .cm-field textarea:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(91,46,191,.1); }
+.cm-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cm-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .cm-grid2, .cm-grid3 { grid-template-columns: 1fr; } }
+.cm-hint { font-size: 11.5px; color: var(--gray); margin-top: 5px; line-height: 1.55; }
+.cm-switch { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.cm-switch input { width: 16px; height: 16px; cursor: pointer; }
+
+/* 弹窗 */
+.cm-mask { position: fixed; inset: 0; background: rgba(15,23,42,.6); z-index: 950;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .22s; }
+.cm-mask.open { opacity: 1; pointer-events: auto; }
+.cm-modal { background: #fff; border-radius: 15px; max-width: 620px; width: 100%; max-height: 88vh;
+  overflow-y: auto; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
+.cm-modal-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+.cm-modal-head h3 { font-size: 17px; color: var(--ink); font-weight: 800; margin: 0; flex: 1; }
+.cm-modal-head .x { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line);
+  background: #fff; cursor: pointer; font-size: 15px; color: var(--ink-2); }
+.cm-modal-body { padding: 20px 22px; }
+.cm-modal-foot { padding: 14px 22px; border-top: 1px solid var(--line); background: #FCFCFD;
+  display: flex; gap: 9px; justify-content: flex-end; }
+
+.cm-err { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 12.5px;
+  padding: 9px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.cm-err:empty { display: none; }
+.cm-ok { background: #F0FDF4; border: 1px solid #86EFAC; color: #15803D; font-size: 12.5px;
+  padding: 9px 13px; border-radius: 8px; margin-bottom: 14px; line-height: 1.6; }
+.cm-ok:empty { display: none; }
+
+.cm-log { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0;
+  border-bottom: 1px dashed var(--line); font-size: 12.5px; align-items: center; }
+.cm-log:last-child { border-bottom: none; }
+.cm-log .ac { font-weight: 700; color: var(--ink); }
+.cm-log .meta { color: var(--gray); font-size: 11.5px; }
+.cm-empty { text-align: center; padding: 40px 20px; color: var(--gray); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="cm-body">
+  <div class="cm-wrap">
+
+    <div class="cm-head">
+      <div>
+        <h1>📋 课程管理</h1>
+        <div class="sub">修改课程信息 · 发布 / 下架 / 定时发布 · 发布前检查 · 历史审计</div>
+      </div>
+      <div class="cm-nav">
+        <a href="admin.html">← 管理后台</a>
+        <a href="admin-content.html">📚 内容编辑</a>
+        <a href="admin-track.html">📊 访问记录</a>
+        <a href="admin-orders.html">订单管理</a>
+        <a href="admin-login.html">切换账号</a>
+      </div>
+    </div>
+
+    <div class="cm-card">
+      <h3>🎓 课程列表
+        <span class="hint">
+          <select id="cm-filter" onchange="window.CM.render()" style="padding:4px 9px;border:1px solid var(--line);border-radius:6px;font-size:11.5px;font-family:inherit;">
+            <option value="all">全部状态</option>
+            <option value="published">已发布</option>
+            <option value="draft">草稿</option>
+            <option value="scheduled">待发布</option>
+            <option value="archived">已归档</option>
+          </select>
+        </span>
+      </h3>
+      <div id="cm-list"><div class="cm-empty">加载中…</div></div>
+    </div>
+
+    <div class="cm-card" id="sched-card" style="display:none;">
+      <h3>⏰ 待执行的定时任务</h3>
+      <div id="sched-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 弹窗：编辑信息 / 发布 -->
+<div class="cm-mask" id="cm-mask">
+  <div class="cm-modal">
+    <div class="cm-modal-head">
+      <h3 id="cm-modal-title">编辑</h3>
+      <button class="x" id="cm-modal-x">✕</button>
+    </div>
+    <div class="cm-modal-body" id="cm-modal-body"></div>
+    <div class="cm-modal-foot" id="cm-modal-foot"></div>
+  </div>
+</div>
+
+<div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;
+  padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:600;z-index:999;display:none;" id="cm-toast"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = { courses: [], filter: 'all', editing: null };
+  var STATUS = {
+    draft:      { label: '草稿',   icon: '📝' },
+    scheduled:  { label: '待发布', icon: '⏰' },
+    published:  { label: '已发布', icon: '✅' },
+    archived:   { label: '已归档', icon: '📦' },
+  };
+  var CAT = { course: '主课程', topic: '专题', practice: '实验', scenario: '场景实战' };
+  var LEVEL = { beginner: '入门', intermediate: '进阶', advanced: '高级' };
+  var PLAN = { free: '体验会员', standard: '标准会员', flagship: '旗舰会员' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function apiBase() { return (window.MAXKB_CONFIG || {}).API_BASE || ''; }
+  function token() { return (window.MAXKB_API_TOKEN && window.MAXKB_API_TOKEN.get()) || ''; }
+  function authHeaders() {
+    var t = token();
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  }
+  async function api(path, opts = {}) {
+    var res = await fetch(apiBase() + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    var d = await res.json().catch(function () { return {}; });
+    if (!res.ok) {
+      var e = new Error(d.error || ('HTTP ' + res.status));
+      e.payload = d;
+      throw e;
+    }
+    return d;
+  }
+  function toast(msg, kind) {
+    var el = document.getElementById('cm-toast');
+    el.textContent = msg;
+    el.style.background = kind === 'err' ? '#DC2626' : '#059669';
+    el.style.display = 'block';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.style.display = 'none'; }, 2600);
+  }
+  function fmtTime(s) {
+    if (!s) return '—';
+    try { return new Date(s).toLocaleString('zh-CN', { hour12: false }); } catch (e) { return String(s); }
+  }
+  function toLocalInput(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+           'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  async function requireAdmin() {
+    if (!token()) { location.replace('admin-login.html'); return false; }
+    try {
+      var me = await window.api.me();
+      if (!me || !me.user || me.user.role !== 'admin') {
+        window.api.logout(); location.replace('admin-login.html'); return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function load() {
+    var r = await api('/api/admin/courses/manage');
+    state.courses = r.items || [];
+    render();
+    loadSchedules();
+  }
+
+  function render() {
+    var wrap = document.getElementById('cm-list');
+    var items = state.courses.filter(function (c) {
+      return state.filter === 'all' || c.publishStatus === state.filter;
+    });
+    if (!items.length) {
+      wrap.innerHTML = '<div class="cm-empty">该状态下没有课程</div>';
+      return;
+    }
+    wrap.innerHTML = items.map(function (c) {
+      var st = STATUS[c.publishStatus] || { label: c.publishStatus, icon: '•' };
+      var rateColor = c.contentRate === 100 ? '#10B981' : (c.contentRate >= 60 ? '#F59E0B' : '#EF4444');
+      var meta = [];
+      meta.push('<span class="m">' + esc(CAT[c.category] || c.category) + '</span>');
+      meta.push('<span class="m">' + esc(LEVEL[c.level] || c.level) + '</span>');
+      meta.push('<span class="m">' + esc(PLAN[c.min_plan] || c.min_plan) + '</span>');
+      meta.push('<span class="m">' + (c.price > 0 ? '¥' + c.price : '免费') + '</span>');
+      meta.push('<span class="m">👥 ' + c.students + ' 学员</span>');
+      if (c.publishAt) meta.push('<span class="m warn">📅 ' + fmtTime(c.publishAt) + ' 上线</span>');
+      if (c.unpublishAt) meta.push('<span class="m warn">⏹ ' + fmtTime(c.unpublishAt) + ' 下线</span>');
+      if (c.publishNote) meta.push('<span class="m">📝 ' + esc(c.publishNote) + '</span>');
+
+      var acts = [];
+      acts.push('<button class="cm-btn sm" data-edit="' + esc(c.id) + '">✏️ 编辑信息</button>');
+      if (c.publishStatus !== 'published') {
+        acts.push('<button class="cm-btn sm primary" data-publish="' + esc(c.id) + '">🚀 发布</button>');
+      } else {
+        acts.push('<button class="cm-btn sm warn" data-unpublish="' + esc(c.id) + '">⏸ 下架</button>');
+      }
+      acts.push('<button class="cm-btn sm" data-schedule="' + esc(c.id) + '">⏰ 定时</button>');
+      acts.push('<button class="cm-btn sm" data-checks="' + esc(c.id) + '">✅ 发布前检查</button>');
+      acts.push('<button class="cm-btn sm" data-log="' + esc(c.id) + '">🕐 历史</button>');
+      if (c.publishStatus === 'archived') {
+        acts.push('<button class="cm-btn sm ok" data-restore="' + esc(c.id) + '">↩ 恢复</button>');
+      } else {
+        acts.push('<button class="cm-btn sm danger" data-archive="' + esc(c.id) + '">📦 归档</button>');
+      }
+      acts.push('<a class="cm-btn sm" href="admin-content.html">📚 内容</a>');
+
+      return '<div class="cm-item">' +
+        '<div class="top">' +
+          '<div class="ic">' + esc(c.icon || '📘') + '</div>' +
+          '<div class="ti"><h4>' + esc(c.title) + ' <span class="cm-status ' + esc(c.publishStatus) + '">' +
+            st.icon + ' ' + esc(st.label) + '</span></h4>' +
+            '<div class="sub">' + esc(c.subtitle || '（无副标题）') + '</div>' +
+            '<div class="meta">' + meta.join('') +
+              '<span class="m ' + (c.contentRate === 100 ? 'ok' : 'warn') + '">内容 ' +
+                c.lessonsWithContent + '/' + c.lessonsTotal + '</span>' +
+              '<span class="cm-rate"><span class="bar"><i style="width:' + c.contentRate + '%;background:' + rateColor + '"></i></span>' +
+              '<span class="txt">' + c.contentRate + '%</span></span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="acts">' + acts.join('') + '</div>' +
+      '</div>';
+    }).join('');
+
+    bindActions(wrap);
+  }
+
+  function bindActions(wrap) {
+    wrap.querySelectorAll('[data-edit]').forEach(function (b) {
+      b.addEventListener('click', function () { openEdit(b.getAttribute('data-edit')); });
+    });
+    wrap.querySelectorAll('[data-publish]').forEach(function (b) {
+      b.addEventListener('click', function () { doPublish(b.getAttribute('data-publish')); });
+    });
+    wrap.querySelectorAll('[data-unpublish]').forEach(function (b) {
+      b.addEventListener('click', function () { doUnpublish(b.getAttribute('data-unpublish')); });
+    });
+    wrap.querySelectorAll('[data-archive]').forEach(function (b) {
+      b.addEventListener('click', function () { doArchive(b.getAttribute('data-archive')); });
+    });
+    wrap.querySelectorAll('[data-restore]').forEach(function (b) {
+      b.addEventListener('click', function () { doRestore(b.getAttribute('data-restore')); });
+    });
+    wrap.querySelectorAll('[data-schedule]').forEach(function (b) {
+      b.addEventListener('click', function () { openSchedule(b.getAttribute('data-schedule')); });
+    });
+    wrap.querySelectorAll('[data-checks]').forEach(function (b) {
+      b.addEventListener('click', function () { openChecks(b.getAttribute('data-checks')); });
+    });
+    wrap.querySelectorAll('[data-log]').forEach(function (b) {
+      b.addEventListener('click', function () { openLog(b.getAttribute('data-log')); });
+    });
+  }
+
+  function findCourse(id) {
+    return state.courses.filter(function (c) { return c.id === id; })[0];
+  }
+
+  // ── 弹窗 ──
+  function openModal(title, bodyHtml, footHtml) {
+    document.getElementById('cm-modal-title').textContent = title;
+    document.getElementById('cm-modal-body').innerHTML = bodyHtml;
+    document.getElementById('cm-modal-foot').innerHTML = footHtml;
+    document.getElementById('cm-mask').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('cm-mask').classList.remove('open');
+  }
+  document.getElementById('cm-modal-x').addEventListener('click', closeModal);
+  document.getElementById('cm-mask').addEventListener('click', function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── 编辑元信息 ──
+  function openEdit(id) {
+    var c = findCourse(id);
+    if (!c) return;
+    openModal('编辑课程信息：' + c.title,
+      '<div class="cm-err" id="ed-err"></div>' +
+      '<div class="cm-field"><label>标题</label><input id="f-title" value="' + esc(c.title) + '"></div>' +
+      '<div class="cm-field"><label>副标题</label><input id="f-subtitle" value="' + esc(c.subtitle || '') + '"></div>' +
+      '<div class="cm-field"><label>课程简介</label><textarea id="f-desc">' + esc(c.description || '') + '</textarea>' +
+        '<div class="cm-hint">市场卡片与详情页会展示这段文字</div></div>' +
+      '<div class="cm-grid3">' +
+        '<div class="cm-field"><label>图标</label><input id="f-icon" value="' + esc(c.icon || '📘') + '"></div>' +
+        '<div class="cm-field"><label>分类</label><select id="f-category">' +
+          Object.keys(CAT).map(function (k) {
+            return '<option value="' + k + '"' + (c.category === k ? ' selected' : '') + '>' + CAT[k] + '</option>';
+          }).join('') + '</select></div>' +
+        '<div class="cm-field"><label>难度</label><select id="f-level">' +
+          Object.keys(LEVEL).map(function (k) {
+            return '<option value="' + k + '"' + (c.level === k ? ' selected' : '') + '>' + LEVEL[k] + '</option>';
+          }).join('') + '</select></div>' +
+      '</div>' +
+      '<div class="cm-grid3">' +
+        '<div class="cm-field"><label>可见门槛</label><select id="f-plan">' +
+          Object.keys(PLAN).map(function (k) {
+            return '<option value="' + k + '"' + (c.min_plan === k ? ' selected' : '') + '>' + PLAN[k] + '</option>';
+          }).join('') + '</select></div>' +
+        '<div class="cm-field"><label>价格（元）</label><input type="number" id="f-price" value="' + esc(c.price) + '" min="0">' +
+          '<div class="cm-hint">0 = 随会员免费；>0 走订单流程</div></div>' +
+        '<div class="cm-field"><label>排序</label><input type="number" id="f-sort" value="' + esc(c.sortOrder) + '"></div>' +
+      '</div>' +
+      '<div class="cm-field"><label>封面图地址</label><input id="f-cover" value="' + esc(c.cover_url || '') + '" placeholder="assets/images/courses/xxx.jpg">' +
+        '<div class="cm-hint">留空则用图标占位</div></div>' +
+      '<label class="cm-switch" style="margin-bottom:10px;"><input type="checkbox" id="f-public"' + (c.isPublic ? ' checked' : '') + '> 未登录也可见（公开课程）</label><br>' +
+      '<label class="cm-switch"><input type="checkbox" id="f-preview"' + (c.previewEnabled ? ' checked' : '') + '> 开启预览模式（管理员可看未发布内容）</label>',
+      '<button class="cm-btn" onclick="document.getElementById(\'cm-mask\').classList.remove(\'open\')">取消</button>' +
+      '<button class="cm-btn primary" id="ed-save">保存修改</button>');
+
+    document.getElementById('ed-save').addEventListener('click', async function () {
+      var btn = this;
+      btn.disabled = true; btn.textContent = '保存中…';
+      try {
+        await api('/api/admin/courses/manage/' + id, {
+          method: 'PUT',
+          body: {
+            title: document.getElementById('f-title').value,
+            subtitle: document.getElementById('f-subtitle').value,
+            description: document.getElementById('f-desc').value,
+            icon: document.getElementById('f-icon').value,
+            category: document.getElementById('f-category').value,
+            level: document.getElementById('f-level').value,
+            min_plan: document.getElementById('f-plan').value,
+            price: Number(document.getElementById('f-price').value),
+            sort_order: Number(document.getElementById('f-sort').value),
+            cover_url: document.getElementById('f-cover').value,
+            is_public: document.getElementById('f-public').checked,
+            preview_enabled: document.getElementById('f-preview').checked,
+          },
+        });
+        toast('✅ 已保存');
+        closeModal();
+        load();
+      } catch (e) {
+        document.getElementById('ed-err').textContent = e.message;
+        btn.disabled = false; btn.textContent = '保存修改';
+      }
+    });
+  }
+
+  // ── 发布 ──
+  async function doPublish(id) {
+    var c = findCourse(id);
+    try {
+      var checks = await api('/api/admin/courses/manage/' + id + '/checks');
+      var blocking = (checks.checks || []).filter(function (x) { return x.severity === 'error' && !x.passed; });
+      if (blocking.length) {
+        showChecks(c, checks, true);
+        return;
+      }
+      await api('/api/admin/courses/manage/' + id + '/publish', { method: 'POST', body: { action: 'publish' } });
+      toast('✅ 《' + c.title + '》已发布');
+      load();
+    } catch (e) {
+      if (e.payload && e.payload.code === 'CHECKS_FAILED') {
+        showChecks(c, e.payload, true);
+        return;
+      }
+      toast(e.message, 'err');
+    }
+  }
+
+  async function doUnpublish(id) {
+    var c = findCourse(id);
+    if (!confirm('确认下架《' + c.title + '》？\n\n下架后学员端将看不到该课程（已购学员的课程权限保留）。')) return;
+    try {
+      await api('/api/admin/courses/manage/' + id + '/publish', { method: 'POST', body: { action: 'unpublish' } });
+      toast('✅ 已下架');
+      load();
+    } catch (e) { toast(e.message, 'err'); }
+  }
+
+  async function doArchive(id) {
+    var c = findCourse(id);
+    if (!confirm('确认归档《' + c.title + '》？\n\n归档是终态，可随时恢复。')) return;
+    try {
+      await api('/api/admin/courses/manage/' + id + '/publish', { method: 'POST', body: { action: 'archive' } });
+      toast('✅ 已归档');
+      load();
+    } catch (e) { toast(e.message, 'err'); }
+  }
+
+  async function doRestore(id) {
+    try {
+      await api('/api/admin/courses/manage/' + id + '/publish', { method: 'POST', body: { action: 'restore' } });
+      toast('✅ 已恢复');
+      load();
+    } catch (e) { toast(e.message, 'err'); }
+  }
+
+  // ── 定时发布 ──
+  function openSchedule(id) {
+    var c = findCourse(id);
+    openModal('定时发布：' + c.title,
+      '<div class="cm-err" id="sch-err"></div>' +
+      '<div class="cm-field"><label>定时上线时间</label>' +
+        '<input type="datetime-local" id="f-publish-at" value="' + esc(toLocalInput(c.publishAt)) + '">' +
+        '<div class="cm-hint">留空表示只设置下架时间</div></div>' +
+      '<div class="cm-field"><label>定时下线时间</label>' +
+        '<input type="datetime-local" id="f-unpublish-at" value="' + esc(toLocalInput(c.unpublishAt)) + '">' +
+        '<div class="cm-hint">留空表示不定时下架</div></div>' +
+      '<div class="cm-field"><label>备注</label><input id="f-note" value="' + esc(c.publishNote || '') + '" placeholder="如：寒暑假课程排期"></div>' +
+      '<div class="cm-hint">定时任务每 5 分钟执行一次，由服务器自动切换。</div>',
+      '<button class="cm-btn" onclick="document.getElementById(\'cm-mask\').classList.remove(\'open\')">取消</button>' +
+      '<button class="cm-btn warn" id="sch-unschedule" style="margin-right:auto;">取消定时</button>' +
+      '<button class="cm-btn primary" id="sch-save">设置定时</button>');
+
+    document.getElementById('sch-save').addEventListener('click', async function () {
+      var pa = document.getElementById('f-publish-at').value;
+      var ua = document.getElementById('f-unpublish-at').value;
+      if (!pa && !ua) {
+        document.getElementById('sch-err').textContent = '至少设置一个时间';
+        return;
+      }
+      try {
+        await api('/api/admin/courses/manage/' + id + '/publish', {
+          method: 'POST',
+          body: {
+            action: 'schedule',
+            publishAt: pa ? new Date(pa).toISOString() : null,
+            unpublishAt: ua ? new Date(ua).toISOString() : null,
+            note: document.getElementById('f-note').value,
+          },
+        });
+        toast('✅ 定时已设置');
+        closeModal();
+        load();
+      } catch (e) {
+        document.getElementById('sch-err').textContent = e.message;
+      }
+    });
+
+    document.getElementById('sch-unschedule').addEventListener('click', async function () {
+      try {
+        await api('/api/admin/courses/manage/' + id + '/publish', { method: 'POST', body: { action: 'unschedule' } });
+        toast('✅ 已取消定时');
+        closeModal();
+        load();
+      } catch (e) {
+        document.getElementById('sch-err').textContent = e.message;
+      }
+    });
+  }
+
+  async function loadSchedules() {
+    try {
+      var r = await api('/api/admin/courses/manage/schedules');
+      var items = r.items || [];
+      var card = document.getElementById('sched-card');
+      if (!items.length) { card.style.display = 'none'; return; }
+      card.style.display = '';
+      document.getElementById('sched-list').innerHTML = items.map(function (s) {
+        return '<div class="cm-item" style="padding:13px 18px;">' +
+          '<div class="top"><div class="ti">' +
+            '<h4 style="font-size:13.5px;">' + (s.action === 'publish' ? '🚀 上线' : '⏹ 下线') +
+              ' · ' + esc(s.course_title) + '</h4>' +
+            '<div class="sub">执行时间 ' + esc(fmtTime(s.run_at)) + ' · 创建人 ' + esc(s.created_by || '—') + '</div>' +
+          '</div>' +
+          '<button class="cm-btn sm danger" data-cancel-sched="' + esc(s.id) + '">取消</button>' +
+          '</div></div>';
+      }).join('');
+      document.querySelectorAll('[data-cancel-sched]').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          try {
+            await api('/api/admin/courses/manage/schedules/' + b.getAttribute('data-cancel-sched'), { method: 'DELETE' });
+            toast('✅ 已取消');
+            load();
+          } catch (e) { toast(e.message, 'err'); }
+        });
+      });
+    } catch (e) { /* ignore */ }
+  }
+
+  // ── 发布前检查 ──
+  async function openChecks(id) {
+    var c = findCourse(id);
+    try {
+      var r = await api('/api/admin/courses/manage/' + id + '/checks');
+      showChecks(c, r, false);
+    } catch (e) { toast(e.message, 'err'); }
+  }
+
+  function showChecks(c, data, isPublishFlow) {
+    var checks = data.checks || [];
+    openModal('发布前检查：' + c.title,
+      '<div class="cm-err" id="ck-err">' + (isPublishFlow ? '有阻断项，暂不能发布。补齐后可再次点击发布，或使用强制发布。' : '') + '</div>' +
+      checks.map(function (x) {
+        var cls = x.passed ? 'pass' : (x.severity === 'error' ? 'fail' : 'warn');
+        var ic = x.passed ? '✓' : (x.severity === 'error' ? '✕' : '!');
+        return '<div class="cm-check"><div class="ic ' + cls + '">' + ic + '</div>' +
+          '<div><div class="lbl">' + esc(x.label) + '</div>' +
+          '<div class="msg">' + esc(x.message) + '</div></div></div>';
+      }).join(''),
+      '<button class="cm-btn" onclick="document.getElementById(\'cm-mask\').classList.remove(\'open\')">关闭</button>' +
+      (isPublishFlow && data.canPublish === false
+        ? '<button class="cm-btn danger" id="ck-force">强制发布</button>'
+        : (data.canPublish ? '<button class="cm-btn primary" id="ck-pub">立即发布</button>' : '')));
+
+    var fp = document.getElementById('ck-force');
+    if (fp) fp.addEventListener('click', async function () {
+      try {
+        await api('/api/admin/courses/manage/' + c.id + '/publish', { method: 'POST', body: { action: 'publish', force: true } });
+        toast('✅ 已强制发布');
+        closeModal();
+        load();
+      } catch (e) { toast(e.message, 'err'); }
+    });
+
+    var pub = document.getElementById('ck-pub');
+    if (pub) pub.addEventListener('click', function () { closeModal(); doPublish(c.id); });
+  }
+
+  // ── 发布历史 ──
+  async function openLog(id) {
+    var c = findCourse(id);
+    try {
+      var r = await api('/api/admin/courses/manage/' + id + '/logs');
+      var items = r.items || [];
+      var ACTION = {
+        publish: '🚀 发布', unpublish: '⏸ 下架', schedule: '⏰ 设置定时',
+        unschedule: '✖ 取消定时', archive: '📦 归档', restore: '↩ 恢复',
+        draft: '📝 转草稿', update_meta: '✏️ 修改信息',
+        auto_publish: '⏰ 自动上线', auto_unpublish: '⏰ 自动下线',
+      };
+      openModal('发布历史：' + c.title,
+        items.length ? items.map(function (l) {
+          var det = l.detail && Object.keys(l.detail).length
+            ? ' ' + esc(JSON.stringify(l.detail).slice(0, 120)) : '';
+          return '<div class="cm-log">' +
+            '<div><span class="ac">' + esc(ACTION[l.action] || l.action) + '</span>' +
+            (l.from_status || l.to_status ? '<span class="meta"> ' + esc(l.from_status || '') + ' → ' + esc(l.to_status || '') + '</span>' : '') +
+            '<div class="meta">' + esc(fmtTime(l.created_at)) + ' · ' + esc(l.operator || '—') + '</div></div>' +
+            '<div class="meta">' + det + '</div></div>';
+        }).join('') : '<div class="cm-empty">还没有发布记录</div>',
+        '<button class="cm-btn" onclick="document.getElementById(\'cm-mask\').classList.remove(\'open\')">关闭</button>');
+    } catch (e) { toast(e.message, 'err'); }
+  }
+
+  document.getElementById('cm-filter').addEventListener('change', function (e) {
+    state.filter = e.target.value;
+    render();
+  });
+
+  window.CM = { render: render, load: load };
+
+  (async function init() {
+    if (!await requireAdmin()) return;
+    try { await load(); }
+    catch (e) {
+      document.getElementById('cm-list').innerHTML =
+        '<div class="cm-empty" style="color:#DC2626;">加载失败：' + esc(e.message) + '</div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

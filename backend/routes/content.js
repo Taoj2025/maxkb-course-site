@@ -159,7 +159,7 @@ r.get('/lesson/:lessonId', async (req, res, next) => {
               c.slug AS course_slug, c.title AS course_title
          FROM course_lessons l
          JOIN courses c ON c.id = l.course_id
-        WHERE l.id = $1 AND l.is_published = TRUE`, [req.params.lessonId]);
+        WHERE l.id = $1 AND l.is_published = TRUE AND l.publish_status = 'published'`, [req.params.lessonId]);
     const lesson = lrows[0];
     if (!lesson) return res.status(404).json({ error: '课时不存在' });
 
@@ -236,7 +236,10 @@ r.get('/course/:slug', async (req, res, next) => {
   try {
     const user = await currentUser(req);
     const { rows: crows } = await pool.query(
-      `SELECT id, title, min_plan, price FROM courses WHERE slug=$1 AND is_published=TRUE`,
+      // 可见性规则（与 market.js 一致）：已发布 + 状态为 published + 定时上线时间已到
+      `SELECT id, title, min_plan, price FROM courses
+        WHERE slug=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published'
+          AND (publish_at IS NULL OR publish_at <= NOW())`,
       [req.params.slug]);
     const course = crows[0];
     if (!course) return res.status(404).json({ error: '课程不存在' });
@@ -259,7 +262,7 @@ r.get('/course/:slug', async (req, res, next) => {
               c.content_type, c.content_body, c.content_json, c.estimated_minutes
          FROM course_lessons l
          LEFT JOIN course_lesson_contents c ON c.lesson_id = l.id
-        WHERE l.course_id=$1 AND l.is_published=TRUE
+        WHERE l.course_id=$1 AND l.is_published = TRUE AND l.publish_status = 'published' AND l.publish_status='published'
         ORDER BY l.sort_order ASC, l.id ASC`, [course.id]);
 
     // 进度
@@ -308,7 +311,7 @@ r.post('/lesson/:lessonId/progress', authRequired, async (req, res, next) => {
   try {
     const { completed = true } = req.body || {};
     const { rows: lrows } = await pool.query(
-      `SELECT id, course_id FROM course_lessons WHERE id=$1 AND is_published=TRUE`,
+      `SELECT id, course_id FROM course_lessons WHERE id=$1 AND is_published=TRUE AND publish_status='published' AND publish_status='published' AND (publish_at IS NULL OR publish_at <= NOW())`,
       [req.params.lessonId]);
     const lesson = lrows[0];
     if (!lesson) return res.status(404).json({ error: '课时不存在' });
@@ -329,7 +332,7 @@ r.post('/lesson/:lessonId/progress', authRequired, async (req, res, next) => {
       `SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE lp.completed)::int AS done
          FROM course_lessons l
          LEFT JOIN lesson_progress lp ON lp.lesson_id=l.id AND lp.user_id=$2
-        WHERE l.course_id=$1 AND l.is_published=TRUE`,
+        WHERE l.course_id=$1 AND l.is_published = TRUE AND l.publish_status = 'published' AND l.publish_status='published'`,
       [lesson.course_id, req.user.sub]);
     const total = cnt[0].total || 0;
     const done = cnt[0].done || 0;
