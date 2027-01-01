@@ -340,6 +340,7 @@
     initContactForm();
     initSmoothScroll();
     initFaqAccordion();
+    initServiceCards();
     initHamburger();
     initNavDropdowns();
     initScrollTools();
@@ -386,14 +387,77 @@
 
   // ============ FAQ Accordion 切换 ============
   function initFaqAccordion() {
-    document.querySelectorAll('.faq-accordion .faq-q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const wasOpen = item.classList.contains('open');
-        // 关闭其他
-        document.querySelectorAll('.faq-accordion .faq-item.open').forEach(el => el.classList.remove('open'));
-        // 切换当前
-        if (!wasOpen) item.classList.add('open');
+    // ⚠️ 2027-01-01 修：原来这里写的是 '.faq-accordion .faq-q'，
+    //    但 faq.html 的结构里**没有 .faq-accordion 这一层容器**
+    //    （.faq-item 直接挂在无 class 的 div 下）→ 选择器匹配不到任何元素，
+    //    这段代码从来没执行过。faq.html 自己又写了一份内联处理器兜着，
+    //    于是全站有两套实现，且内联那份没有无障碍支持。
+    //    现在统一到这一份：删掉内联实现，选择器改成不带前缀。
+    const qs = document.querySelectorAll('.faq-q');
+    if (!qs.length) return;
+
+    // 补无障碍：.faq-q 是 div，键盘不可聚焦，也没有 aria-expanded
+    qs.forEach(btn => {
+      if (!btn.hasAttribute('role')) btn.setAttribute('role', 'button');
+      if (!btn.hasAttribute('tabindex')) btn.setAttribute('tabindex', '0');
+      const item = btn.closest('.faq-item');
+      if (item) btn.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
+    });
+
+    function toggle(btn) {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const wasOpen = item.classList.contains('open');
+      // 一次只开一个
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        const q = el.querySelector('.faq-q');
+        if (q) q.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    qs.forEach(btn => {
+      btn.addEventListener('click', () => toggle(btn));
+      // 键盘可达：Enter / Space 与按钮一致
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle(btn);
+        }
+      });
+    });
+  }
+
+  // ============ 企业服务卡片：点击展开明细 ============
+  // 2027-01-01 新增。四张服务卡（定制培训 / 私有部署 / 系统集成 / 技术咨询）
+  // 原本把交付清单和报价全部平铺展开 —— 四张卡并排时每张 5~6 行，
+  // 扫读成本很高，客户比价时反而找不到关键数字。
+  // 改成「摘要 + 点击展开明细」，展开后仍是一张完整的卡片。
+  function initServiceCards() {
+    const btns = document.querySelectorAll('.service-more-btn');
+    if (!btns.length) return;
+
+    function toggle(btn) {
+      const card = btn.closest('.service-card');
+      if (!card) return;
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();     // 卡片整体以后可能也会绑跳转，别互相打架
+        toggle(btn);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle(btn);
+        }
       });
     });
   }

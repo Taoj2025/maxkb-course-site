@@ -75,6 +75,25 @@
 .service-card ul li::before {
   content: '✓'; color: #34D399; font-weight: bold; flex-shrink: 0;
 }
+/* 卡片点击展开明细（2027-01-01）——
+   四张服务卡原本把清单和价格全部平铺展开，信息密度过高、扫读成本大。
+   改成「摘要 + 点击展开明细」：默认只看标题与一句说明，
+   想比价的再点开看交付项与报价。 */
+.service-more-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: none; cursor: pointer;
+  color: var(--purple-deep); font-size: 14px; font-weight: 700;
+  font-family: inherit; padding: 8px 0 4px; margin-bottom: 2px;
+  border-bottom: 1px solid transparent; transition: all .2s;
+}
+.service-more-btn:hover { color: var(--blue-deep); }
+.service-more-btn .caret { transition: transform .28s ease; display: inline-block; }
+.service-card.open .service-more-btn .caret { transform: rotate(180deg); }
+.service-more {
+  max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height .38s ease, opacity .28s ease;
+}
+.service-card.open .service-more { max-height: 620px; opacity: 1; }
 .service-card .price-tag {
   display: inline-block; padding: 6px 14px; border-radius: 8px;
   background: linear-gradient(135deg, #FCD34D, #F59E0B);
@@ -249,52 +268,64 @@
       <div class="service-icon">🎓</div>
       <h3>定制培训</h3>
       <p class="desc">面向企业 AI 团队的实战培训，覆盖 MaxKB 架构、应用开发、生产化部署。</p>
-      <ul>
+      <button class="service-more-btn" type="button" aria-expanded="false" aria-controls="svc-1-more">查看服务详情 <span class="caret">▾</span></button>
+      <div class="service-more" id="svc-1-more">
+        <ul>
         <li>1-3 天企业内训</li>
         <li>线上 / 线下灵活选择</li>
         <li>课后 30 天答疑群</li>
         <li>赠送全套课件源码</li>
       </ul>
       <span class="price-tag">联系获取报价</span>
+      </div>
     </div>
 
     <div class="service-card">
       <div class="service-icon">🏗️</div>
       <h3>私有部署</h3>
       <p class="desc">提供 MaxKB 全栈私有化部署，支持离线 / 局域网 / 国产化环境。</p>
-      <ul>
+      <button class="service-more-btn" type="button" aria-expanded="false" aria-controls="svc-2-more">查看服务详情 <span class="caret">▾</span></button>
+      <div class="service-more" id="svc-2-more">
+        <ul>
         <li>单机 / 集群 / K8s</li>
         <li>国产 CPU + OS 适配</li>
         <li>数据全程不出网</li>
         <li>1 年远程技术支持</li>
       </ul>
       <span class="price-tag">联系获取报价</span>
+      </div>
     </div>
 
     <div class="service-card">
       <div class="service-icon">🔌</div>
       <h3>系统集成</h3>
       <p class="desc">把 MaxKB 接入您现有 OA / 客服 / 工单 / IM 系统，对接企业知识源。</p>
-      <ul>
+      <button class="service-more-btn" type="button" aria-expanded="false" aria-controls="svc-3-more">查看服务详情 <span class="caret">▾</span></button>
+      <div class="service-more" id="svc-3-more">
+        <ul>
         <li>对接钉钉 / 企微 / 飞书</li>
         <li>对接 Confluence / Notion / Wiki</li>
         <li>对接 CRM / 工单系统</li>
         <li>API + Webhook 全开放</li>
       </ul>
       <span class="price-tag">联系获取报价</span>
+      </div>
     </div>
 
     <div class="service-card">
       <div class="service-icon">💼</div>
       <h3>技术咨询</h3>
       <p class="desc">小陶老师 1v1 咨询，按小时付费，解决您具体的架构 / 选型 / 落地问题。</p>
-      <ul>
+      <button class="service-more-btn" type="button" aria-expanded="false" aria-controls="svc-4-more">查看服务详情 <span class="caret">▾</span></button>
+      <div class="service-more" id="svc-4-more">
+        <ul>
         <li>1v1 视频会议</li>
         <li>48 小时内回复</li>
         <li>提供书面方案</li>
         <li>可累计抵扣项目款</li>
       </ul>
       <span class="price-tag">联系获取报价</span>
+      </div>
     </div>
   </div>
 </section>

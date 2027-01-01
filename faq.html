@@ -226,13 +226,6 @@
 <script src="assets/js/markdown.js"></script>
 <script src="assets/js/membership.js"></script>
 <script>
-// FAQ 折叠
-document.querySelectorAll('.faq-q').forEach(q => {
-  q.addEventListener('click', () => {
-    q.parentElement.classList.toggle('open');
-  });
-});
-
 // 顶部状态条
 function updateTopStatusBar() {
   const bar = document.getElementById('top-status-bar');
