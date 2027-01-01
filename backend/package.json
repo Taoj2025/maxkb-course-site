@@ -30,7 +30,8 @@
     "db:seed:deep-learning-lessons": "node scripts/run-sql.js db/seed-deep-learning-lessons.sql",
     "db:seed:lesson-content": "node scripts/run-sql.js db/seed-lesson-content.sql",
     "db:seed:lesson-content:all": "node scripts/run-sql.js db/seed-lesson-content-all.sql",
-    "db:seed:lesson-content:od": "node scripts/run-sql.js db/seed-lesson-content-od.sql"
+    "db:seed:lesson-content:od": "node scripts/run-sql.js db/seed-lesson-content-od.sql",
+    "db:seed:workbuddy": "node scripts/run-sql.js db/seed-workbuddy-lessons.sql"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

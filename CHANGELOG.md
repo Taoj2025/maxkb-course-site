@@ -1,5 +1,36 @@
 # MaxKB 课程站 · Changelog
 
+## [v3.5.0] - 2027-01-01 - 新增《WorkBuddy 办公智能化》专题课
+
+### Added
+- 💼 **《WorkBuddy 办公智能化》**（`workbuddy-office`，¥299 / 标准会员起）
+  - 腾讯 WorkBuddy 是「全场景职场 AI 智能体桌面工作台」：一句话下达任务，
+    AI 自主规划并执行，交付可验收成果（文档 / 表格 / PPT / 报告）
+  - **9 章 + 10600 字正文**：产品定位 → 工作台上手与四种模式 → 自主多步执行与
+    提示词四要件 → 多模态交付 → 技能中心沉淀 Skill → 连接器与资料库 →
+    定时任务自动化 → 企业级安全与托管智能体 → 4 大实战场景
+  - **4 大实战场景**：周报汇报自动化 / 售前方案 / 招聘筛选 / 经营数据分析，
+    每个都给需求、做法与验收指标；附 10 条通用避坑清单
+  - 7 个市场标签、课程统计、封面图与介绍视频位
+- 🎨 封面图 `assets/images/courses/workbuddy.jpg`（新增办公文档流转 motif，
+  `gen_course_covers.py` 的输出目录改为可用 `COURSE_COVER_OUT` 覆盖，
+  本地与服务器都能生成）
+- 🔗 导航「专题模块」与页脚「专题与资源」新增入口，落点为学习页课程预览
+  （`learn.html?course=workbuddy-office`）—— 游客看到目录与解锁入口
+- 🗄️ `db/seed:workbuddy` 纳入 `prod-deploy.sh`（数据缺失时才灌，
+  不覆盖后台改过的内容）
+
+### Fixed
+- 🐛 播种 SQL 两处踩坑（都写进了注释）：
+  - PostgreSQL 的 VALUES 列表**最后一行不能带尾逗号**，带了报
+    `syntax error at or near ")"`
+  - 普通 `JOIN (VALUES ...) AS v(cols)` 在 PostgreSQL 里是语法错误
+    （报 `syntax error at or near "WHERE"`），`CROSS JOIN` 能过但那是笛卡尔积，
+    会让 `ON CONFLICT DO UPDATE` 撞上 "cannot affect row a second time"。
+    最终形态：带列名的 VALUES 放进 CTE，再用普通 JOIN 按 sort_order 一一对上
+
+---
+
 ## [v3.4.0] - 2027-01-01 - 商业化平台化 🎉
 
 ### Added

@@ -6,17 +6,31 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = '/var/www/maxkb-course-site/assets/images/courses'
+# 输出目录：默认服务器路径，本地跑时用环境变量覆盖
+# （Windows 上没有 /var/www，本地要能生成预览图）
+OUT = os.environ.get('COURSE_COVER_OUT', '/var/www/maxkb-course-site/assets/images/courses')
 os.makedirs(OUT, exist_ok=True)
+
+# 字体候选：服务器是 Linux 字体路径，本地是 Windows 字体路径
+# （只在本机生成时用得上 —— 服务器上有 Noto CJK 兜底）
+_LOCAL_FONTS = [
+    'C:/Windows/Fonts/msyhbd.ttc',
+    'C:/Windows/Fonts/msyh.ttc',
+    'C:/Windows/Fonts/simhei.ttf',
+]
 
 W, H = 800, 450
 
 FONT_CANDIDATES = [
+    ('C:/Windows/Fonts/msyhbd.ttc', 0),
+    ('C:/Windows/Fonts/simhei.ttf', 0),
     ('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', 2),
     ('/usr/share/fonts/truetype/wqy/wqy-microhei.ttc', 0),
     ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 0),
 ]
 FONT_REG = [
+    ('C:/Windows/Fonts/msyh.ttc', 0),
+    ('C:/Windows/Fonts/simhei.ttf', 0),
     ('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 2),
     ('/usr/share/fonts/truetype/wqy/wqy-microhei.ttc', 0),
     ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 0),
@@ -159,6 +173,35 @@ def motif_flow(d):
     nodes(d, [(130, 335), (200, 285), (270, 350)], (255, 255, 255, 38), 5)
 
 
+def motif_office(d):
+    """办公文档流转 motif —— WorkBuddy 办公智能化
+
+    三张叠放的文档（带文字行）+ 一条流向下一个产物的箭头，
+    右上角一个对勾表示「任务已交付」。
+    """
+    # 叠放的三张文档
+    for i, (x, y) in enumerate([(556, 96), (578, 118), (600, 140)]):
+        d.rounded_rectangle([x, y, x + 96, y + 126], radius=8,
+                            fill=(255, 255, 255, 30 + i * 12),
+                            outline=(255, 255, 255, 80 + i * 25), width=2)
+        # 文档里的文字行
+        for ln in range(4):
+            w = 64 if ln % 2 == 0 else 44
+            d.line([x + 12, y + 20 + ln * 18, x + 12 + w, y + 20 + ln * 18],
+                   fill=(255, 255, 255, 70), width=3)
+    # 交付对勾
+    d.line([676, 108, 692, 126], fill=(255, 255, 255, 190), width=5)
+    d.line([692, 126, 722, 88], fill=(255, 255, 255, 190), width=5)
+    # ⚠️ 这里原本画了一排「任务流小方块」，但它落在标题基线区间内
+    #    （标题画在 H-172，54px 字高，正好压住右端的「化」字）——
+    #    截图才发现的。改成画在文档堆左侧，不与标题抢位置。
+    for i in range(3):
+        by = 108 + i * 56
+        d.rounded_rectangle([520, by, 544, by + 24], radius=5,
+                            fill=(255, 255, 255, 30), outline=(255, 255, 255, 80), width=2)
+    nodes(d, [(135, 340), (205, 296), (275, 352)], (255, 255, 255, 38), 5)
+
+
 def motif_scenes(d):
     """场景矩阵 motif —— 企业场景包"""
     for r in range(3):
@@ -184,3 +227,8 @@ build('maxkb-fde.jpg', (30, 41, 59), (59, 46, 191),
 build('enterprise-scenarios.jpg', (124, 45, 18), (194, 65, 12),
       '5 大企业场景实战包', '金融 · 制造 · 医疗 · 政务 · 教育',
       '场景实战', motif_scenes)
+
+# WorkBuddy 办公智能化 —— 腾讯云蓝紫调（与 WorkBuddy 品牌色一致）
+build('workbuddy.jpg', (14, 39, 92), (79, 70, 229),
+      'WorkBuddy 办公智能化', '一句话下达任务 · AI 自主规划交付成果',
+      'AI 办公专题', motif_office)

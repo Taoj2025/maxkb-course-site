@@ -219,6 +219,10 @@ seed_once "db:seed:lesson-content:od" "目标检测课时正文" \
      join courses c on c.id = l.course_id
     where c.slug = 'object-detection-special'"
 
+seed_once "db:seed:workbuddy" "WorkBuddy 办公智能化课程" \
+  "select count(*) from course_lessons l join courses c on c.id = l.course_id
+    where c.slug = 'workbuddy-office'"
+
 # 文章表以 articles.json 为准做全量对齐 —— 内容机器人每天往清单里加文章，
 # 不同步的话 /api/articles 会一直返回旧列表，首页资讯点进去全是 404。
 log "同步文章清单到数据库…"
