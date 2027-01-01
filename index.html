@@ -155,29 +155,7 @@
       <span class="proof-item">⏱️ <b>54 学时</b> 深度学习模块</span>
     </div>
 
-    <div class="hero-stats">
-      <div class="stat-card fade-in-delay-1">
-        <div class="stat-num">60+</div>
-        <div class="stat-label">PPT 教学页</div>
-      </div>
-      <div class="stat-card fade-in-delay-2">
-        <div class="stat-num">9 章</div>
-        <div class="stat-label">讲义章节</div>
-      </div>
-      <div class="stat-card fade-in-delay-2">
-        <div class="stat-num">5 大</div>
-        <div class="stat-label">企业场景</div>
-      </div>
-      <div class="stat-card fade-in-delay-3">
-        <div class="stat-num">18h</div>
-        <div class="stat-label">课时</div>
-      </div>
-      <div class="stat-card fade-in-delay-3">
-        <div class="stat-num">3 档</div>
-        <div class="stat-label">会员套餐</div>
-      </div>
-    </div>
-  </div>
+</div>
 </section>
 
 <!-- ============ 商业化数据大字报 ============ -->
@@ -292,7 +270,22 @@
   .hs-dot.active{width:22px;border-radius:5px;background:linear-gradient(135deg,#5B2EBF,#3B82F6);}
   .hs-dot:hover{background:#94A3B8;}
   .hs-dot.active:hover{background:linear-gradient(135deg,#5B2EBF,#3B82F6);}
-  .hs-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:14px;}
+  /* 空态 / 错误态 —— 原来只有一行灰字浮在 340px 的白盒中间，
+     看起来像加载坏了。现在做成「有设计过的空状态」：
+     虚线框 + 图标 + 说明 + 去课程市场的出口。 */
+  .hs-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:10px;color:var(--gray);font-size:14px;text-align:center;padding:24px;
+    background:linear-gradient(180deg,#FAFAFC,#F4F5F8);}
+  .hs-empty .ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:24px;background:#fff;border:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(15,23,42,.07);}
+  .hs-empty b{font-size:16px;font-weight:700;color:var(--ink);}
+  .hs-empty span{font-size:13px;color:var(--gray);max-width:420px;line-height:1.7;}
+  .hs-empty a{margin-top:4px;display:inline-flex;align-items:center;gap:6px;
+    padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;
+    background:#fff;border:1px solid var(--line);color:var(--purple-deep);
+    text-decoration:none;transition:all .2s;}
+  .hs-empty a:hover{border-color:#D8CCF5;background:#F5F3FF;}
   #hs-prev:hover,#hs-next:hover{border-color:var(--purple);color:var(--purple-deep);transform:scale(1.08);}
   @media (max-width:900px){
     .hs-track{height:auto;min-height:420px;}

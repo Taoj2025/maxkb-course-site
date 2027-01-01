@@ -35,7 +35,14 @@
   --warning: #D97706;         /* 中间态 / 注意 */
   --orange: #F59E0B;          /* 橙（角标 / 渐变端点） */
   --indigo-deep: #1E1B4B;     /* 深色分区的渐变起点 */
+  --indigo-mid: #312E81;      /* 深色分区渐变中段 */
+  --teal: #0D9488;            /* 深色分区渐变末段（青） */
   --muted-icon: #CBD5E1;      /* 灰叉（对比表里的 ✕） */
+  /* 旧别名：faq / user / admin 三页的内联样式一直在用 var(--dark-gray)，
+     但全站从来没定义过 —— CSS 变量未定义时整条声明会被丢弃，
+     所以这几处的正文颜色一直是「继承来的」而非设计值。
+     这里补成与 --ink-2 同值（次级正文色），行为不突变但变回有意为之。 */
+  --dark-gray: #334155;
   --radius: 14px;
   --shadow-sm: 0 2px 10px rgba(15, 23, 42, .05);
   --shadow-md: 0 10px 30px rgba(15, 23, 42, .08);
@@ -73,6 +80,14 @@ a:hover { color: var(--blue-deep); }
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--gray-light);
   padding: 12px 0;
+  transition: box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+/* 滚动后的导航：商业站的通行做法 —— 背景更实、底部投影更明显，
+   让导航与正文分层（否则内容从导航下滑过时像「糊」在一起） */
+.navbar.scrolled {
+  background: rgba(255,255,255,.985);
+  border-bottom-color: var(--line);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, .08);
 }
 .nav-container {
   max-width: 1280px; margin: 0 auto;
@@ -191,7 +206,12 @@ a:hover { color: var(--blue-deep); }
   /* 减去导航占的高度，首屏正好是一屏，不多不少 */
   min-height: calc(100vh - var(--nav-h) - var(--status-h));
   display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--indigo-mid) 50%, var(--purple-deep) 100%);
+  /* 三层叠：细网格纹理 + 主体渐变。
+     原来只有一层渐变，大屏上显得平；商业 AI 站的常见做法是叠一层低透明度网格。 */
+  background:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 46px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 46px 100%,
+    linear-gradient(135deg, var(--indigo-deep) 0%, var(--indigo-mid) 50%, var(--purple-deep) 100%);
   color: white;
   position: relative;
   padding: 90px 32px 60px;
@@ -612,6 +632,11 @@ section {
   color: #fff;
   font-size: 13px;
   padding: 10px 24px;
+  /* 满幅：背景色要铺到屏幕两边。
+     全局 section{max-width:1280px; margin:0 auto} 会把 section 压成内嵌居中，
+     这条信任条与满幅 hero 上下相接时左右会露出白边（像贴歪了）。
+     内容仍由 justify-content:center 居中，不受影响。 */
+  max-width: 100%;
   display: flex; gap: 28px; flex-wrap: wrap;
   justify-content: center; align-items: center;
   border-bottom: 1px solid rgba(255,255,255,0.1);
@@ -624,11 +649,23 @@ section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 32px;
-  padding: 64px 32px;
+  /* 满幅 + 内容仍按 1280 居中（左右用 padding 补，
+     免得再套一层 div —— 与 .figure-band 的范式一致） */
+  max-width: 100%;
+  padding: 64px max(32px, calc((100% - 1280px) / 2));
   background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--purple-deep) 60%, var(--blue) 100%);
   color: #fff;
   text-align: center;
+  position: relative;
 }
+/* 网格纹理 —— 给深色底一点「技术感」，纯渐变在大屏上偏平 */
+.stat-mega::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 48px 100%;
+}
+.stat-mega > * { position: relative; z-index: 1; }
 .stat-mega .stat-item .num {
   font-size: 56px; font-weight: 900; line-height: 1;
   background: linear-gradient(135deg, #FCD34D, #fff);

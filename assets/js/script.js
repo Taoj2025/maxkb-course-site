@@ -469,6 +469,7 @@
   function initScrollTools() {
     const bar = document.getElementById('scroll-progress');
     const top = document.getElementById('to-top');
+    const nav = document.getElementById('site-nav');
 
     function onScroll() {
       const doc = document.documentElement;
@@ -476,6 +477,8 @@
       const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
       if (bar) bar.style.width = pct + '%';
       if (top) top.classList.toggle('show', window.scrollY > 420);
+      // 导航滚动态：滚动后加投影，与正文分层（商业站通行做法）
+      if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });

@@ -89,7 +89,7 @@
   function slideHtml(s, i) {
     var cover = s.cover
       ? '<img src="' + esc(s.cover) + '" alt="' + esc(s.title) + '" loading="lazy" ' +
-        'onerror="this.style.display=\\'none\\'">'
+        'onerror="this.style.display=\'none\'"'
       : '';
     var videoTag = s.video
       ? '<div class="hs-video-flag">🎬 有介绍视频</div>'
@@ -132,7 +132,7 @@
     var box = document.getElementById('hs-track');
     if (!box) return;
     if (!state.slides.length) {
-      box.innerHTML = '<div class="hs-empty">加载中…</div>';
+      box.innerHTML = '<div class="hs-empty"><div class="ic">⏳</div><b>正在加载课程…</b></div>';
       return;
     }
     box.innerHTML = state.slides.map(slideHtml).join('');
@@ -230,7 +230,12 @@
       var d = await res.json();
       if (!d.ok || !d.items || !d.items.length) {
         document.getElementById('hs-track').innerHTML =
-          '<div class="hs-empty">暂无课程</div>';
+          '<div class="hs-empty">' +
+            '<div class="ic">🗂</div>' +
+            '<b>课程市场还没有上架课程</b>' +
+            '<span>在后台「课程管理」里发布课程后，这里会立刻同步显示。</span>' +
+            '<a href="market.html">打开课程市场 →</a>' +
+          '</div>';
         return;
       }
       state.slides = await buildSlides(d.items);
@@ -238,7 +243,16 @@
       bindEvents();
     } catch (e) {
       var t = document.getElementById('hs-track');
-      if (t) t.innerHTML = '<div class="hs-empty">课程加载失败</div>';
+      if (t) {
+        t.innerHTML =
+          '<div class="hs-empty">' +
+            '<div class="ic">📚</div>' +
+            '<b>课程列表暂时加载不出来</b>' +
+            '<span>接口暂时没有响应，或者网络被拦了一下。课程市场本身是好的，' +
+              '可以直接过去挑。</span>' +
+            '<a href="market.html">前往课程市场 →</a>' +
+          '</div>';
+      }
     }
   }
 
