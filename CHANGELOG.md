@@ -61,6 +61,11 @@
 - 🟡 全站静态文案没跟上课程矩阵：首页课程市场入口、课程中心简介与 FAQ、
   会员权益表、关于页课程矩阵、课程大纲扩展专题，均未包含新开的两门课
 
+- ⚠️ **Vercel 备用线暂缓**：当天 Vercel Hobby 的日部署配额（100 次/天，团队共用）已被
+  内容机器人的自动部署打满，CLI 部署报 `api-deployments-free-per-day`。
+  源站主线（taotaoedu.ltd）已全部更新；Vercel 线等配额重置后跑一次
+  `vercel --prod` + `npm run deploy:alias` 即可补齐（详见 VERCEL-DEPLOY.md）
+
 ---
 ## [v3.5.0] - 2027-01-01 - 新增《WorkBuddy 办公智能化》专题课
 
