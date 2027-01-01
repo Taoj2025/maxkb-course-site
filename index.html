@@ -225,6 +225,85 @@
   </div>
 </section>
 
+<!-- ============ 课程动态展示（自动轮播） ============ -->
+<section id="hs-showcase" style="max-width:1200px; margin:56px auto 0; padding:0 32px;">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;">
+    <div>
+      <span style="display:inline-block;background:linear-gradient(135deg,#5B2EBF,#3B82F6);color:#fff;
+        padding:4px 13px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:9px;">🌀 动态展示</span>
+      <h2 class="section-title" style="margin:0;">热门课程 <span class="highlight">循环推荐</span></h2>
+      <p style="color:var(--gray);font-size:14px;margin:8px 0 0;line-height:1.7;">
+        内容实时同步自课程后台 —— 后台新增或修改课程，这里立即可见。
+      </p>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;">
+      <button id="hs-prev" aria-label="上一张"
+        style="width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;
+        cursor:pointer;font-size:15px;color:var(--ink-2);transition:all .2s;">‹</button>
+      <button id="hs-next" aria-label="下一张"
+        style="width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;
+        cursor:pointer;font-size:15px;color:var(--ink-2);transition:all .2s;">›</button>
+      <div id="hs-dots" style="display:flex;gap:6px;align-items:center;margin-left:6px;"></div>
+    </div>
+  </div>
+
+  <div id="hs-track" class="hs-track" aria-live="polite" aria-atomic="false">
+    <div class="hs-empty">加载中…</div>
+  </div>
+  <div id="hs-live" class="sr-only" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);"></div>
+
+  <style>
+  /* ── 首页动态展示 ── */
+  .hs-track{position:relative;height:340px;border-radius:18px;overflow:hidden;box-shadow:0 14px 42px rgba(15,23,42,.14);background:#fff;}
+  .hs-slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    opacity:0;visibility:hidden;transform:translateX(28px) scale(.99);
+    transition:opacity .55s ease,transform .55s cubic-bezier(.4,0,.2,1),visibility .55s;cursor:pointer;}
+  .hs-slide.active{opacity:1;visibility:visible;transform:none;}
+  .hs-media{position:relative;overflow:hidden;background:linear-gradient(135deg,#1E1B4B,#4C1D95);}
+  .hs-media img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hs-media-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.18),rgba(15,23,42,.55));}
+  .hs-icon{position:absolute;left:26px;bottom:22px;font-size:46px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4));}
+  .hs-badges{position:absolute;top:18px;left:18px;display:flex;gap:7px;flex-wrap:wrap;}
+  .hs-video-flag{background:rgba(124,58,237,.9);color:#fff;padding:4px 11px;border-radius:20px;
+    font-size:11.5px;font-weight:700;backdrop-filter:blur(6px);}
+  .hs-info{padding:30px 34px;display:flex;flex-direction:column;justify-content:center;background:#fff;}
+  .hs-top{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
+  .hs-cat{font-size:11.5px;font-weight:700;color:var(--purple);background:#F5F3FF;padding:3px 11px;border-radius:20px;}
+  .hs-price{font-size:15px;font-weight:800;color:#DC2626;}
+  .hs-price.free{color:#15803D;}
+  .hs-info h3{font-size:23px;font-weight:800;color:var(--ink);margin:0 0 8px;line-height:1.35;}
+  .hs-sub{font-size:13.5px;color:var(--gray);margin:0 0 9px;line-height:1.6;}
+  .hs-desc{font-size:13px;color:var(--ink-2);line-height:1.75;margin:0 0 13px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .hs-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:11px;font-size:12.5px;color:var(--gray);font-weight:600;}
+  .hs-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px;}
+  .hs-tags span{font-size:11px;background:#F8FAFC;border:1px solid var(--line);color:var(--ink-2);
+    padding:2px 9px;border-radius:6px;}
+  .hs-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .hs-btn{display:inline-block;padding:10px 20px;border-radius:9px;font-size:13.5px;font-weight:700;
+    text-decoration:none;transition:all .22s;}
+  .hs-btn.primary{background:linear-gradient(135deg,#5B2EBF,#3B82F6);color:#fff;}
+  .hs-btn.primary:hover{opacity:.92;transform:translateY(-1px);}
+  .hs-btn:not(.primary){background:#F3F4F6;color:#334155;}
+  .hs-btn:not(.primary):hover{background:#E8EAF0;}
+  .hs-dot{width:8px;height:8px;border-radius:50%;border:none;background:#CBD5E1;cursor:pointer;padding:0;transition:all .25s;}
+  .hs-dot.active{width:22px;border-radius:5px;background:linear-gradient(135deg,#5B2EBF,#3B82F6);}
+  .hs-dot:hover{background:#94A3B8;}
+  .hs-dot.active:hover{background:linear-gradient(135deg,#5B2EBF,#3B82F6);}
+  .hs-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:14px;}
+  #hs-prev:hover,#hs-next:hover{border-color:var(--purple);color:var(--purple-deep);transform:scale(1.08);}
+  @media (max-width:900px){
+    .hs-track{height:auto;min-height:420px;}
+    .hs-slide{grid-template-columns:1fr;grid-template-rows:170px 1fr;}
+    .hs-info{padding:22px 24px;}
+    .hs-info h3{font-size:19px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hs-slide{transition:none;}
+  }
+  </style>
+</section>
+
 <!-- ============ 图解：一张图看懂课程体系 ============ -->
 <section class="figure-band">
   <div class="sec-wrap">
@@ -1282,6 +1361,7 @@ document.addEventListener('keydown', (e) => {
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/api.js" defer></script>
 <script src="assets/js/site-settings.js" defer></script>
+<script src="assets/js/home-showcase.js" defer></script>
 <script src="assets/js/membership.js" defer></script>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/script.js" defer></script>

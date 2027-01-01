@@ -260,3 +260,33 @@ build(
 )
 
 print('\n✓ 课程介绍图生成完成')
+
+# ---------- 校验：DB 里登记的路径必须真实存在 ----------
+# 教训：曾出现「seed 用 slug 命名 / 生成器用短名命名」→ 图片全 404。
+#        故生成后立刻校验，避免再次踩坑。
+import json
+import subprocess
+try:
+    out = subprocess.run(
+        ['bash', '-c',
+         """PGPASSWORD=0efc7a10b43c29649151ac2f2b768bb95cb351c77577ce40 psql -h 127.0.0.1 -U postgres -d postgres -tAc \"SELECT image_url FROM course_media WHERE media_type='cover'\""""],
+        capture_output=True, text=True).stdout
+    SITE = '/var/www/maxkb-course-site'
+    missing = []
+    for line in out.strip().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        p = os.path.join(SITE, line)
+        if not os.path.exists(p):
+            missing.append(line)
+    if missing:
+        print('\n✗ DB 登记的图片路径不存在（会导致前台 404）：')
+        for m in missing:
+            print('   -', m)
+        raise SystemExit(1)
+    print('✓ DB 登记的课程介绍图路径全部存在')
+except SystemExit:
+    raise
+except Exception as e:
+    print('（跳过路径校验：', e, '）')

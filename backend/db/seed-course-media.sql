@@ -9,15 +9,15 @@
 
 -- ---------- 1. 课程介绍图 ----------
 INSERT INTO course_media (course_id, media_type, title, image_url, caption, sort_order, is_primary)
-SELECT c.id, 'cover', c.title || ' · 课程介绍', 'assets/images/course-intro/' || v.slug || '.jpg',
+SELECT c.id, 'cover', c.title || ' · 课程介绍', 'assets/images/course-intro/' || v.fname || '.jpg',
        v.caption, 10, TRUE
   FROM courses c
   JOIN (VALUES
-    ('maxkb-fde-basic',          '9 章体系 · 从 AI 落地定位到 5 大企业场景'),
-    ('deep-learning-special',     '9 章讲解 + 7 大实验 + 工业产线案例'),
-    ('object-detection-special', '30 篇论文精读 + 9 张架构图 + 6 个开题方向'),
-    ('enterprise-scenarios',     '高校/教育/医院/政务/企业 5 大场景实战')
-  ) AS v(slug, caption) ON c.slug = v.slug
+    ('maxkb-fde-basic',      'maxkb-fde',           '9 章体系 · 从 AI 落地定位到 5 大企业场景'),
+    ('deep-learning-special','deep-learning',        '9 章讲解 + 7 大实验 + 工业产线案例'),
+    ('object-detection-special','object-detection',  '30 篇论文精读 + 9 张架构图 + 6 个开题方向'),
+    ('enterprise-scenarios','enterprise-scenarios',   '高校/教育/医院/政务/企业 5 大场景实战')
+  ) AS v(slug, fname, caption) ON c.slug = v.slug
 ON CONFLICT (course_id, media_type) WHERE is_primary = TRUE
 DO UPDATE SET image_url = EXCLUDED.image_url, caption = EXCLUDED.caption, updated_at = NOW();
 
