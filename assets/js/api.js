@@ -114,6 +114,15 @@ const api = {
 
   me: () => apiFetch('/api/auth/me'),
 
+  // ============ Auth · 修改密码 ============
+  changePassword: (oldPassword, newPassword) =>
+    apiFetch('/api/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ oldPassword, newPassword }),
+    }),
+
+  passwordHistory: () => apiFetch('/api/auth/password-history'),
+
   logout: () => { clearToken(); document.dispatchEvent(new CustomEvent('maxkb:auth:logout')); },
 
   // ============ 内容 ============
@@ -258,6 +267,13 @@ const api = {
 
   adminCancelOrder: (orderNo) =>
     apiFetch(`/api/admin/orders/${encodeURIComponent(orderNo)}/cancel`, { method: 'POST' }),
+
+  // ============ Admin · 密码管理 ============
+  adminPasswordUsers: (q = {}) =>
+    apiFetch('/api/admin/password/users' + (Object.keys(q).length ? '?' + new URLSearchParams(q).toString() : '')),
+
+  adminResetPassword: (data) =>
+    apiFetch('/api/admin/password/reset', { method: 'POST', body: JSON.stringify(data) }),
 };
 
 window.api = api;
