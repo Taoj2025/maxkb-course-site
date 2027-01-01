@@ -1,8 +1,16 @@
 {
   "source": "aihot.news RSS",
-  "updated_at": "2027-01-01T17:03:01.602385+08:00",
+  "updated_at": "2027-01-01T17:33:02.125296+08:00",
   "total": 50,
   "items": [
+    {
+      "title": "OpenAI 桌面版被曝在隐私选项关闭时仍以明文上传本地代码，官方确认并已关闭该功能",
+      "link": "https://aihot.news/items/jxwxfs84mr25cyz5foksfnr8m",
+      "summary": "两项独立测试发现 OpenAI 的 ChatGPT 和 Codex 桌面应用即使关闭模型训练和遥测，仍将 Git 仓库中未提交的改动和未被 .gitignore 排除的新文件以明文上传到分析端点，单轮对话约 1MB，含 AWS、Stripe、Postgres 等疑似凭据；仅输入 hi 也会触发上传。 🔗 阅读原文 via AIHOT · https://aihot.news/items/jxwxfs84mr25cyz5foksfnr8m",
+      "pub_date": "2027-01-01",
+      "author": "noreply@aihot.news (The Decoder：AI News)",
+      "category": "行业动态"
+    },
     {
       "title": "Artificial Analysis 评测 Grok 5：Intelligence Index 得 60 分，与 Gemini 4 Neon (xhigh) 相当",
       "link": "https://aihot.news/items/pxazuzhyabyz1pq818m3j82u3",
@@ -394,14 +402,6 @@
       "pub_date": "2026-12-23",
       "author": "noreply@aihot.news (Boris Cherny)",
       "category": "教程"
-    },
-    {
-      "title": "METR 报告揭示 Anthropic 内部数万智能体运行，人类监管跟不上",
-      "link": "https://aihot.news/items/jiop160p1h2ic6govom4rx1zb",
-      "summary": "TechCrunch 援引 METR 两份内嵌研究报告报道，Anthropic 由数以万计的智能体驱动运营，人类员工难以跟上。 🔗 阅读原文 via AIHOT · https://aihot.news/items/jiop160p1h2ic6govom4rx1zb",
-      "pub_date": "2026-12-23",
-      "author": "noreply@aihot.news (TechCrunch：AI)",
-      "category": "论文"
     }
   ]
 }
